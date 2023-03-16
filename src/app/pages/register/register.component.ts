@@ -165,4 +165,9 @@ export class RegisterComponent implements OnInit {
   handleCaptchaLoad(){
     this.captchaIsLoaded = true;
   }
+  onClick(){
+    if(this.formRegister.valid){
+      this.callRegister();
+    }
+  }
 }

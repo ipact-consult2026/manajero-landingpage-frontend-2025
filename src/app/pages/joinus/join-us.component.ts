@@ -200,5 +200,11 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   handleCaptchaLoad(){
     this.captchaIsLoaded = true;
   }
+  onClick(){
+    if(this.registerform.valid){
+      this.register();
+    }
+  }
   ngOnDestroy() {}
+
 }
