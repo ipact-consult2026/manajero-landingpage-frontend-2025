@@ -1,3 +1,4 @@
+
 .modal-backdrop {
     opacity: 0.6 !important;
     background-color: #171941;
@@ -147,9 +148,15 @@
   align-items: center;
 }
 .btn-after{
+  display: flex;
   background-color: #046ece;
   font-size: 20px;
   color: #fff;
+}
+.btn-register{
+  background-color: transparent;
+  border: none;
+  color: #FFFFFF;
 }
 @media (max-width: 480px)  {
   .bs-stepper-circle{
@@ -167,6 +174,9 @@
   }
   .btn-after{
     font-size: 13px;
+  }
+  .btns{
+    flex-wrap: wrap;
   }
 }
 @media only screen and (min-width: 480px) and (max-width: 767px)  {

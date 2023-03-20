@@ -301,14 +301,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="mt-2 btns">
-                                <div>
-                                    <a class="btn btn-previous" (click)="previous()">
-                                        <span class="icon icon-info">
-                                            <i class="tim-icons icon-minimal-left"></i>
-                                        </span>
-                                    </a>
-                                </div>
+                            <div class="captcha">
                                 <ngx-recaptcha2
                                     #captchaElem
                                     [siteKey]="recaptchaSecret"
@@ -323,10 +316,28 @@
                                     formControlName="recaptcha"
                                 >
                                 </ngx-recaptcha2>
+                            </div>
+
+                            <div class="mt-2 btns">
                                 <div>
-                                    <button [disabled]="registerform.invalid" type="submit" class="btn btn-after">
-                                        Send Rental Request
+                                    <a class="btn btn-previous" (click)="previous()">
+                                        <span class="icon icon-info">
+                                            <i class="tim-icons icon-minimal-left"></i>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="btn btn-after" [ngStyle]="{'background-color': registerform.invalid ? 'rgba(21,129,224,0.77)' : '#046ece'}">
+                                    <button [disabled]="registerform.invalid" type="submit" class="btn-send">
+                                        Send
                                     </button>
+                                    <lord-icon
+                                            (click)="onClick()"
+                                            src="https://cdn.lordicon.com/rhvddzym.json"
+                                            trigger="hover"
+                                            colors="primary:#fff,secondary:#000"
+                                            stroke="30"
+                                            style="width:50px;height:50px">
+                                    </lord-icon>
                                 </div>
                             </div>
                         </div>
