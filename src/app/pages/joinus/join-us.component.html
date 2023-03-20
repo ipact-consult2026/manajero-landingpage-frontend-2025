@@ -36,7 +36,7 @@
                                     <i title="Avatar" class="tim-icons icon-single-02"> </i>
                                 </span>
                              </span>
-                            <span class="bs-stepper-label">Owner</span>
+                            <span class="bs-stepper-label">1 - Owner</span>
                         </button>
                     </div>
                     <div class="line"></div>
@@ -47,7 +47,7 @@
                                     <i title="Company" class="tim-icons icon-book-bookmark"> </i>
                                  </span>
                             </span>
-                            <span class="bs-stepper-label">Company</span>
+                            <span class="bs-stepper-label">2 - Company</span>
                         </button>
                     </div>
                     <div class="line"></div>
@@ -58,7 +58,7 @@
                                     <i title="Additional" class="tim-icons icon-simple-add"> </i>
                                 </span>
                             </span>
-                            <span class="bs-stepper-label">Additional</span>
+                            <span class="bs-stepper-label">3 - Additional</span>
                         </button>
                     </div>
                 </div>
@@ -143,11 +143,6 @@
                                     <input type="text" class="form-control " id="secondPhone"
                                            formControlName="secondPhone" name="secondPhone"
                                            placeholder="Enter Phone Number (Optional)"/>
-                                    <div *ngIf="(secondPhone.invalid && secondPhone.touched)" class="col-lg-12">
-                                        <div *ngIf="secondPhone.errors?.required">
-                                            <p class="mt-2 text-danger">Required Field</p>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="validation-msg" *ngIf="((stepOwnerIsInvalid()) && showValidationError == true)">
@@ -256,11 +251,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="validation-msg" *ngIf="((stepCompanyIsInvalid()) && showValidationError == true)">
+                            <div class="validation-msg"
+                                 *ngIf="((stepCompanyIsInvalid()) && showValidationError == true)">
                                 <i class="lni lni-warning validation-msg"></i>
                                 <span>
                                     <p>&#160;&#160;Please complete all required fields before advancing to the next step !</p>
-                                </span>                            </div>
+                                </span></div>
                             <div class="mt-2 btns">
                                 <div>
                                     <a class="btn btn-previous" (click)="previous()">
@@ -340,4 +336,5 @@
         </div>
     </div>
 </section>
+<p class="scroll-top btn-hover d-none"></p>
 <app-footer></app-footer>

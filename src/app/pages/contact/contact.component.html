@@ -3,61 +3,129 @@
         <h2 id="contactTitle" class="mb-25 wow fadeInUp text-center" data-wow-delay=".2s">Contact Us</h2>
         <div class="subscribe-wrapper img-bg wow fadeInUp">
             <div class="row align-items-center">
-                <form action="#" class="subscribe-form wow fadeInUp">
+                <form [formGroup]="contactForm" (ngSubmit)="sendMail()" class="subscribe-form wow fadeInUp">
+                    <p class="text-white">(&#42;) Mandatory fields</p>
                     <div class="contact-wrapper">
                         <input
+                                [formControlName]="'firstName'"
                                 type="text"
                                 name="subs-fname"
                                 id="subs-fname"
-                                placeholder="First Name"
+                                placeholder="First Name &#42;"
                         />
+
                         <input
+                                [formControlName]="'lastName'"
                                 type="text"
                                 name="subs-lname"
                                 id="subs-lname"
-                                placeholder="Last Name"
+                                placeholder="Last Name &#42;"
                         />
                     </div>
+                    <div class="contact-wrapper">
+                        <div *ngIf="(firstName.invalid && firstName.touched)">
+                            <div *ngIf="firstName.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field: First Name</p>
+                            </div>
+                            <div *ngIf="firstName.errors?.pattern" class="w-100">
+                                <p class="mt-2 mb-0 text-white">Only Caracters Can Be Accepted: First Name</p>
+                            </div>
+                        </div>
+                        <div *ngIf="(lastName.invalid && lastName.touched)">
+                            <div *ngIf="lastName.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field: Last Name</p>
+                            </div>
+                            <div *ngIf="lastName.errors?.pattern" class="w-100">
+                                <p class="mt-2 mb-0 text-white">Only Caracters Can Be Accepted: Last Name</p>
+                            </div>
+                        </div>
+                        <div></div>
+                    </div>
                     <input
+                            [formControlName]="'companyName'"
                             type="text"
                             name="subs-company"
                             id="subs-company"
-                            placeholder="Company Name"
+                            placeholder="Company Name &#42;"
                     />
                     <div class="contact-wrapper">
+                        <div *ngIf="(companyName.invalid && companyName.touched)">
+                            <div *ngIf="companyName.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-wrapper">
                         <input
+                                [formControlName]="'webSiteLink'"
                                 type="text"
                                 name="subs-website"
                                 id="subs-website"
                                 placeholder="Website"
                         />
                         <input
+                                [formControlName]="'phone'"
                                 type="text"
                                 name="subs-phone"
                                 id="subs-phone"
-                                placeholder="Phone Number"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                placeholder="Phone Number &#42;"
                         />
                     </div>
+                    <div class="contact-wrapper">
+                        <div *ngIf="(phone.invalid && phone.touched)">
+                            <div *ngIf="phone.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field : Phone Number</p>
+                            </div>
+                            <div *ngIf="phone.errors?.pattern">
+                                <p class="mt-2 mb-0 text-white">You Should Enter A Valid Phone Number</p>
+                            </div>
+                        </div>
+                    </div>
                     <input
+                            [formControlName]="'email'"
                             type="email"
                             name="subs-email"
                             id="subs-email"
-                            placeholder="Email"
+                            placeholder="Email &#42;"
                     />
-
+                    <div class="contact-wrapper">
+                        <div *ngIf="(email.invalid && email.touched)">
+                            <div *ngIf="email.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                            </div>
+                            <div *ngIf="email.errors?.email">
+                                <p class="mt-2 mb-0 text-white">You Should Enter A Valid Email</p>
+                            </div>
+                        </div>
+                    </div>
                     <input
+                            [formControlName]="'subject'"
                             type="text"
                             name="subs-subject"
                             id="subs-subject"
-                            placeholder="Message Subject"
+                            placeholder="Message Subject &#42;"
                     />
+                    <div class="contact-wrapper">
+                        <div *ngIf="(subject.invalid && subject.touched)">
+                            <div *ngIf="subject.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                            </div>
+                        </div>
+                    </div>
                     <textarea
+                            [formControlName]="'message'"
                             name="subs-message"
                             id="subs-message"
-                            placeholder="Message"
+                            placeholder="Message &#42;"
                     ></textarea>
-                    <button type="submit" class="main-btn btn-hover" id="btnSubmit">
+                    <div class="contact-wrapper">
+                        <div *ngIf="(message.invalid && message.touched)">
+                            <div *ngIf="message.errors?.required">
+                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button [disabled]="contactForm.invalid" type="submit" class="main-btn btn-hover" id="btnSubmit">
                         Submit
                     </button>
                 </form>

@@ -111,6 +111,11 @@
   background-color: #4182e5;
   color: #b9d2f6;
 }
+.subscribe-section .subscribe-wrapper .subscribe-form button:disabled {
+  border-color: #4182e5;
+  background-color: #8597b0;
+  color: #00498D;
+}
 @media (max-width: 767px) {
   .subscribe-section .subscribe-wrapper .subscribe-form button {
     position: static;

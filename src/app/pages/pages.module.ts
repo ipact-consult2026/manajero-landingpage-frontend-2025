@@ -32,6 +32,7 @@ import { SdgComponent } from './sdg/sdg.component';
 import { ContactComponent } from './contact/contact.component';
 import { FooterComponent } from './footer/footer.component';
 import { NgxCaptchaModule } from 'ngx-captcha';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 @NgModule({
   imports: [
     CommonModule,
@@ -53,8 +54,8 @@ import { NgxCaptchaModule } from 'ngx-captcha';
     BsDatepickerModule.forRoot(),
     CarouselModule.forRoot(),
     ModalModule.forRoot(),
-    NgxCaptchaModule
-
+    NgxCaptchaModule,
+    BrowserAnimationsModule,
 
   ],
   declarations: [

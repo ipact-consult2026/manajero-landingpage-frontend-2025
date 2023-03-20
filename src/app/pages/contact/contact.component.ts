@@ -1,15 +1,85 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {ContactService} from '../services/ContactService/contact.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
-  selector: 'app-contact',
-  templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.scss']
+    selector: 'app-contact',
+    templateUrl: './contact.component.html',
+    styleUrls: ['./contact.component.scss']
 })
 export class ContactComponent implements OnInit {
 
-  constructor() { }
+    contactForm: FormGroup;
 
-  ngOnInit(): void {
-  }
+    constructor(private contactService : ContactService, private toastService: ToastrService) {
+    }
+
+    ngOnInit(): void {
+        this.contactForm = new FormGroup(
+            {
+              firstName: new FormControl('', [
+                    Validators.required,
+                    Validators.pattern(/^[\p{L}'-]+$/u),
+                ]),
+              lastName: new FormControl('', [
+                Validators.required,
+                Validators.pattern(/^[\p{L}'-]+$/u),
+              ]),
+                companyName: new FormControl('', [
+                Validators.required,
+              ]),
+              webSiteLink: new FormControl('', []),
+              phone: new FormControl('', [
+                Validators.required,
+                Validators.pattern(/^\+(?:[0-9] ?){6,14}[0-9]$/)
+              ]),
+              email: new FormControl('', [
+                Validators.required,
+                Validators.email,
+              ]),
+              subject: new FormControl('', [
+                Validators.required,
+              ]),
+              message: new FormControl('', [
+                Validators.required,
+              ]),
+            }
+        );
+    }
+    get firstName(){
+        return this.contactForm.get('firstName');
+    }
+    get lastName(){
+        return this.contactForm.get('lastName');
+    }
+    get companyName(){
+        return this.contactForm.get('companyName');
+    }
+    get webSiteLink(){
+        return this.contactForm.get('webSiteLink');
+    }
+    get phone(){
+        return this.contactForm.get('phone');
+    }
+    get email(){
+        return this.contactForm.get('email');
+    }
+    get subject(){
+        return this.contactForm.get('subject');
+    }
+    get message(){
+        return this.contactForm.get('message');
+    }
+    sendMail(){
+        console.log(this.contactForm.value);
+        this.contactService.sendEmail(this.contactForm.value).subscribe(
+            (data:any) => {
+                this.toastService.success('Your email has been sent successfully','Success')
+            },
+            (err) => {
+                this.toastService.error('An error occured while sending your email; Please try again','Error')
+            })
+    }
 
 }
