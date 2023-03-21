@@ -1,5 +1,5 @@
-export class User {
-  id: number;
+export class RentalRequest {
+  id: string;
   firstName: string;
   lastName: string;
   email: number;

@@ -33,6 +33,7 @@ import { ContactComponent } from './contact/contact.component';
 import { FooterComponent } from './footer/footer.component';
 import { NgxCaptchaModule } from 'ngx-captcha';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {NgxIntlTelInputModule} from 'ngx-intl-tel-input';
 @NgModule({
   imports: [
     CommonModule,
@@ -56,7 +57,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
     ModalModule.forRoot(),
     NgxCaptchaModule,
     BrowserAnimationsModule,
-
+    NgxIntlTelInputModule
   ],
   declarations: [
     JoinUsComponent,

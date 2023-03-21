@@ -18,6 +18,7 @@ export class RegisterComponent implements OnInit {
   private stepper: Stepper;
 
   displayStyle = 'none';
+  displayStyleEmailModal = 'none';
   opacity = '0.8';
   token = '';
   _email = '';
@@ -26,7 +27,8 @@ export class RegisterComponent implements OnInit {
   isValid = true;
   authUser: AuthUser = new AuthUser();
   formRegister: FormGroup;
-
+  showPassword = false;
+  showValidationErrors = false;
   @ViewChild('captchaElem') captchaElem: ReCaptcha2Component;
   public captchaIsLoaded = false;
   public captchaReset = false;
@@ -56,34 +58,27 @@ export class RegisterComponent implements OnInit {
   get cfPassword() {
     return this.formRegister.get('cfPassword');
   }
+  get acceptTerms() {
+    return this.formRegister.get('acceptTerms');
+  }
   openPopup() {
     this.displayStyle = 'block';
+  }
+  openEmailPopup(){
+    this.displayStyleEmailModal = 'block';
   }
   stepPasswordIsInvalid() : boolean{
     return this.password.invalid;
   }
   ngOnInit(): void {
-    /*this.route.paramMap.subscribe((params) => {
-      this.token = params.get('token');
-      this._email = params.get('email');
-      this.matriculate = params.get('matriculate');
-      this.roles = params.get('role');
-    });*/
     this.route.queryParamMap
     .subscribe((params) => {
       this.token = params.get('token');
       this._email = params.get('email');
       this.matriculate = params.get('mat');
       this.roles = params.get('role');
-
     }
   );
-  console.log(this.token);
-  console.log(this._email);
-  console.log(this.matriculate);
-  console.log(this.roles);
-
-
     this.callToken(this.token);
 
     this.stepper = new Stepper(document.querySelector('#stepper1'), {
@@ -93,10 +88,13 @@ export class RegisterComponent implements OnInit {
 
     this.formRegister = this.formBuilder.group(
         {
-          email: new FormControl(this?._email),
-          password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[0-9]).{8,}$/)]),
+          email: new FormControl(this?._email, [Validators.required]),
+          password: new FormControl('', [
+              Validators.required,
+              Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)(?=.*?[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)]),
           cfPassword: new FormControl('', [Validators.required]),
-          recaptcha: new FormControl('', [Validators.required])
+          recaptcha: new FormControl('', [Validators.required]),
+          acceptTerms: [false, Validators.requiredTrue]
         },
         {
       validator: this.ConfirmedValidator('password', 'cfPassword'),
@@ -105,18 +103,23 @@ export class RegisterComponent implements OnInit {
   }
 
   callToken(token: string) {
+    if(token == null){
+      this.openEmailPopup();
+      this.isValid = false
+    }
     this.us.validateToken(token).subscribe(
-      (res) => {
-        console.log(res);
-        if (!res) {
-          this.openPopup();
-          this.isValid = false;
+        (res) => {
+          if (!res) {
+            console.log(res)
+            this.openPopup();
+            this.isValid = false;
+          }
+        },
+        (err) => {
+          // this.openPopup();
+          // this.isValid = false;
         }
-      },
-      (err) => {
-        console.log(err)
-      }
-      );
+    );
   }
 
   callRegister() {
@@ -189,5 +192,11 @@ export class RegisterComponent implements OnInit {
     if(this.formRegister.valid){
       this.callRegister();
     }
+  }
+  goToRental() {
+    this.router.navigate(['/joinus']);
+  }
+  toggleShowPassword(){
+    this.showPassword = !this.showPassword;
   }
 }

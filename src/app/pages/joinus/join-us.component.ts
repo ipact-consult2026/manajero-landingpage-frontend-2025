@@ -1,16 +1,13 @@
-import {Component, OnInit, OnDestroy, HostListener, ViewChild} from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {FormBuilder, FormControl, FormGroup, Validators,} from '@angular/forms';
 import Stepper from 'bs-stepper';
-import { ToastrService } from 'ngx-toastr';
-import { User } from '../models/user';
+import {ToastrService} from 'ngx-toastr';
+import {RentalRequest} from '../models/rentalRequest';
 import {RentalRequestService} from '../services/RentalRequest/rental-request.service';
 import {environment} from '../../../environments/environment';
-import { ReCaptcha2Component } from 'ngx-captcha';
+import {ReCaptcha2Component} from 'ngx-captcha';
+import {CountryISO, PhoneNumberFormat, SearchCountryField} from 'ngx-intl-tel-input';
+import { Country, State, City }  from 'country-state-city';
 
 @Component({
   selector: 'app-joinus',
@@ -21,7 +18,9 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   registerform: FormGroup;
   private stepper: Stepper;
   showValidationError = false;
-
+  companyStep = false;
+  additionalStep = false;
+  // Captcha Properties
   @ViewChild('captchaElem') captchaElem: ReCaptcha2Component;
   public captchaIsLoaded = false;
   public captchaReset = false;
@@ -33,7 +32,15 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   public captchaLang =  'en';
   public captchaType : 'image' | 'audio';
   recaptchaSecret: string = environment.captchaKey;
-
+  // Phone NUmber Properties
+  SearchCountryField = SearchCountryField;
+  CountryISO = CountryISO;
+  PhoneNumberFormat = PhoneNumberFormat;
+  maxLengthNumber = '15';
+  preferredCountries: CountryISO[] = [CountryISO.Tunisia, CountryISO.Canada, CountryISO.Brazil];
+  // Country and Cities Properties
+  countryList;
+  citiesList;
   constructor(private fb: FormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService) {
     const formcontrols = {
       firstName: new FormControl('', [
@@ -53,10 +60,8 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       ]),
       phone: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^\+(?:[0-9] ?){6,14}[0-9]$/)
       ]),
       secondPhone: new FormControl('', [
-        Validators.pattern(/^\+(?:[0-9] ?){6,14}[0-9]$/)
       ]),
       matriculateFiscal: new FormControl('', [
         Validators.required,
@@ -69,11 +74,9 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       ]),
       country: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^[\p{L}'-]+$/u),
       ]),
       city: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^[\p{L}'-]+$/u),
       ]),
       postalCode: new FormControl('', [
         Validators.required,
@@ -83,6 +86,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       recaptcha: new FormControl('', [Validators.required])
     };
     this.registerform = this.fb.group(formcontrols);
+    this.countryList = Country.getAllCountries();
   }
 
   get firstName(){
@@ -140,6 +144,9 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   get webSiteLink(){
     return this.registerform.get('webSiteLink');
   }
+  get recaptcha(){
+    return this.registerform.get('recaptcha');
+  }
 
   stepOwnerIsInvalid() : boolean{
     return this.firstName.invalid || this.lastName.invalid || this.email.invalid || this.phone.invalid;
@@ -154,6 +161,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       if (this.stepOwnerIsInvalid()) {
         this.showValidationError = true;
       }else {
+        this.companyStep = true;
         this.showValidationError = false;
         this.stepper.next();
       }
@@ -161,6 +169,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       if (this.stepCompanyIsInvalid()) {
         this.showValidationError = true;
       }else {
+        this.additionalStep = true;
         this.showValidationError = false;
         this.stepper.next();
       }
@@ -179,8 +188,12 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   }
 
   register(): void {
-     const  user:User=this.registerform.value;
-      this.rentalService.sendRequest(user).subscribe(res => {
+     const  request:RentalRequest=this.registerform.value;
+     request.phone = this.registerform.value.phone.internationalNumber
+     request.secondPhone = this.registerform.value.secondPhone?.internationalNumber
+     request.country = this.registerform.value.country?.name
+    console.log(request)
+    this.rentalService.sendRequest(request).subscribe(res => {
         this.toastr.success('Your request sent successfully!', 'Success');
         console.log(res);
       },err => {
@@ -206,6 +219,10 @@ export class JoinUsComponent implements OnInit, OnDestroy {
     if(this.registerform.valid){
       this.register();
     }
+  }
+  getCountryStates(){
+    this.citiesList = State.getStatesOfCountry(this.country.value.isoCode);
+    console.log(this.citiesList)
   }
   ngOnDestroy() {}
 

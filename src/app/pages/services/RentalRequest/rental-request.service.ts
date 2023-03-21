@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import {User} from '../../models/user';
+import {RentalRequest} from '../../models/rentalRequest';
 import {Observable} from 'rxjs';
 import {environment} from '../../../../environments/environment';
 
@@ -18,7 +18,7 @@ export class RentalRequestService {
 
   constructor(private http: HttpClient) { }
 
-  sendRequest(user:User): Observable<User> {
-    return this.http.post<User>(environment.apiGateway+'administration/rentalRequest/sendRequest', user, this.httpOptions);
+  sendRequest(user:RentalRequest): Observable<RentalRequest> {
+    return this.http.post<RentalRequest>(environment.apiGateway+'administration/rentalRequest/sendRequest', user, this.httpOptions);
   }
 }
