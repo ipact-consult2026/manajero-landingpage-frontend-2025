@@ -63,12 +63,26 @@ export class RegisterComponent implements OnInit {
     return this.password.invalid;
   }
   ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
+    /*this.route.paramMap.subscribe((params) => {
       this.token = params.get('token');
       this._email = params.get('email');
       this.matriculate = params.get('matriculate');
       this.roles = params.get('role');
-    });
+    });*/
+    this.route.queryParamMap
+    .subscribe((params) => {
+      this.token = params.get('token');
+      this._email = params.get('email');
+      this.matriculate = params.get('mat');
+      this.roles = params.get('role');
+
+    }
+  );
+  console.log(this.token);
+  console.log(this._email);
+  console.log(this.matriculate);
+  console.log(this.roles);
+
 
     this.callToken(this.token);
 
@@ -93,11 +107,16 @@ export class RegisterComponent implements OnInit {
   callToken(token: string) {
     this.us.validateToken(token).subscribe(
       (res) => {
+        console.log(res);
         if (!res) {
           this.openPopup();
           this.isValid = false;
         }
-      });
+      },
+      (err) => {
+        console.log(err)
+      }
+      );
   }
 
   callRegister() {

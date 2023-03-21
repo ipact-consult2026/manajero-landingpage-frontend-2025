@@ -11,7 +11,7 @@ import {ToastrService} from 'ngx-toastr';
 export class ContactComponent implements OnInit {
 
     contactForm: FormGroup;
-
+    buttonPrompt = 'submit';
     constructor(private contactService : ContactService, private toastService: ToastrService) {
     }
 
@@ -72,14 +72,23 @@ export class ContactComponent implements OnInit {
         return this.contactForm.get('message');
     }
     sendMail(){
-        console.log(this.contactForm.value);
         this.contactService.sendEmail(this.contactForm.value).subscribe(
-            (data:any) => {
-                this.toastService.success('Your email has been sent successfully','Success')
-            },
-            (err) => {
-                this.toastService.error('An error occured while sending your email; Please try again','Error')
+            {
+                next: (data: any) => {
+                    this.toastService.success('Your email has been sent successfully', 'Success')
+                },
+                complete: () => {
+                    this.buttonPrompt = 'Submit'
+                    this.contactForm.reset();
+                }, error: (err) => {
+                    this.toastService.error('An error occured while sending your email; Please try again', 'Error')
+                    this.contactForm.reset();
+                }
             })
+    }
+    btnClick(){
+        this.buttonPrompt = 'Sending';
+
     }
 
 }

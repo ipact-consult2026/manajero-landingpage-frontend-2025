@@ -15,8 +15,8 @@ const routes: Routes = [
   { path: 'sdg', component: HomeComponent },
   { path: 'contact', component: HomeComponent },
   { path: 'joinus', component: JoinUsComponent },
-  { path : 'register/:email/:token/:matriculate', component: RegisterComponent},
-  { path : 'register/:email/:token/:matriculate/:role', component: RegisterComponent},
+  { path : 'register', component: RegisterComponent},
+  //{ path : 'register/:email/:token/:matriculate/:role', component: RegisterComponent},
   { path: '**', pathMatch:'full', component:PageNotFoundComponent}
 ];
 

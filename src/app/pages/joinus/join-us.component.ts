@@ -38,11 +38,11 @@ export class JoinUsComponent implements OnInit, OnDestroy {
     const formcontrols = {
       firstName: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^[\p{L}'-]+$/u),
+        Validators.pattern(/^[a-zA-Z\s'éçàè]+$/),
       ]),
       lastName: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^[\p{L}'-]+$/u),
+        Validators.pattern(/^[a-zA-Z\s'éçàè]+$/),
       ]),
       email: new FormControl('', [
         Validators.required,
@@ -182,7 +182,9 @@ export class JoinUsComponent implements OnInit, OnDestroy {
      const  user:User=this.registerform.value;
       this.rentalService.sendRequest(user).subscribe(res => {
         this.toastr.success('Your request sent successfully!', 'Success');
+        console.log(res);
       },err => {
+        console.log(err);
         this.toastr.error('Something went wrong', 'Error');
       });
   }
