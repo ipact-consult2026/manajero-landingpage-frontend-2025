@@ -1,17 +1,18 @@
 <section id="contact" class="subscribe-section pt-120">
     <div class="container">
-        <h2 id="contactTitle" class="mb-25 wow fadeInUp text-center" data-wow-delay=".2s">Contact Us</h2>
+        <h2 id="contactTitle" class="mb-25 wow fadeInUp text-center" data-wow-delay=".2s">{{'Manajero.Contact_title' | translate}}</h2>
         <div class="subscribe-wrapper img-bg wow fadeInUp">
             <div class="row align-items-center">
                 <form [formGroup]="contactForm" (ngSubmit)="sendMail()" class="subscribe-form wow fadeInUp">
-                    <p class="text-white">(&#42;) Mandatory fields</p>
+                    <p class="text-white">(&#42;) {{'Manajero.Contact_Mandatory' | translate}}</p>
                     <div class="contact-wrapper">
                         <input
                                 [formControlName]="'firstName'"
                                 type="text"
                                 name="subs-fname"
                                 id="subs-fname"
-                                placeholder="First Name &#42;"
+
+                                [placeholder]="'Manajero.Contact_FN' | translate"
                         />
 
                         <input
@@ -19,24 +20,24 @@
                                 type="text"
                                 name="subs-lname"
                                 id="subs-lname"
-                                placeholder="Last Name &#42;"
+                                [placeholder]="'Manajero.Contact_LN' | translate"
                         />
                     </div>
                     <div class="contact-wrapper">
                         <div *ngIf="(firstName.invalid && firstName.touched)">
                             <div *ngIf="firstName.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field: First Name</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_FN_Validation_1' | translate}}</p>
                             </div>
                             <div *ngIf="firstName.errors?.pattern" class="w-100">
-                                <p class="mt-2 mb-0 text-white">Only Caracters Can Be Accepted: First Name</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_FN_Validation_2' | translate}}</p>
                             </div>
                         </div>
                         <div *ngIf="(lastName.invalid && lastName.touched)">
                             <div *ngIf="lastName.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field: Last Name</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_LN_Validation_1' | translate}}</p>
                             </div>
                             <div *ngIf="lastName.errors?.pattern" class="w-100">
-                                <p class="mt-2 mb-0 text-white">Only Caracters Can Be Accepted: Last Name</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_LN_Validation_2' | translate}}</p>
                             </div>
                         </div>
                         <div></div>
@@ -46,12 +47,12 @@
                             type="text"
                             name="subs-company"
                             id="subs-company"
-                            placeholder="Company Name &#42;"
+                            [placeholder]="'Manajero.Contact_Company' | translate"
                     />
                     <div class="contact-wrapper">
                         <div *ngIf="(companyName.invalid && companyName.touched)">
                             <div *ngIf="companyName.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Company_Validation' | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -61,23 +62,23 @@
                                 type="text"
                                 name="subs-website"
                                 id="subs-website"
-                                placeholder="Website"
+                                [placeholder]="'Manajero.Contact_Website' | translate"
                         />
                         <input
                                 [formControlName]="'phone'"
                                 type="text"
                                 name="subs-phone"
                                 id="subs-phone"
-                                placeholder="Phone Number &#42;"
+                                [placeholder]="'Manajero.Contact_Phone' | translate"
                         />
                     </div>
                     <div class="contact-wrapper">
                         <div *ngIf="(phone.invalid && phone.touched)">
                             <div *ngIf="phone.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field : Phone Number</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation1' | translate}}</p>
                             </div>
                             <div *ngIf="phone.errors?.pattern">
-                                <p class="mt-2 mb-0 text-white">You Should Enter A Valid Phone Number</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation2' | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -86,15 +87,15 @@
                             type="email"
                             name="subs-email"
                             id="subs-email"
-                            placeholder="Email &#42;"
+                            [placeholder]="'Manajero.Contact_Email' | translate"
                     />
                     <div class="contact-wrapper">
                         <div *ngIf="(email.invalid && email.touched)">
                             <div *ngIf="email.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation1' | translate}}</p>
                             </div>
                             <div *ngIf="email.errors?.email">
-                                <p class="mt-2 mb-0 text-white">You Should Enter A Valid Email</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation2' | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -103,12 +104,12 @@
                             type="text"
                             name="subs-subject"
                             id="subs-subject"
-                            placeholder="Message Subject &#42;"
+                            [placeholder]="'Manajero.Contact_Subject' | translate"
                     />
                     <div class="contact-wrapper">
                         <div *ngIf="(subject.invalid && subject.touched)">
                             <div *ngIf="subject.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Subject_Validation' | translate}}/p>
                             </div>
                         </div>
                     </div>
@@ -116,17 +117,17 @@
                             [formControlName]="'message'"
                             name="subs-message"
                             id="subs-message"
-                            placeholder="Message &#42;"
+                            [placeholder]="'Manajero.Contact_Message' | translate"
                     ></textarea>
                     <div class="contact-wrapper">
                         <div *ngIf="(message.invalid && message.touched)">
                             <div *ngIf="message.errors?.required">
-                                <p class="mt-2 mb-0 text-white">Required Field</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Message_Validation' | translate}}</p>
                             </div>
                         </div>
                     </div>
                     <button [disabled]="contactForm.invalid" type="submit" class="main-btn btn-hover" (click)="btnClick()" [innerText]="buttonPrompt" id="btnSubmit">
-                        
+                        {{'Manajero.Rental_Form_Btn'|translate}}
                     </button>
                 </form>
             </div>
