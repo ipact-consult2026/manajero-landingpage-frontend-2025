@@ -64,6 +64,17 @@
                                 <span class="bs-stepper-label">3 - Confirm Password</span>
                             </button>
                         </div>
+                        <div class="line"></div>
+                        <div class="step" data-target="#test-l-4">
+                            <button class="step-trigger" [disabled]="(stepcfPasswordIsInvalid())"> 
+                  <span class="bs-stepper-circle">
+                    <span class="icon icon-light">
+                      <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
+                    </span>
+                  </span>
+                                <span class="bs-stepper-label">4 - Security Questions</span>
+                            </button>
+                        </div>
                     </div>
                     <div class="bs-stepper-content">
                         <form (ngSubmit)="callRegister()" [formGroup]="formRegister">
@@ -153,52 +164,94 @@
                                         </div>
                                     </div>
                                 </div>
+                                
+                            </div>
+                            <div id="test-l-4" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div>
-                                            <label>
-                                                <input type="checkbox" formControlName="acceptTerms"/>
-                                                Accept Terms and Conditions
-                                            </label>
-                                            <div *ngIf="(acceptTerms.invalid && acceptTerms.touched)">
-                                                <div *ngIf="acceptTerms.errors?.required">
-                                                    <p class="mt-2 text-danger">You must accept the terms and conditions
-                                                        to continue.</p></div>
+                                        <label for="answer1">What is the name of your first pet?&#42;</label>
+                                        <input type="text" class="form-control input"
+                                               formControlName="answer1" name="answer"
+                                               id="answer1" placeholder="Enter your answer"/>
+                                        <div *ngIf="(answer1.invalid && answer1.touched)" class="col-lg-12">
+                                            <div *ngIf="answer1.errors?.required">
+                                                <p class="mt-2 text-danger">Required Field</p>
+                                            </div> 
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="answer2">What is your favorite color?&#42;</label>
+                                        <input type="text" class="form-control input"
+                                               formControlName="answer2" name="answer"
+                                               id="answer2" placeholder="Enter your answer"/>
+                                        <div *ngIf="(answer2.invalid && answer2.touched)" class="col-lg-12">
+                                            <div *ngIf="answer2.errors?.required">
+                                                <p class="mt-2 text-danger">Required Field</p>
+                                            </div> 
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="answer3">What is the name of your favorite childhood teacher?&#42;</label>
+                                        <input type="text" class="form-control input"
+                                               formControlName="answer3" name="answer"
+                                               id="answer3" placeholder="Enter your answer"/>
+                                        <div *ngIf="(answer3.invalid && answer3.touched)" class="col-lg-12">
+                                            <div *ngIf="answer3.errors?.required">
+                                                <p class="mt-2 text-danger">Required Field</p>
+                                            </div> 
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div>
+                                                <label>
+                                                    <input type="checkbox" formControlName="acceptTerms"/>
+                                                    Accept Terms and Conditions
+                                                </label>
+                                                <div *ngIf="(acceptTerms.invalid && acceptTerms.touched)">
+                                                    <div *ngIf="acceptTerms.errors?.required">
+                                                        <p class="mt-2 text-danger">You must accept the terms and conditions
+                                                            to continue.</p></div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="mt-2 btns">
-                                    <ngx-recaptcha2
-                                        #captchaElem
-                                        [siteKey]="recaptchaSecret"
-                                        [size]="captchaSize"
-                                        [hl]="captchaLang"
-                                        [type]="captchaType"
-                                        [theme]="captchaTheme"
-                                        (success)="handleCaptchaSuccess($event)"
-                                        (reset)="handleCaptchaReset()"
-                                        (expire)="handleCaptchaExpire()"
-                                        (load)="handleCaptchaLoad()"
-                                        formControlName="recaptcha"
-                                    >
-                                    </ngx-recaptcha2>
-                                    <div class="btn btn-after"
-                                         [ngStyle]="{'background-color': formRegister.invalid ? 'rgba(21,129,224,0.77)' : '#046ece'}">
-                                        <button [disabled]="formRegister.invalid" type="submit" class="btn-register">
-                                            Register
-                                        </button>
-                                        <lord-icon
-                                                (click)="onClick()"
-                                                src="https://cdn.lordicon.com/jvihlqtw.json"
-                                                trigger="hover"
-                                                colors="primary:#fff,secondary:#000"
-                                                state="hover-2"
-                                                style="width:50px;height:50px">
-                                        </lord-icon>
+                                    <div class="mt-2 btns">
+                                        <ngx-recaptcha2
+                                            #captchaElem
+                                            [siteKey]="recaptchaSecret"
+                                            [size]="captchaSize"
+                                            [hl]="captchaLang"
+                                            [type]="captchaType"
+                                            [theme]="captchaTheme"
+                                            (success)="handleCaptchaSuccess($event)"
+                                            (reset)="handleCaptchaReset()"
+                                            (expire)="handleCaptchaExpire()"
+                                            (load)="handleCaptchaLoad()"
+                                            formControlName="recaptcha"
+                                        >
+                                        </ngx-recaptcha2>
+                                        <div class="btn btn-after"
+                                             [ngStyle]="{'background-color': formRegister.invalid ? 'rgba(21,129,224,0.77)' : '#046ece'}">
+                                            <button [disabled]="formRegister.invalid" type="submit" class="btn-register">
+                                                Register
+                                            </button>
+                                            <lord-icon
+                                                    (click)="onClick()"
+                                                    src="https://cdn.lordicon.com/jvihlqtw.json"
+                                                    trigger="hover"
+                                                    colors="primary:#fff,secondary:#000"
+                                                    state="hover-2"
+                                                    style="width:50px;height:50px">
+                                            </lord-icon>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                                 
+                            </div> 
                         </form>
                     </div>
                 </div>
