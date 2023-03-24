@@ -58,6 +58,15 @@ export class RegisterComponent implements OnInit {
   get cfPassword() {
     return this.formRegister.get('cfPassword');
   }
+  get answer1() {
+    return this.formRegister.get('answer1');
+  }
+  get answer2() {
+    return this.formRegister.get('answer2');
+  }
+  get answer3() {
+    return this.formRegister.get('answer3');
+  }
   get acceptTerms() {
     return this.formRegister.get('acceptTerms');
   }
@@ -69,6 +78,9 @@ export class RegisterComponent implements OnInit {
   }
   stepPasswordIsInvalid() : boolean{
     return this.password.invalid;
+  }
+  stepcfPasswordIsInvalid() : boolean{
+    return this.cfPassword.invalid;
   }
   ngOnInit(): void {
     this.route.queryParamMap
@@ -93,6 +105,9 @@ export class RegisterComponent implements OnInit {
               Validators.required,
               Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)(?=.*?[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)]),
           cfPassword: new FormControl('', [Validators.required]),
+          answer1: new FormControl('', [Validators.required]),
+          answer2: new FormControl('', [Validators.required]),
+          answer3: new FormControl('', [Validators.required]),
           recaptcha: new FormControl('', [Validators.required]),
           acceptTerms: [false, Validators.requiredTrue]
         },
@@ -127,6 +142,9 @@ export class RegisterComponent implements OnInit {
     const data = this.formRegister.value;
     this.authUser.password = data.password;
     this.authUser.email = data.email;
+    this.authUser.answer1 = data.answer1;
+    this.authUser.answer2 = data.answer2;
+    this.authUser.answer3 = data.answer3;
     this.authUser.roles = this.roles=== null
         ? [{
           id : null,
