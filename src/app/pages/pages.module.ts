@@ -19,7 +19,7 @@ import { JwBootstrapSwitchNg2Module } from 'jw-bootstrap-switch-ng2';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 
 import { JoinUsComponent } from './joinus/join-us.component';
-import { HttpClientModule } from '@angular/common/http';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
 import {  ToastNoAnimationModule } from 'ngx-toastr';
 import { RegisterComponent } from './register/register.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
@@ -34,31 +34,42 @@ import { FooterComponent } from './footer/footer.component';
 import { NgxCaptchaModule } from 'ngx-captcha';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {NgxIntlTelInputModule} from 'ngx-intl-tel-input';
+import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
+import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 @NgModule({
-  imports: [
-    CommonModule,
-    BrowserModule,
-    ToastNoAnimationModule.forRoot(),
-    FormsModule,
-    ReactiveFormsModule,
-    HttpClientModule,
-    RouterModule,
-    BsDropdownModule.forRoot(),
-    ProgressbarModule.forRoot(),
-    TooltipModule.forRoot(),
-    PopoverModule.forRoot(),
-    CollapseModule.forRoot(),
-    JwBootstrapSwitchNg2Module,
-    TabsModule.forRoot(),
-    PaginationModule.forRoot(),
-    AlertModule.forRoot(),
-    BsDatepickerModule.forRoot(),
-    CarouselModule.forRoot(),
-    ModalModule.forRoot(),
-    NgxCaptchaModule,
-    BrowserAnimationsModule,
-    NgxIntlTelInputModule
-  ],
+    imports: [
+        CommonModule,
+        BrowserModule,
+        ToastNoAnimationModule.forRoot(),
+        FormsModule,
+        ReactiveFormsModule,
+        HttpClientModule,
+        RouterModule,
+        BsDropdownModule.forRoot(),
+        ProgressbarModule.forRoot(),
+        TooltipModule.forRoot(),
+        PopoverModule.forRoot(),
+        CollapseModule.forRoot(),
+        JwBootstrapSwitchNg2Module,
+        TabsModule.forRoot(),
+        PaginationModule.forRoot(),
+        AlertModule.forRoot(),
+        BsDatepickerModule.forRoot(),
+        CarouselModule.forRoot(),
+        ModalModule.forRoot(),
+        NgxCaptchaModule,
+        BrowserAnimationsModule,
+        NgxIntlTelInputModule,
+        // ngx-translate and the loader module
+        HttpClientModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: HttpLoaderFactory,
+                deps: [HttpClient]
+            }
+        })
+    ],
   declarations: [
     JoinUsComponent,
     RegisterComponent,
@@ -80,3 +91,6 @@ import {NgxIntlTelInputModule} from 'ngx-intl-tel-input';
   providers: []
 })
 export class PagesModule {}
+export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
+    return new TranslateHttpLoader(http);
+}

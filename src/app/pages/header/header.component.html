@@ -24,26 +24,32 @@
                         <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent" >
                             <ul id="nav" class="navbar-nav">
                                 <li class="nav-item">
-                                    <a class="page-scroll" id="title1" href="#about">About Us</a>
+                                    <a class="page-scroll" id="title1" href="#about">{{ 'Manajero.Header_About' | translate}}</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="page-scroll" id="title2" href="#services">Services</a>
+                                    <a class="page-scroll" id="title2" href="#services">{{ 'Manajero.Header_Service' | translate}}</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="page-scroll" id="title3" href="#sdg">Sustainable Development Goals</a>
+                                    <a class="page-scroll" id="title3" href="#sdg">{{ 'Manajero.Header_SDG' | translate}}</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="page-scroll" id="title4" href="#contact">Contact Us</a>
+                                    <a class="page-scroll" id="title4" href="#contact">{{ 'Manajero.Header_Contact' | translate}}</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="" id="title5" [routerLink]="['/joinus']">Join Us</a>
+                                    <a class="" id="title5" [routerLink]="['/joinus']">{{ 'Manajero.Header_join' | translate }}</a>
                                 </li>
                                 <li class="nav-item">
                                     <div>
-                                        <select id="language-selector" class="form-select" style="border-radius: 20%; margin-top: 20%">
-                                            <option value="en">EN</option>
-                                            <option value="fr">FR</option>
+                                        <select id="language-selector" class="form-select" style="border-radius: 20%; margin-top: 20%"
+                                        #selectedLang
+                                        (change)="switchLang(selectedLang.value)">
+                                        <option *ngFor="let language of translate.getLangs()"
+                                                [value]="language"
+                                                [selected]="language === translate.currentLang">
+                                            {{ language }}
+                                        </option>
                                         </select>
+
                                     </div>
                                 </li>
                             </ul>

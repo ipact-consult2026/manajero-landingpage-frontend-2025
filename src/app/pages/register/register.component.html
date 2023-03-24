@@ -5,13 +5,12 @@
             <div class="col-lg-8">
                 <div class="hero-content">
                     <h1 class="wow fadeInUp" data-wow-delay=".4s">
-                        Welcome to MANAJERO
+                        {{'Manajero.Register_Title'|translate}}
                     </h1>
                     <br>
                     <br>
                     <p id="description2" class="wow fadeInUp" data-wow-delay=".6s">
-                        Thank you for putting your trust and confidence in us.
-                        We won’t settle for less than the best for you!
+                        {{'Manajero.Register_P'|translate}}
                     </p>
                 </div>
             </div>
@@ -29,7 +28,7 @@
     <div class="row mt-5 pt-5">
         <div>
             <div class="container">
-                <h1>Fill The Process</h1>
+                <h1>{{'Manajero.Register_Form_Title'|translate}}</h1>
                 <div id="stepper1" class="bs-stepper">
                     <div class="bs-stepper-header">
                         <div class="step" data-target="#test-l-1">
@@ -39,7 +38,7 @@
                       <i title="Avatar" alt="logo-avatar" class="tim-icons icon-single-02"> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">1 - Email</span>
+                                <span class="bs-stepper-label">{{'Manajero.Register_Step_1'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
@@ -50,7 +49,7 @@
                       <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">2 - Password</span>
+                                <span class="bs-stepper-label">{{'Manajero.Register_Step_2'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
@@ -61,17 +60,17 @@
                       <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">3 - Confirm Password</span>
+                                <span class="bs-stepper-label">{{'Manajero.Register_Step_3'|translate}}</span>
                             </button>
                         </div>
                     </div>
                     <div class="bs-stepper-content">
                         <form (ngSubmit)="callRegister()" [formGroup]="formRegister">
-                            <p>(&#42;) Mandatory fields</p>
+                            <p>{{'Manajero.Register_Form_Mandatory'|translate}}</p>
                             <div id="test-l-1" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="email">Email&#42;</label>
+                                        <label for="email">{{'Manajero.Register_Form_Email_Label'|translate}}*</label>
                                         <input name="email" id="email" formControlName="email" type="text"
                                                class="form-control input"
                                                disabled
@@ -82,13 +81,15 @@
                             <div id="test-l-2" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="password">Password&#42;</label>
+                                        <label for="password">{{'Manajero.Register_Form_Pwd_Label'|translate}}*</label>
                                         <div class="password-input d-flex align-items-center flex-row">
                                             <input [type]="showPassword ? 'text' : 'password'"
                                                    [ngStyle]="{ border: 'none', backgroundColor: '#fff' }"
                                                    class="form-control"
                                                    name="password" id="password" formControlName="password"
-                                                   placeholder="Enter Your Password"/>
+                                                   [placeholder]="'Manajero.Register_Form_Pwd' | translate"
+                                                   />
+
                                             <span class="show-password-icon">
                                                 <i
                                                      *ngIf="!showPassword"
@@ -107,12 +108,10 @@
 
                                         <div *ngIf="(password.invalid && password.touched)" class="col-lg-12">
                                             <div *ngIf="password.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div>
                                             <div *ngIf="password.errors?.pattern" class="w-100">
-                                                <p class="mt-2 text-danger">Password must contain at least 1 uppercase
-                                                    letter, 1 lowercase letter, 1 digit, and 2 special characters and be
-                                                    at least 8 charachters long</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Pwd'|translate}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -121,13 +120,13 @@
                             <div id="test-l-3" class="content ">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="cfPassword">Confirm Password&#42;</label>
+                                        <label for="cfPassword">{{'Manajero.Register_Form_CfPwd_Label'|translate}}</label>
                                         <div class="password-input d-flex align-items-center flex-row">
                                             <input [type]="showPassword ? 'text' : 'password'"
                                                    [ngStyle]="{ border: 'none', backgroundColor: '#fff' }"
                                                    class="form-control"
                                                    name="cfPassword" id="cfPassword" formControlName="cfPassword"
-                                                   placeholder="Confirm Your Password"/>
+                                                   [placeholder]="'Manajero.Register_Form_CfPwd'|translate"/>
                                             <span class="show-password-icon">
                                                 <i
                                                         *ngIf="!showPassword"
@@ -145,10 +144,10 @@
                                         </div>
                                         <div *ngIf="(cfPassword.invalid && cfPassword.touched)" class="col-lg-12">
                                             <div *ngIf="cfPassword.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div>
                                             <div *ngIf="cfPassword.errors?.confirmedValidator">
-                                                <p class="mt-2 text-danger">Passwords did not match</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_match'|translate}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -158,12 +157,11 @@
                                         <div>
                                             <label>
                                                 <input type="checkbox" formControlName="acceptTerms"/>
-                                                Accept Terms and Conditions
+                                                {{'Manajero.Register_Form_Terms'|translate}}
                                             </label>
                                             <div *ngIf="(acceptTerms.invalid && acceptTerms.touched)">
                                                 <div *ngIf="acceptTerms.errors?.required">
-                                                    <p class="mt-2 text-danger">You must accept the terms and conditions
-                                                        to continue.</p></div>
+                                                    <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Terms'|translate}}</p></div>
                                             </div>
                                         </div>
                                     </div>
@@ -186,7 +184,7 @@
                                     <div class="btn btn-after"
                                          [ngStyle]="{'background-color': formRegister.invalid ? 'rgba(21,129,224,0.77)' : '#046ece'}">
                                         <button [disabled]="formRegister.invalid" type="submit" class="btn-register">
-                                            Register
+                                            {{'Manajero.Register_Form_Btn'|translate}}
                                         </button>
                                         <lord-icon
                                                 (click)="onClick()"
