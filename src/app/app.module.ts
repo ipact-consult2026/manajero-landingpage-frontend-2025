@@ -4,9 +4,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HttpClientModule } from '@angular/common/http';
 import { PagesModule } from './pages/pages.module';
 import { StepperModule } from 'ng-stepper';
+import {HttpClientModule} from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -27,3 +27,5 @@ import { StepperModule } from 'ng-stepper';
   bootstrap: [AppComponent]
 })
 export class AppModule {}
+
+// required for AOT compilation
