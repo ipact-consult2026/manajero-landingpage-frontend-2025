@@ -66,11 +66,11 @@
                 </div>
                 <div class="bs-stepper-content">
                     <form (ngSubmit)="register()" [formGroup]="registerform">
-                        <p>{{ 'Manajero.Rental_Form_Mandatory' | translate}}</p>
+                        <p>{{ 'Manajero.Rental_Form_Mandatory' | translate}}(&#42;)</p>
                         <div id="test-l-1" class="content">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="firstname">{{'Manajero.Rental_Form_FN_Label' | translate}}*</label>
+                                    <label for="firstname">{{'Manajero.Rental_Form_FN_Label' | translate}}&#42;</label>
                                     <input type="text" class="form-control"
                                            formControlName="firstName" name="firstName"
                                            id="firstName" [placeholder]="'Manajero.Rental_Form_FN' | translate"
@@ -85,7 +85,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="lastname">{{'Manajero.Rental_Form_LN_Label' | translate}}*</label>
+                                    <label for="lastname">{{'Manajero.Rental_Form_LN_Label' | translate}}&#42;</label>
                                     <input type="text" class="form-control"
                                            formControlName="lastName" name="lastName"
                                            id="lastName" [placeholder]="'Manajero.Rental_Form_LN' | translate"/>
@@ -101,7 +101,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="exampleInputEmail1">{{'Manajero.Rental_Form_Email_Label' | translate}}*</label>
+                                    <label for="exampleInputEmail1">{{'Manajero.Rental_Form_Email_Label' | translate}}&#42;</label>
                                     <input type="email" class="form-control"
                                            formControlName="email" name="email"
                                            id="exampleInputEmail1"
@@ -130,7 +130,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="phone">{{'Manajero.Rental_Form_Phone_Label'|translate}}*</label>
+                                    <label for="phone">{{'Manajero.Rental_Form_Phone_Label'|translate}}&#42;</label>
                                     <ngx-intl-tel-input
                                             id="phone"
                                             class="form-control"
@@ -201,7 +201,7 @@
                         <div id="test-l-2" class="content">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="matriculateFiscal">{{'Manajero.Rental_Form_Tax_Label'|translate}}*</label>
+                                    <label for="matriculateFiscal">{{'Manajero.Rental_Form_Tax_Label'|translate}}&#42;</label>
                                     <input type="text" class="form-control "
                                            formControlName="matriculateFiscal" name="matriculateFiscal"
                                            id="matriculateFiscal"
@@ -216,7 +216,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="company">{{'Manajero.Rental_Form_Comapny_Label'|translate}}*</label>
+                                    <label for="company">{{'Manajero.Rental_Form_Comapny_Label'|translate}}&#42;</label>
                                     <input type="text" class="form-control "
                                            formControlName="company" name="company"
                                            id="company"
@@ -231,7 +231,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="country">{{'Manajero.Rental_Form_Country_Label'|translate}}*</label>
+                                    <label for="country">{{'Manajero.Rental_Form_Country_Label'|translate}}&#42;</label>
                                     <select id="country" class="form-select" formControlName="country" (change)="getCountryStates()">
                                         <option *ngFor="let country of countryList" [ngValue]="country">
                                             {{country.flag}} {{ country.name }}
@@ -244,7 +244,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="city">{{'Manajero.Rental_Form_City_Label'|translate}}*</label>
+                                    <label for="city">{{'Manajero.Rental_Form_City_Label'|translate}}&#42;</label>
                                     <select id="city" class="form-select" formControlName="city">
                                         <option *ngFor="let city of citiesList" [ngValue]="city.name">
                                             {{ city.name }}
@@ -259,7 +259,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12 mt-0">
-                                    <label for="address">{{'Manajero.Rental_Form_Address_Label'|translate}}*</label>
+                                    <label for="address">{{'Manajero.Rental_Form_Address_Label'|translate}}&#42;</label>
                                     <input   [placeholder]="'Manajero.Rental_Form_Address' | translate"
                                              class="form-control "
                                            formControlName="address"
@@ -273,7 +273,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label for="postalCode">{'Manajero.Rental_Form_PostalC_Label'|translate}</label>
+                                    <label for="postalCode">{{'Manajero.Rental_Form_PostalC_Label'|translate}}&#42;</label>
                                     <input type="text" class="form-control "
                                            formControlName="postalCode" name="postalCode" id="postalCode"
                                            [placeholder]="'Manajero.Rental_Form_PostalC' | translate"/>

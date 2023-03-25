@@ -38,21 +38,17 @@
                                 <li class="nav-item">
                                     <a class="" id="title5" [routerLink]="['/joinus']">{{ 'Manajero.Header_join' | translate }}</a>
                                 </li>
-                                <li class="nav-item">
-                                    <div>
-                                        <select id="language-selector" class="form-select" style="border-radius: 20%; margin-top: 20%"
-                                        #selectedLang
-                                        (change)="switchLang(selectedLang.value)">
-                                        <option *ngFor="let language of translate.getLangs()"
-                                                [value]="language"
-                                                [selected]="language === translate.currentLang">
-                                            {{ language }}
-                                        </option>
-                                        </select>
 
-                                    </div>
-                                </li>
                             </ul>
+                            <div>
+                                <select id="language-selector" class="form-select" #selectedLang (change)="switchLang(selectedLang.value)">
+                                    <option *ngFor="let language of translate.getLangs()"
+                                            [value]="language"
+                                            [selected]="language === translate.currentLang">
+                                        {{ language == 'en' ? 'English' : ( language == 'fr' ? 'French' : ( language == 'es' ? 'Spanish' : ( language == 'pt' ? 'Portuguese' : ( language == 'ar' ? 'Arabic' : '' ))))}}
+                                    </option>
+                                </select>
+                            </div>
                         </div>
                     </nav>
                 </div>

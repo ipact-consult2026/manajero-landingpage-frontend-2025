@@ -70,6 +70,9 @@ export class RegisterComponent implements OnInit {
   get acceptTerms() {
     return this.formRegister.get('acceptTerms');
   }
+  get recaptcha(){
+    return this.formRegister.get('recaptcha');
+  }
   openPopup() {
     this.displayStyle = 'block';
   }
@@ -81,6 +84,9 @@ export class RegisterComponent implements OnInit {
   }
   stepcfPasswordIsInvalid() : boolean{
     return this.cfPassword.invalid;
+  }
+  stepSecurityIsInvalid() : boolean{
+    return this.answer1.invalid || this.answer2.invalid || this.answer3.invalid || this.acceptTerms.invalid || this.recaptcha.invalid
   }
   ngOnInit(): void {
     this.route.queryParamMap
@@ -160,7 +166,7 @@ export class RegisterComponent implements OnInit {
         window.location.href = 'http://localhost:4200/#/';
       },
       (err) => {
-        this.toastr.error('Something went wrong', 'Error');
+        this.toastr.error('Unable to register', 'Service Unavailable');
       }
     );
   }
@@ -170,8 +176,11 @@ export class RegisterComponent implements OnInit {
     this.us.refreshToken(this._email).subscribe(
         (res: any) => {
           console.log(res.token)
-          window.location.href = 'http://localhost:4201/#/register/'+this._email+'/'+res.token+'/'+this.matriculate;
+          window.location.href = 'http://localhost:4201/#/register?email='+this._email+'&token='+res.token+'&mat='+this.matriculate;
           window.location.reload()
+        },
+        (err) => {
+          this.toastr.error('Unable to regenerate Session', 'Service Unavailable');
         }
     );
   }

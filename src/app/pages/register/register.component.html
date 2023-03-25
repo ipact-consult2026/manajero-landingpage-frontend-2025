@@ -33,55 +33,58 @@
                     <div class="bs-stepper-header">
                         <div class="step" data-target="#test-l-1">
                             <button class="step-trigger">
-                  <span class="bs-stepper-circle">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
                       <i title="Avatar" alt="logo-avatar" class="tim-icons icon-single-02"> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">{{'Manajero.Register_Step_1'|translate}}</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email ? '#0E6707FF' : '#095193'}">{{'Manajero.Register_Step_1'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
                         <div class="step" data-target="#test-l-2">
                             <button class="step-trigger">
-                  <span class="bs-stepper-circle">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email && !stepPasswordIsInvalid() ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
                       <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">{{'Manajero.Register_Step_2'|translate}}</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email ? 'rgb(9,81,147)' : '#39434d',
+                                              'color': _email && !stepPasswordIsInvalid() ? '#0E6707FF' : '#0f63b0'}">{{'Manajero.Register_Step_2'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
                         <div class="step" data-target="#test-l-3">
                             <button class="step-trigger" [disabled]="(stepPasswordIsInvalid())">
-                  <span class="bs-stepper-circle">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
                       <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">{{'Manajero.Register_Step_3'|translate}}</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email && !stepPasswordIsInvalid() ? 'rgb(9,81,147)' : '#39434d',
+                                              'color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() ? '#0E6707FF' : '#0f63b0'}">{{'Manajero.Register_Step_3'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
                         <div class="step" data-target="#test-l-4">
                             <button class="step-trigger" [disabled]="(stepPasswordIsInvalid() || stepcfPasswordIsInvalid())"> 
-                  <span class="bs-stepper-circle">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() && !stepSecurityIsInvalid() ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
                       <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">4 - Security Questions</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() ? 'rgb(9,81,147)' : '#39434d',
+                                              'color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() && !stepSecurityIsInvalid() ? '#0E6707FF' : '#0f63b0'}">{{'Manajero.Register_Step_4'|translate}}</span>
                             </button>
                         </div>
                     </div>
                     <div class="bs-stepper-content">
                         <form (ngSubmit)="callRegister()" [formGroup]="formRegister">
-                            <p>{{'Manajero.Register_Form_Mandatory'|translate}}</p>
+                            <p>{{'Manajero.Register_Form_Mandatory'|translate}}(&#42;)</p>
                             <div id="test-l-1" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="email">{{'Manajero.Register_Form_Email_Label'|translate}}*</label>
+                                        <label for="email">{{'Manajero.Register_Form_Email_Label'|translate}}&#42;</label>
                                         <input name="email" id="email" formControlName="email" type="text"
                                                class="form-control input"
                                                disabled
@@ -92,7 +95,7 @@
                             <div id="test-l-2" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="password">{{'Manajero.Register_Form_Pwd_Label'|translate}}*</label>
+                                        <label for="password">{{'Manajero.Register_Form_Pwd_Label'|translate}}&#42;</label>
                                         <div class="password-input d-flex align-items-center flex-row">
                                             <input [type]="showPassword ? 'text' : 'password'"
                                                    [ngStyle]="{ border: 'none', backgroundColor: '#fff' }"
@@ -131,7 +134,7 @@
                             <div id="test-l-3" class="content ">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="cfPassword">{{'Manajero.Register_Form_CfPwd_Label'|translate}}</label>
+                                        <label for="cfPassword">{{'Manajero.Register_Form_CfPwd_Label'|translate}}&#42;</label>
                                         <div class="password-input d-flex align-items-center flex-row">
                                             <input [type]="showPassword ? 'text' : 'password'"
                                                    [ngStyle]="{ border: 'none', backgroundColor: '#fff' }"
@@ -163,42 +166,41 @@
                                         </div>
                                     </div>
                                 </div>
-                                
                             </div>
                             <div id="test-l-4" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="answer1">What is the name of your first pet?&#42;</label>
+                                        <label for="answer1">{{'Manajero.Register_Form_Answer_1_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer1" name="answer"
-                                               id="answer1" placeholder="Enter your answer"/>
+                                               id="answer1" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer1.invalid && answer1.touched)" class="col-lg-12">
                                             <div *ngIf="answer1.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div> 
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label for="answer2">What is your favorite color?&#42;</label>
+                                        <label for="answer2">{{'Manajero.Register_Form_Answer_2_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer2" name="answer"
-                                               id="answer2" placeholder="Enter your answer"/>
+                                               id="answer2" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer2.invalid && answer2.touched)" class="col-lg-12">
                                             <div *ngIf="answer2.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div> 
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label for="answer3">What is the name of your favorite childhood teacher?&#42;</label>
+                                        <label for="answer3">{{'Manajero.Register_Form_Answer_3_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer3" name="answer"
-                                               id="answer3" placeholder="Enter your answer"/>
+                                               id="answer3" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer3.invalid && answer3.touched)" class="col-lg-12">
                                             <div *ngIf="answer3.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div> 
                                         </div>
                                     </div>
@@ -208,12 +210,11 @@
                                             <div>
                                                 <label>
                                                     <input type="checkbox" formControlName="acceptTerms"/>
-                                                    Accept Terms and Conditions
+                                                    {{'Manajero.Register_Form_Terms'|translate}}&#42;
                                                 </label>
                                                 <div *ngIf="(acceptTerms.invalid && acceptTerms.touched)">
                                                     <div *ngIf="acceptTerms.errors?.required">
-                                                        <p class="mt-2 text-danger">You must accept the terms and conditions
-                                                            to continue.</p></div>
+                                                        <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Terms'|translate}}</p></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -263,20 +264,25 @@
 <div class="modal" style="background-color: #171941;opacity:0.98"
      tabindex="-1"
      [ngStyle]="{'display':displayStyle}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
     <div class="modal-dialog mt-5" role="document">
         <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
             <div class="modal-header">
-                <h4 class="modal-title">Token Expired</h4>
+                <h4 class="modal-title">{{'Manajero.Register_Modal_1_Title'|translate}}</h4>
             </div>
             <div class="modal-body">
                 <p>
-                    Sorry !! The Session Has Been Expired , Click On The Button To Recieve A New Link.
+                    {{'Manajero.Register_Modal_1_P'|translate}}
                 </p>
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <button (click)="callEmailRefresh()" class="btn btn-secondary mx-2 float-right">
-                        Re-generate Session
+                        {{'Manajero.Register_Modal_1_Btn'|translate}}
                     </button>
                 </div>
             </div>
@@ -286,20 +292,25 @@
 <div class="modal" style="background-color: #171941;opacity:0.98"
      tabindex="-1"
      [ngStyle]="{'display':displayStyleEmailModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
     <div class="modal-dialog mt-5" role="document">
         <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
             <div class="modal-header">
-                <h4 class="modal-title">Invalid Email address</h4>
+                <h4 class="modal-title">{{'Manajero.Register_Modal_2_Title'|translate}}</h4>
             </div>
             <div class="modal-body">
                 <p>
-                    Sorry !! You can't proceed to register your account , Click On The Button To send a rental request.
+                    {{'Manajero.Register_Modal_2_P'|translate}}
                 </p>
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <button (click)="goToRental()" class="btn btn-secondary mx-2 float-right">
-                        Send Request
+                        {{'Manajero.Register_Modal_2_Btn'|translate}}
                     </button>
                 </div>
             </div>
