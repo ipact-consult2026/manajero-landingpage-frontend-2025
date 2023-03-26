@@ -194,11 +194,14 @@ export class JoinUsComponent implements OnInit, OnDestroy {
      request.country = this.registerform.value.country?.name
     console.log(request)
     this.rentalService.sendRequest(request).subscribe(res => {
-        this.toastr.success('Your request sent successfully!', 'Success');
+        this.toastr.success('Your account activation request sent successfully!', 'Success');
         console.log(res);
       },err => {
-        console.log(err);
-        this.toastr.error('Something went wrong', 'Error');
+      if (err.status === 302) {
+        this.toastr.warning('An account with this Tax Number already exists', 'Account Activation Request Failed');
+      } else {
+        this.toastr.error('An error occurred while sending your request. Try again later ', 'Account Activation Request Failed');
+      }
       });
   }
 

@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ContactService} from '../services/ContactService/contact.service';
 import {ToastrService} from 'ngx-toastr';
+import {CountryISO, PhoneNumberFormat, SearchCountryField} from 'ngx-intl-tel-input';
 
 @Component({
     selector: 'app-contact',
@@ -12,6 +13,12 @@ export class ContactComponent implements OnInit {
 
     contactForm: FormGroup;
     buttonPrompt = 'submit';
+    // Phone NUmber Properties
+    SearchCountryField = SearchCountryField;
+    CountryISO = CountryISO;
+    PhoneNumberFormat = PhoneNumberFormat;
+    maxLengthNumber = '15';
+    preferredCountries: CountryISO[] = [CountryISO.Tunisia, CountryISO.Canada, CountryISO.Brazil];
     constructor(private contactService : ContactService, private toastService: ToastrService) {
     }
 
@@ -81,7 +88,7 @@ export class ContactComponent implements OnInit {
                     this.buttonPrompt = 'Submit'
                     this.contactForm.reset();
                 }, error: (err) => {
-                    this.toastService.error('An error occured while sending your email; Please try again', 'Error')
+                    this.toastService.error('An error occurred while sending your email; Please try again', 'Mail Not Sent')
                     this.contactForm.reset();
                 }
             })

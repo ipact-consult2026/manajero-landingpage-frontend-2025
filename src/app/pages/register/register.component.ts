@@ -19,6 +19,7 @@ export class RegisterComponent implements OnInit {
 
   displayStyle = 'none';
   displayStyleEmailModal = 'none';
+  displayStyleTermsModal = 'none';
   opacity = '0.8';
   token = '';
   _email = '';
@@ -28,6 +29,7 @@ export class RegisterComponent implements OnInit {
   authUser: AuthUser = new AuthUser();
   formRegister: FormGroup;
   showPassword = false;
+  showcfPassword = false;
   showValidationErrors = false;
   @ViewChild('captchaElem') captchaElem: ReCaptcha2Component;
   public captchaIsLoaded = false;
@@ -78,6 +80,12 @@ export class RegisterComponent implements OnInit {
   }
   openEmailPopup(){
     this.displayStyleEmailModal = 'block';
+  }
+  openTermsPopup(){
+    this.displayStyleTermsModal = 'block';
+  }
+  closeTermsPopup(){
+    this.displayStyleTermsModal = 'none';
   }
   stepPasswordIsInvalid() : boolean{
     return this.password.invalid;
@@ -166,7 +174,11 @@ export class RegisterComponent implements OnInit {
         window.location.href = 'http://localhost:4200/#/';
       },
       (err) => {
-        this.toastr.error('Unable to register', 'Service Unavailable');
+        if (err.status === 302) {
+          this.toastr.warning('An account with this email address already exists', 'Account Registration Failed');
+        } else {
+          this.toastr.error('An error occurred while adding your account. Try again later ', 'Account Registration Failed');
+        }
       }
     );
   }
@@ -225,5 +237,8 @@ export class RegisterComponent implements OnInit {
   }
   toggleShowPassword(){
     this.showPassword = !this.showPassword;
+  }
+  toggleShowCfPassword(){
+    this.showcfPassword = !this.showcfPassword;
   }
 }

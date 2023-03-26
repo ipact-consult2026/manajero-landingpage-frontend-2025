@@ -16,13 +16,31 @@
     color: #7c7b7b;
   }
 }
+.modal-terms {
+  max-width: 800px;
+}
 .modal-backdrop {
     opacity: 0.6 !important;
     background-color: #171941;
     min-width: 100vh;
     min-height: 100vh;
   }
-
+.modal-body {
+  margin: 20px;
+  h1{
+    color: #062f70;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  h2{
+    color: #1f639f;
+    font-size: 24px;
+  }
+  p, ul{
+    font-size: 16px;
+    text-align: justify;
+  }
+}
   .center {
     margin: auto;
     width: 50%;
@@ -208,6 +226,9 @@
   .line{
     display: none;
   }
+  .modal-dialog {
+    max-width: 400px;
+  }
 }
 @media only screen and (min-width: 480px) and (max-width: 767px)  {
   .step-trigger{
@@ -238,6 +259,9 @@
   }
   .line{
     display: none;
+  }
+  .modal-dialog {
+    max-width: 550px;
   }
 }
 @media only screen and (max-width: 991px) {

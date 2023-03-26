@@ -116,6 +116,12 @@
   background-color: #8597b0;
   color: #00498D;
 }
+.phone-input{
+  margin-top: 3%;
+}
+#phone{
+  border-radius: 18px;
+}
 @media (max-width: 767px) {
   .subscribe-section .subscribe-wrapper .subscribe-form button {
     position: static;
