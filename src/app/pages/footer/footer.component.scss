@@ -87,3 +87,30 @@
 .footer .widget-wrapper .footer-widget ul.links li a:hover {
   padding-left: 8px;
 }
+
+// modal terms and conditions
+.modal-terms {
+  max-width: 800px;
+}
+.modal-backdrop {
+  opacity: 0.6 !important;
+  background-color: #171941;
+  min-width: 100vh;
+  min-height: 100vh;
+}
+.modal-body {
+  margin: 20px;
+  h1{
+    color: #062f70;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  h2{
+    color: #1f639f;
+    font-size: 24px;
+  }
+  p, ul{
+    font-size: 16px;
+    text-align: justify;
+  }
+}

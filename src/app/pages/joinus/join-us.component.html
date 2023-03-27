@@ -112,7 +112,7 @@
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
                                         </div>
                                         <div *ngIf="email.errors?.email" class="w-100">
-                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Emai' |translate}}</p>
+                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -123,7 +123,7 @@
                                            id="secondEmail" [placeholder]="'Manajero.Rental_Form_Email' | translate"/>
                                     <div *ngIf="(secondEmail.invalid && secondEmail.touched)" class="col-lg-12">
                                         <div *ngIf="secondEmail.errors?.email" class="w-100">
-                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Emai' |translate}}</p>
+                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
                                         </div>
                                     </div>
                                 </div>

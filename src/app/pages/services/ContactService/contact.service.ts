@@ -3,6 +3,7 @@ import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {RentalRequest} from '../../models/rentalRequest';
 import {Observable} from 'rxjs';
 import {environment} from '../../../../environments/environment';
+import {TranslateService} from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,8 @@ export class ContactService {
       'Content-Type': 'application/json',
     }),
   };
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+  }
 
   sendEmail(body:any) {
     return this.http.post(environment.apiGateway+'administration/rentalRequest/contact', body, this.httpOptions);

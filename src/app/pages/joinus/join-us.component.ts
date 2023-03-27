@@ -225,7 +225,6 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   }
   getCountryStates(){
     this.citiesList = State.getStatesOfCountry(this.country.value.isoCode);
-    console.log(this.citiesList)
   }
   ngOnDestroy() {}
 
