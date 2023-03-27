@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {Country} from 'country-state-city';
 import {TranslationService} from '../services/TranslationService/translation.service';
-import { countryCodeEmoji, emojiCountryCode } from 'country-code-emoji';
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -23,6 +22,7 @@ countries = [];
     this.translationService.switchLang(lang);
   }
   getFlagByCountry(countryCode: string) {
-    return countryCodeEmoji(countryCode);
+    const country = this.countries.filter(c => c.isoCode === countryCode).pop();
+    return country.flag;
   }
 }
