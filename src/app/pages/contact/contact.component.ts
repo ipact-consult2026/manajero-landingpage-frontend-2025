@@ -3,6 +3,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ContactService} from '../services/ContactService/contact.service';
 import {ToastrService} from 'ngx-toastr';
 import {CountryISO, PhoneNumberFormat, SearchCountryField} from 'ngx-intl-tel-input';
+import { Contact } from '../models/Contact';
 
 @Component({
     selector: 'app-contact',
@@ -39,7 +40,6 @@ export class ContactComponent implements OnInit {
               webSiteLink: new FormControl('', []),
               phone: new FormControl('', [
                 Validators.required,
-                Validators.pattern(/^\+(?:[0-9] ?){6,14}[0-9]$/)
               ]),
               email: new FormControl('', [
                 Validators.required,
@@ -79,7 +79,9 @@ export class ContactComponent implements OnInit {
         return this.contactForm.get('message');
     }
     sendMail(){
-        this.contactService.sendEmail(this.contactForm.value).subscribe(
+        const contact: Contact = this.contactForm.value;
+        contact.phone = this.contactForm.value.phone.internationalNumber; 
+        this.contactService.sendEmail(contact).subscribe(
             {
                 next: (data: any) => {
                     this.toastService.success('Your email has been sent successfully', 'Success')
@@ -89,7 +91,7 @@ export class ContactComponent implements OnInit {
                     this.contactForm.reset();
                 }, error: (err) => {
                     this.toastService.error('An error occurred while sending your email; Please try again', 'Mail Not Sent')
-                    this.contactForm.reset();
+                    
                 }
             })
     }
