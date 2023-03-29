@@ -118,6 +118,7 @@
 	"Manajero.Rental_Form_Tax": "Enter your tax number ",
 	"Manajero.Rental_Form_Tax_Label": "Tax Registration Number",
 	"Manajero.Rental_Form_Validation_Phone": "You Should Enter A Valid Phone Number",
+	"Manajero.Rental_Form_Validation_PC": "Only numbers are accepted",
 	"Manajero.Rental_Form_Validation_Required": "Required Field",
 	"Manajero.Rental_Form_Validation_Step": "Please complete all required fields before advancing to the next step !",
 	"Manajero.Rental_Form_Website": "Enter your website link",

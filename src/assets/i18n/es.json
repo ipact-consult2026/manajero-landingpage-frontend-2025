@@ -118,6 +118,7 @@
 	"Manajero.Rental_Form_Tax": "Ingrese su número de identificación fiscal",
 	"Manajero.Rental_Form_Tax_Label": "Número de registro de impuestos",
 	"Manajero.Rental_Form_Validation_Phone": "Debe ingresar un número de teléfono válido",
+	"Manajero.Rental_Form_Validation_PC": "Solo se aceptan números",
 	"Manajero.Rental_Form_Validation_Required": "Campo requerido",
 	"Manajero.Rental_Form_Validation_Step": "¡Complete todos los campos obligatorios antes de avanzar al siguiente paso!",
 	"Manajero.Rental_Form_Website": "Ingrese el enlace de su sitio web",

@@ -80,6 +80,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       ]),
       postalCode: new FormControl('', [
         Validators.required,
+        Validators.pattern(/^[0-9]+$/),
       ]),
       webSiteLink: new FormControl('', []),
       linkedinUrl: new FormControl('', []),
@@ -190,7 +191,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   register(): void {
      const  request:RentalRequest=this.registerform.value;
      request.phone = this.registerform.value.phone.internationalNumber
-     request.secondPhone = this.registerform.value.secondPhone?.internationalNumber
+     request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ? this.registerform.value.secondPhone?.internationalNumber : ''
      request.country = this.registerform.value.country?.name
     console.log(request)
     this.rentalService.sendRequest(request).subscribe(res => {
@@ -198,7 +199,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
         console.log(res);
       },err => {
       if (err.status === 302) {
-        this.toastr.warning('An account with this Tax Number already exists', 'Account Activation Request Failed');
+        this.toastr.warning('An account with this Tax Number or Email already exists', 'Account Activation Request Failed');
       } else {
         this.toastr.error('An error occurred while sending your request. Try again later ', 'Account Activation Request Failed');
       }

@@ -118,6 +118,7 @@
 	"Manajero.Rental_Form_Tax": "Entrez votre numéro fiscal",
 	"Manajero.Rental_Form_Tax_Label": "Numéro d'enregistrement fiscal",
 	"Manajero.Rental_Form_Validation_Phone": "Vous devez entrer un numéro de téléphone valide",
+	"Manajero.Rental_Form_Validation_PC": "Seuls les chiffres sont acceptés",
 	"Manajero.Rental_Form_Validation_Required": "Champs requis",
 	"Manajero.Rental_Form_Validation_Step": "Veuillez remplir tous les champs obligatoires avant de passer à l'étape suivante !",
 	"Manajero.Rental_Form_Website": "Entrez le lien de votre site Web",

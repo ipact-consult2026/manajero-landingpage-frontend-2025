@@ -281,6 +281,9 @@
                                         <div *ngIf="postalCode.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
                                         </div>
+                                        <div *ngIf="postalCode.errors?.pattern">
+                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_PC'|translate}}</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

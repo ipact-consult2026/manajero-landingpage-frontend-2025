@@ -118,6 +118,7 @@
 	"Manajero.Rental_Form_Tax": "أدخل رقمك الضريبي",
 	"Manajero.Rental_Form_Tax_Label": "رقم التسجيل الضريبي",
 	"Manajero.Rental_Form_Validation_Phone": "يجب عليك إدخال رقم هاتف صالح",
+	"Manajero.Rental_Form_Validation_PC": "يتم قبول الأرقام فقط",
 	"Manajero.Rental_Form_Validation_Required": "خانة إلزامية",
 	"Manajero.Rental_Form_Validation_Step": "يرجى إكمال جميع الخانات المطلوبة قبل الانتقال إلى الخطوة التالية !",
 	"Manajero.Rental_Form_Website": "أدخل رابط موقع الويب الخاص بك",
