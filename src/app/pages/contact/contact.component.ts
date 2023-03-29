@@ -80,7 +80,7 @@ export class ContactComponent implements OnInit {
     }
     sendMail(){
         const contact: Contact = this.contactForm.value;
-        contact.phone = this.contactForm.value.phone.internationalNumber; 
+        contact.phone = this.contactForm.value.phone.internationalNumber;
         this.contactService.sendEmail(contact).subscribe(
             {
                 next: (data: any) => {
@@ -91,13 +91,11 @@ export class ContactComponent implements OnInit {
                     this.contactForm.reset();
                 }, error: (err) => {
                     this.toastService.error('An error occurred while sending your email; Please try again', 'Mail Not Sent')
-                    
                 }
             })
     }
     btnClick(){
         this.buttonPrompt = 'Sending';
-
     }
 
 }
