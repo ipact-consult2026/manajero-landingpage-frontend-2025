@@ -1,22 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import {TranslateService} from "@ngx-translate/core";
-
+import {Country} from 'country-state-city';
+import {TranslationService} from '../services/TranslationService/translation.service';
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
-
-  constructor(private translate: TranslateService) {
-    translate.setDefaultLang('en');
-    translate.addLangs(['en', 'fr' , 'ar', 'es', 'pt']);
-    translate.use('en');
+countries = [];
+  constructor(public translationService : TranslationService) {
   }
 
   ngOnInit(): void {
+    this.countries.push(Country.getCountryByCode('GB'))
+    this.countries.push(Country.getCountryByCode('FR'))
+    this.countries.push(Country.getCountryByCode('ES'))
+    this.countries.push(Country.getCountryByCode('PT'))
+    this.countries.push(Country.getCountryByCode('SA'))
   }
   switchLang(lang: string) {
-    this.translate.use(lang);
+    this.translationService.switchLang(lang);
+  }
+  getFlagByCountry(countryCode: string) {
+    const country = this.countries.filter(c => c.isoCode === countryCode).pop();
+    return country.flag;
   }
 }

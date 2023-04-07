@@ -12,7 +12,7 @@
                                 name="subs-fname"
                                 id="subs-fname"
 
-                                [placeholder]="'Manajero.Contact_FN' | translate"
+                                [placeholder]="('Manajero.Contact_FN' | translate) + '&#42;'"
                         />
 
                         <input
@@ -20,7 +20,7 @@
                                 type="text"
                                 name="subs-lname"
                                 id="subs-lname"
-                                [placeholder]="'Manajero.Contact_LN' | translate"
+                                [placeholder]="('Manajero.Contact_LN' | translate )+ '&#42;'"
                         />
                     </div>
                     <div class="contact-wrapper">
@@ -47,7 +47,7 @@
                             type="text"
                             name="subs-company"
                             id="subs-company"
-                            [placeholder]="'Manajero.Contact_Company' | translate"
+                            [placeholder]="('Manajero.Contact_Company' | translate) + '&#42;'"
                     />
                     <div class="contact-wrapper">
                         <div *ngIf="(companyName.invalid && companyName.touched)">
@@ -64,21 +64,32 @@
                                 id="subs-website"
                                 [placeholder]="'Manajero.Contact_Website' | translate"
                         />
-                        <input
-                                [formControlName]="'phone'"
-                                type="text"
-                                name="subs-phone"
-                                id="subs-phone"
-                                [placeholder]="'Manajero.Contact_Phone' | translate"
-                        />
+                        <div class="col-md-6 phone-input">
+                            <ngx-intl-tel-input
+                                id="phone"
+                                class="form-control"
+                                [preferredCountries]="preferredCountries"
+                                [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                                [selectedCountryISO]="CountryISO.Tunisia"
+                                [maxLength]="maxLengthNumber"
+                                [enableAutoCountrySelect]="true"
+                                [enablePlaceholder]="true"
+                                [selectFirstCountry]="false"
+                                [searchCountryFlag]="true"
+                                [phoneValidation]="true"
+                                [separateDialCode]="true"
+                                [numberFormat]="PhoneNumberFormat.National"
+                                formControlName="phone">
+                        </ngx-intl-tel-input>
+                        </div>
                     </div>
                     <div class="contact-wrapper">
                         <div *ngIf="(phone.invalid && phone.touched)">
                             <div *ngIf="phone.errors?.required">
-                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation1' | translate}}</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation_1' | translate}}</p>
                             </div>
-                            <div *ngIf="phone.errors?.pattern">
-                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation2' | translate}}</p>
+                            <div *ngIf="phone.errors && !phone.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation_2' | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -87,15 +98,15 @@
                             type="email"
                             name="subs-email"
                             id="subs-email"
-                            [placeholder]="'Manajero.Contact_Email' | translate"
+                            [placeholder]="('Manajero.Contact_Email' | translate )+ '&#42;'"
                     />
                     <div class="contact-wrapper">
                         <div *ngIf="(email.invalid && email.touched)">
                             <div *ngIf="email.errors?.required">
-                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation1' | translate}}</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation_1' | translate}}</p>
                             </div>
                             <div *ngIf="email.errors?.email">
-                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation2' | translate}}</p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation_2' | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -104,12 +115,12 @@
                             type="text"
                             name="subs-subject"
                             id="subs-subject"
-                            [placeholder]="'Manajero.Contact_Subject' | translate"
+                            [placeholder]="('Manajero.Contact_Subject' | translate) + '&#42;'"
                     />
                     <div class="contact-wrapper">
                         <div *ngIf="(subject.invalid && subject.touched)">
                             <div *ngIf="subject.errors?.required">
-                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Subject_Validation' | translate}}/p>
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Subject_Validation' | translate}}</p>
                             </div>
                         </div>
                     </div>
@@ -117,7 +128,7 @@
                             [formControlName]="'message'"
                             name="subs-message"
                             id="subs-message"
-                            [placeholder]="'Manajero.Contact_Message' | translate"
+                            [placeholder]="('Manajero.Contact_Message' | translate )+ '&#42;'"
                     ></textarea>
                     <div class="contact-wrapper">
                         <div *ngIf="(message.invalid && message.touched)">

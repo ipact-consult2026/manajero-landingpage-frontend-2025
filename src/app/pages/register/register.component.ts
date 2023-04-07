@@ -19,6 +19,7 @@ export class RegisterComponent implements OnInit {
 
   displayStyle = 'none';
   displayStyleEmailModal = 'none';
+  displayStyleTermsModal = 'none';
   opacity = '0.8';
   token = '';
   _email = '';
@@ -28,6 +29,7 @@ export class RegisterComponent implements OnInit {
   authUser: AuthUser = new AuthUser();
   formRegister: FormGroup;
   showPassword = false;
+  showcfPassword = false;
   showValidationErrors = false;
   @ViewChild('captchaElem') captchaElem: ReCaptcha2Component;
   public captchaIsLoaded = false;
@@ -70,17 +72,29 @@ export class RegisterComponent implements OnInit {
   get acceptTerms() {
     return this.formRegister.get('acceptTerms');
   }
+  get recaptcha(){
+    return this.formRegister.get('recaptcha');
+  }
   openPopup() {
     this.displayStyle = 'block';
   }
   openEmailPopup(){
     this.displayStyleEmailModal = 'block';
   }
+  openTermsPopup(){
+    this.displayStyleTermsModal = 'block';
+  }
+  closeTermsPopup(){
+    this.displayStyleTermsModal = 'none';
+  }
   stepPasswordIsInvalid() : boolean{
     return this.password.invalid;
   }
   stepcfPasswordIsInvalid() : boolean{
     return this.cfPassword.invalid;
+  }
+  stepSecurityIsInvalid() : boolean{
+    return this.answer1.invalid || this.answer2.invalid || this.answer3.invalid || this.acceptTerms.invalid || this.recaptcha.invalid
   }
   ngOnInit(): void {
     this.route.queryParamMap
@@ -160,7 +174,11 @@ export class RegisterComponent implements OnInit {
         window.location.href = 'http://localhost:4200/#/';
       },
       (err) => {
-        this.toastr.error('Something went wrong', 'Error');
+        if (err.status === 302) {
+          this.toastr.warning('An account with this email address already exists', 'Account Registration Failed');
+        } else {
+          this.toastr.error('An error occurred while adding your account. Try again later ', 'Account Registration Failed');
+        }
       }
     );
   }
@@ -170,8 +188,11 @@ export class RegisterComponent implements OnInit {
     this.us.refreshToken(this._email).subscribe(
         (res: any) => {
           console.log(res.token)
-          window.location.href = 'http://localhost:4201/#/register/'+this._email+'/'+res.token+'/'+this.matriculate;
+          window.location.href = 'http://localhost:4201/#/register?email='+this._email+'&token='+res.token+'&mat='+this.matriculate;
           window.location.reload()
+        },
+        (err) => {
+          this.toastr.error('Unable to regenerate Session', 'Service Unavailable');
         }
     );
   }
@@ -216,5 +237,8 @@ export class RegisterComponent implements OnInit {
   }
   toggleShowPassword(){
     this.showPassword = !this.showPassword;
+  }
+  toggleShowCfPassword(){
+    this.showcfPassword = !this.showcfPassword;
   }
 }

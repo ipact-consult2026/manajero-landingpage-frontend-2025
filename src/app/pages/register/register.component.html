@@ -33,55 +33,46 @@
                     <div class="bs-stepper-header">
                         <div class="step" data-target="#test-l-1">
                             <button class="step-trigger">
-                  <span class="bs-stepper-circle">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
                       <i title="Avatar" alt="logo-avatar" class="tim-icons icon-single-02"> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">{{'Manajero.Register_Step_1'|translate}}</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email ? '#0E6707FF' : '#095193'}">{{'Manajero.Register_Step_1'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
                         <div class="step" data-target="#test-l-2">
                             <button class="step-trigger">
-                  <span class="bs-stepper-circle">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
                       <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">{{'Manajero.Register_Step_2'|translate}}</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email ? 'rgb(9,81,147)' : '#39434d',
+                                              'color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() ? '#0E6707FF' : '#0f63b0'}">{{'Manajero.Register_Step_2'|translate}}</span>
                             </button>
                         </div>
                         <div class="line"></div>
                         <div class="step" data-target="#test-l-3">
-                            <button class="step-trigger" [disabled]="(stepPasswordIsInvalid())">
-                  <span class="bs-stepper-circle">
+                            <button class="step-trigger" [disabled]="(stepPasswordIsInvalid() || stepcfPasswordIsInvalid())">
+                  <span class="bs-stepper-circle" [ngStyle]="{'background-color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() && !stepSecurityIsInvalid() ? '#0E6707FF' : '#0f63b0'}">
                     <span class="icon icon-light">
-                      <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
+                     <i class="lni lni-protection"></i>
                     </span>
                   </span>
-                                <span class="bs-stepper-label">{{'Manajero.Register_Step_3'|translate}}</span>
-                            </button>
-                        </div>
-                        <div class="line"></div>
-                        <div class="step" data-target="#test-l-4">
-                            <button class="step-trigger" [disabled]="(stepPasswordIsInvalid() || stepcfPasswordIsInvalid())"> 
-                  <span class="bs-stepper-circle">
-                    <span class="icon icon-light">
-                      <i title="Lock" alt="logo-lock" class="tim-icons icon-lock-circle "> </i>
-                    </span>
-                  </span>
-                                <span class="bs-stepper-label">4 - Security Questions</span>
+                                <span class="bs-stepper-label" [ngStyle]="{'color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid ? 'rgb(9,81,147)' : '#39434d',
+                                              'color': _email && !stepPasswordIsInvalid() && !stepcfPasswordIsInvalid() && !stepSecurityIsInvalid() ? '#0E6707FF' : '#0f63b0'}">{{'Manajero.Register_Step_3'|translate}}</span>
                             </button>
                         </div>
                     </div>
                     <div class="bs-stepper-content">
                         <form (ngSubmit)="callRegister()" [formGroup]="formRegister">
-                            <p>{{'Manajero.Register_Form_Mandatory'|translate}}</p>
+                            <p>{{'Manajero.Register_Form_Mandatory'|translate}}(&#42;)</p>
                             <div id="test-l-1" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="email">{{'Manajero.Register_Form_Email_Label'|translate}}*</label>
+                                        <label for="email">{{'Manajero.Register_Form_Email_Label'|translate}}&#42;</label>
                                         <input name="email" id="email" formControlName="email" type="text"
                                                class="form-control input"
                                                disabled
@@ -92,7 +83,7 @@
                             <div id="test-l-2" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="password">{{'Manajero.Register_Form_Pwd_Label'|translate}}*</label>
+                                        <label for="password">{{'Manajero.Register_Form_Pwd_Label'|translate}}&#42;</label>
                                         <div class="password-input d-flex align-items-center flex-row">
                                             <input [type]="showPassword ? 'text' : 'password'"
                                                    [ngStyle]="{ border: 'none', backgroundColor: '#fff' }"
@@ -127,29 +118,27 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div id="test-l-3" class="content ">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="cfPassword">{{'Manajero.Register_Form_CfPwd_Label'|translate}}</label>
+                                        <label for="cfPassword">{{'Manajero.Register_Form_CfPwd_Label'|translate}}&#42;</label>
                                         <div class="password-input d-flex align-items-center flex-row">
-                                            <input [type]="showPassword ? 'text' : 'password'"
+                                            <input [type]="showcfPassword ? 'text' : 'password'"
                                                    [ngStyle]="{ border: 'none', backgroundColor: '#fff' }"
                                                    class="form-control"
                                                    name="cfPassword" id="cfPassword" formControlName="cfPassword"
                                                    [placeholder]="'Manajero.Register_Form_CfPwd'|translate"/>
                                             <span class="show-password-icon">
                                                 <i
-                                                        *ngIf="!showPassword"
+                                                        *ngIf="!showcfPassword"
                                                         class="fa fa-eye"
                                                         aria-hidden="true"
-                                                        (click)="toggleShowPassword()"
+                                                        (click)="toggleShowCfPassword()"
                                                 ></i>
                                               <i
-                                                      *ngIf="showPassword"
+                                                      *ngIf="showcfPassword"
                                                       class="fa fa-eye-slash"
                                                       aria-hidden="true"
-                                                      (click)="toggleShowPassword()"
+                                                      (click)="toggleShowCfPassword()"
                                               ></i>
                                             </span>
                                         </div>
@@ -163,42 +152,41 @@
                                         </div>
                                     </div>
                                 </div>
-                                
                             </div>
-                            <div id="test-l-4" class="content">
+                            <div id="test-l-3" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label for="answer1">What is the name of your first pet?&#42;</label>
+                                        <label for="answer1">{{'Manajero.Register_Form_Answer_1_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer1" name="answer"
-                                               id="answer1" placeholder="Enter your answer"/>
+                                               id="answer1" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer1.invalid && answer1.touched)" class="col-lg-12">
                                             <div *ngIf="answer1.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div> 
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label for="answer2">What is your favorite color?&#42;</label>
+                                        <label for="answer2">{{'Manajero.Register_Form_Answer_2_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer2" name="answer"
-                                               id="answer2" placeholder="Enter your answer"/>
+                                               id="answer2" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer2.invalid && answer2.touched)" class="col-lg-12">
                                             <div *ngIf="answer2.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div> 
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label for="answer3">What is the name of your favorite childhood teacher?&#42;</label>
+                                        <label for="answer3">{{'Manajero.Register_Form_Answer_3_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer3" name="answer"
-                                               id="answer3" placeholder="Enter your answer"/>
+                                               id="answer3" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer3.invalid && answer3.touched)" class="col-lg-12">
                                             <div *ngIf="answer3.errors?.required">
-                                                <p class="mt-2 text-danger">Required Field</p>
+                                                <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div> 
                                         </div>
                                     </div>
@@ -208,12 +196,14 @@
                                             <div>
                                                 <label>
                                                     <input type="checkbox" formControlName="acceptTerms"/>
-                                                    Accept Terms and Conditions
+                                                    &nbsp;&nbsp;{{'Manajero.Register_Form_Terms_1'|translate}}
+                                                    <a href="javascript:void(0)" (click)="openTermsPopup()">
+                                                        {{'Manajero.Register_Form_Terms_2'|translate}}&#42;
+                                                    </a>
                                                 </label>
                                                 <div *ngIf="(acceptTerms.invalid && acceptTerms.touched)">
                                                     <div *ngIf="acceptTerms.errors?.required">
-                                                        <p class="mt-2 text-danger">You must accept the terms and conditions
-                                                            to continue.</p></div>
+                                                        <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Terms'|translate}}</p></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -263,20 +253,25 @@
 <div class="modal" style="background-color: #171941;opacity:0.98"
      tabindex="-1"
      [ngStyle]="{'display':displayStyle}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
     <div class="modal-dialog mt-5" role="document">
         <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
             <div class="modal-header">
-                <h4 class="modal-title">Token Expired</h4>
+                <h4 class="modal-title">{{'Manajero.Register_Modal_1_Title'|translate}}</h4>
             </div>
             <div class="modal-body">
                 <p>
-                    Sorry !! The Session Has Been Expired , Click On The Button To Recieve A New Link.
+                    {{'Manajero.Register_Modal_1_P'|translate}}
                 </p>
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <button (click)="callEmailRefresh()" class="btn btn-secondary mx-2 float-right">
-                        Re-generate Session
+                        {{'Manajero.Register_Modal_1_Btn'|translate}}
                     </button>
                 </div>
             </div>
@@ -286,20 +281,140 @@
 <div class="modal" style="background-color: #171941;opacity:0.98"
      tabindex="-1"
      [ngStyle]="{'display':displayStyleEmailModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
     <div class="modal-dialog mt-5" role="document">
         <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
             <div class="modal-header">
-                <h4 class="modal-title">Invalid Email address</h4>
+                <h4 class="modal-title">{{'Manajero.Register_Modal_2_Title'|translate}}</h4>
             </div>
             <div class="modal-body">
                 <p>
-                    Sorry !! You can't proceed to register your account , Click On The Button To send a rental request.
+                    {{'Manajero.Register_Modal_2_P'|translate}}
                 </p>
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <button (click)="goToRental()" class="btn btn-secondary mx-2 float-right">
-                        Send Request
+                        {{'Manajero.Register_Modal_2_Btn'|translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" style="background-color: #171941;opacity:0.98"
+     tabindex="-1"
+     [ngStyle]="{'display':displayStyleTermsModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="modal-dialog mt-5 modal-terms" role="document">
+        <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
+            <div class="modal-header">
+                <h1 class="modal-title">{{'Manajero.Terms_Title'|translate}}</h1>
+                <i class="lni lni-close" (click)="closeTermsPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
+            </div>
+            <div class="modal-body">
+                <p>{{'Manajero.Terms_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_P2'|translate}}</p>
+                <h1>{{'Manajero.Terms_T1'|translate}}</h1>
+                <h2>{{'Manajero.Terms_T1_Interpretation'|translate}}</h2>
+                <p>{{'Manajero.Terms_T1_Interpretation_P'|translate}}</p>
+                <h2>{{'Manajero.Terms_T1_Definition'|translate}}</h2>
+                <p>{{'Manajero.Terms_T1_Definition_P'|translate}}</p>
+                <ul>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_1_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_1_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_2_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_2_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_3_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_3_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_4_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_4_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_5_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_5_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_6_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_6_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_7_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_7_P'|translate}}</p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_8_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_8_P'|translate}}
+                            <a href="www.manajero.com" rel="external nofollow noopener" target="_blank">www.manajero.com</a>
+                        </p>
+                    </li>
+                    <li>
+                        <p><strong>{{'Manajero.Terms_T1_Definition_9_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_9_P'|translate}}</p>
+                    </li>
+                </ul>
+                <h1>{{'Manajero.Terms_T2'|translate}}</h1>
+                <p>{{'Manajero.Terms_T2_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_T2_P2'|translate}}</p>
+                <p>{{'Manajero.Terms_T2_P3'|translate}}</p>
+                <p>{{'Manajero.Terms_T2_P4'|translate}}</p>
+                <p>{{'Manajero.Terms_T2_P5'|translate}}</p>
+                <h1>{{'Manajero.Terms_T3'|translate}}</h1>
+                <p>{{'Manajero.Terms_T3_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_T3_P2'|translate}}</p>
+                <p>{{'Manajero.Terms_T3_P3'|translate}}</p>
+                <h1>{{'Manajero.Terms_T4'|translate}}</h1>
+                <p>{{'Manajero.Terms_T4_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_T4_Pé'|translate}}</p>
+                <h1>{{'Manajero.Terms_T5'|translate}}</h1>
+                <p>{{'Manajero.Terms_T5_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_T5_P2'|translate}}</p>
+                <p>{{'Manajero.Terms_T5_P3'|translate}}</p>
+                <h1>{{'Manajero.Terms_T6'|translate}}</h1>
+                <p>{{'Manajero.Terms_T6_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_T6_P2'|translate}}</p>
+                <p>{{'Manajero.Terms_T6_P3'|translate}}</p>
+                <h1>{{'Manajero.Terms_T8'|translate}}</h1>
+                <p>{{'Manajero.Terms_T8_P'|translate}}</p>
+                <h1>{{'Manajero.Terms_T9'|translate}}</h1>
+                <p>{{'Manajero.Terms_T9_P'|translate}}</p>
+                <h1>{{'Manajero.Terms_T10'|translate}}</h1>
+                <p>{{'Manajero.Terms_T10_P'|translate}}</p>
+                <h1>{{'Manajero.Terms_T11'|translate}}</h1>
+                <p>{{'Manajero.Terms_T11_P'|translate}}</p>
+                <h1>{{'Manajero.Terms_T12'|translate}}</h1>
+                <h2>{{'Manajero.Terms_T12_Severability'|translate}}</h2>
+                <p>{{'Manajero.Terms_T12_Severability_P'|translate}}</p>
+                <h2>{{'Manajero.Terms_T12_Waiver'|translate}}</h2>
+                <p>{{'Manajero.Terms_T12_Waiver_P'|translate}}</p>
+                <h1>{{'Manajero.Terms_T13'|translate}}</h1>
+                <p>{{'Manajero.Terms_T13_P'|translate}}</p>
+                <h1>{{'Manajero.Terms_T14'|translate}}</h1>
+                <p>{{'Manajero.Terms_T14_P1'|translate}}</p>
+                <p>{{'Manajero.Terms_T14_P2'|translate}}</p>
+                <h1>{{'Manajero.Terms_T15'|translate}}</h1>
+                <p>{{'Manajero.Terms_T15_P'|translate}}</p>
+                <ul>
+                    <li>
+                        <p>{{'Manajero.Terms_T15_1'|translate}}</p>
+                    </li>
+                    <li>
+                        <p>{{'Manajero.Terms_T15_2'|translate}}
+                            <a href="www.manajero.com/contact" rel="external nofollow noopener" target="_blank">www.manajero.com/contact</a>
+                        </p>
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <button (click)="closeTermsPopup()" class="btn btn-secondary mx-2 float-right">
+                        {{'Manajero.Terms_Button'|translate}}
                     </button>
                 </div>
             </div>
