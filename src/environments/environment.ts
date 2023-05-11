@@ -5,8 +5,8 @@
 export const environment = {
   production: false,
   apiRequest: 'http://localhost:8092/',
-  apiRegister:'http://localhost:8070/',
-  apiGateway: 'http://localhost:8888/',
+  apiRegister:'http://102.219.178.33:8070/',
+  apiGateway: 'http://102.219.178.33:8888/',
   captchaKey : '6LcOAP4kAAAAAHaQf-kv9WbmFvKmAOc44qIG2QoK',
   };
 

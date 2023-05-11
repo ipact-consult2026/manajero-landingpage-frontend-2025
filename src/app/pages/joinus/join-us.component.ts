@@ -191,12 +191,17 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   register(): void {
      const  request:RentalRequest=this.registerform.value;
      request.phone = this.registerform.value.phone.internationalNumber
-     request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ? this.registerform.value.secondPhone?.internationalNumber : ''
+     request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ?
+         this.registerform.value.secondPhone?.internationalNumber : ''
      request.country = this.registerform.value.country?.name
     console.log(request)
     this.rentalService.sendRequest(request).subscribe(res => {
+      if((res.status=== 'APPROVED')||(res.status=== 'BLOCKED') ){
+        this.toastr.info('this request is ' + res.status , 'Information');
+      }else if(res.status === 'PENDING'){
         this.toastr.success('Your account activation request sent successfully!', 'Success');
         console.log(res);
+      }
       },err => {
       if (err.status === 302) {
         this.toastr.warning('An account with this Tax Number or Email already exists', 'Account Activation Request Failed');
