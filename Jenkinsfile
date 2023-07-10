@@ -36,6 +36,18 @@ pipeline {
 	  echo "Current branch name: ${targetBranch}"
       }
     }
+	   stages {
+        stage('Clean') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Install') {
+            steps {
+                sh 'npm install'
+            }
+        }
           
  //     stage ('Clean install') {
 	// when {
