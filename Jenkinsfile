@@ -38,7 +38,7 @@ pipeline {
     }
         stage('Clean') {
             steps {
-                sh 'npm ci'
+                sh 'npm cache clean --force'
             }
         }
 
