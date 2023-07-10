@@ -25,7 +25,7 @@ pipeline {
     stage('Github') { 
       steps {
 	script { 
-	branchName = params.BRANCH_NAME
+	branchName = 'main' //params.BRANCH_NAME
         targetBranch = branchName
 		
           git branch: branchName,
