@@ -20,7 +20,17 @@ pipeline {
     tools {
         nodejs 'NodeJsManjero'
     }
+stage('Check Node.js version') {
+  steps {
+    sh 'node --version'
+  }
+}
 
+stage('Check Angular CLI version') {
+  steps {
+    sh 'ng version'
+  }
+}
   stages {
     stage('Github') { 
       steps {
