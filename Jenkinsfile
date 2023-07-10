@@ -29,7 +29,7 @@ pipeline {
         targetBranch = branchName
 		
           git branch: branchName,
-          url: 'https://github.com/ipactconsult/Manajero-Backend-Finance.git',
+          url: 'https://github.com/ipactconsult/manajero-client-webapp.git',
           credentialsId: '25de6556-1ef2-49dd-87ff-cbad5afa4622'
       }
 	  echo "Current branch name: ${branchName}"
