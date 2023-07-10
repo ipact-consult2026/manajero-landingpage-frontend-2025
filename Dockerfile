@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json /app/
 RUN npm install 
 COPY ./ /app/
-RUN NODE_ENV=NodeJsManjero ng build --output-path=dist 
+RUN /var/lib/jenkins/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation/NodeJsManjero/bin/ng build --output-path=dist 
 
 
 
