@@ -7,7 +7,7 @@ COPY ./ /app/
 RUN ./node_modules/.bin/ng --output-path=dist
 
 # Run Stage
-FROM caddy:latest as production-stage
-COPY --from=build /app/dist /usr/share/caddy/html
+FROM nginx:1.21-alpine as production-stage
+COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 4201
-CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile"]
+CMD ["nginx", "-g", "daemon off;"]
