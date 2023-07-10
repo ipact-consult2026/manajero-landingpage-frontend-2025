@@ -18,7 +18,7 @@ pipeline {
 	string(name: 'CHANGE_TARGET', defaultValue: '', description: 'Git change ID for the target merge requests')
     }
     tools {
-        nodejs 'nodeJSInstallationName'
+        nodejs 'NodeJsManjero'
     }
 
   stages {
