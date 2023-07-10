@@ -17,11 +17,12 @@ pipeline {
         string(name: 'CHANGE_ID', defaultValue: '', description: 'Git change ID for merge requests')
 	string(name: 'CHANGE_TARGET', defaultValue: '', description: 'Git change ID for the target merge requests')
     }
-    tools {
+ tools {
         nodejs 'NodeJsManjero'
     }
+   
 
-}
+
   stages {
 	  stage('Check Node.js version') {
   steps {
@@ -33,6 +34,7 @@ stage('Check Angular CLI version') {
   steps {
     sh 'ng version'
   }
+}
     stage('Github') { 
       steps {
 	script { 
