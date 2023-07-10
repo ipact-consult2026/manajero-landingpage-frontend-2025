@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json /app/
 RUN npm install 
 COPY ./ /app/
-RUN ng build --output-path=dist 
+RUN NODE_ENV=NodeJsManjero ng build --output-path=dist 
 
 
 
