@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json /app/
 RUN npm install 
 COPY ./ /app/
-RUN /usr/bin/ng build --output-path=dist
+RUN ng build --output-path=dist --configuration=production
 
 # Run Stage
 FROM nginx:1.21-alpine as production-stage
