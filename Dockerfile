@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json /app/
 RUN npm install 
 COPY ./ /app/
-RUN node_modules/bin/ng build --output-path=dist 
+RUN ng build --output-path=dist 
 
 
 
