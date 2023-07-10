@@ -67,7 +67,7 @@ pipeline {
             }
 	  }
       steps {
-                 sh 'ng build --output-path=dist --prod=true'
+                 sh 'ng build --output-path=dist'
       }
     }
      
