@@ -137,7 +137,7 @@ stage('Check Angular CLI version') {
             }
            steps {
 		  sh "docker pull ${PROD_TAG}"
-   		sh "docker run -d --name FrontClient-prod -p 4201:4201 ${PROD_TAG}"   
+   		sh "docker run -d --name FrontClient-prod -p 4201:80 ${PROD_TAG}"   
 	   } 
 	}
 
