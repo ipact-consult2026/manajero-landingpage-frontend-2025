@@ -4,9 +4,7 @@ WORKDIR /app
 COPY package*.json /app/
 RUN npm install 
 COPY ./ /app/
-RUN /var/lib/jenkins/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation/NodeJsManjero/bin/ng build --output-path=dist 
-
-
+RUN /var/lib/jenkins/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation/NodeJsManjero/bin/ng build --output-path=dist
 
 # Run Stage
 FROM nginx:1.21-alpine as production-stage
