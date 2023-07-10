@@ -13,12 +13,12 @@ pipeline {
      PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-prod"
     }
 	parameters {
-ng build  --configuration production
-
 	string(name: 'BRANCH_NAME', defaultValue: "${scm.branches[0].name}", description: 'Git branch name')
-
         string(name: 'CHANGE_ID', defaultValue: '', description: 'Git change ID for merge requests')
 	string(name: 'CHANGE_TARGET', defaultValue: '', description: 'Git change ID for the target merge requests')
+    }
+    tools {
+        nodejs 'nodeJSInstallationName'
     }
 
   stages {
@@ -56,9 +56,7 @@ ng build  --configuration production
             }
 	  }
       steps {
-         withSonarQubeEnv('nodeJSInstallationName') { 
-                 sh 'npm run build'
-         }
+                 sh 'npm run build -- --output-path=dist --prod=true'
       }
     }
      
