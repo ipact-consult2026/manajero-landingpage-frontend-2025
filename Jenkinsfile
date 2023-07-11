@@ -106,13 +106,6 @@ pipeline {
 //             }
 //         }
 
- stage('Verify User') {
-            steps {
-                script {
-                    sh "whoami"
-                }
-            }
-        }
 
         stage('Deploy to Prod') {
             when {
@@ -121,7 +114,7 @@ pipeline {
 		}
             }
            steps {
-   		sh "ansible-playbook ansible/k8s.yml -i ansible/inventory/host.yml"   
+   		sh "sudo ansible-playbook ansible/k8s.yml -i ansible/inventory/host.yml"   
 	   } 
 	}
 
