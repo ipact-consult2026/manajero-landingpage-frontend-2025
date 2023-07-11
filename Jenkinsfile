@@ -24,21 +24,10 @@ pipeline {
 
 
   stages {
-	  stage('Check Node.js version') {
-  steps {
-    sh 'node --version'
-  }
-}
-
-stage('Check Angular CLI version') {
-  steps {
-    sh 'ng version'
-  }
-}
     stage('Github') { 
       steps {
 	script { 
-	branchName = 'main' //params.BRANCH_NAME
+	branchName = 'K8S-ansible' //params.BRANCH_NAME
         targetBranch = branchName
 		
           git branch: branchName,
