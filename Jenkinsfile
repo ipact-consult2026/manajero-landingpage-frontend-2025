@@ -106,6 +106,14 @@ pipeline {
 //             }
 //         }
 
+ stage('Verify User') {
+            steps {
+                script {
+                    sh "whoami"
+                }
+            }
+        }
+
         stage('Deploy to Prod') {
             when {
                 expression { 
