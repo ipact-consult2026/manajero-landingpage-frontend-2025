@@ -27,7 +27,7 @@ pipeline {
     stage('Github') { 
       steps {
 	script { 
-	branchName = 'K8S-ansible' //params.BRANCH_NAME
+	branchName = 'main' //params.BRANCH_NAME
         targetBranch = branchName
 		
           git branch: branchName,
@@ -49,18 +49,6 @@ pipeline {
                 sh 'npm install'
             }
         }
-          
- //     stage ('Clean install') {
-	// when {
- //         expression { 
- //           (params.CHANGE_ID != null)  && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging'))
- //            }
- //     }
-	// steps {
- //        sh 'npm ci'
- //        echo 'clean stage done'
- //      }
- //    }
   
     stage ('Build') {
 	when {
@@ -125,8 +113,7 @@ pipeline {
 		}
             }
            steps {
-		  sh "docker pull ${PROD_TAG}"
-   		sh "docker run -d --name FrontClient-prod -p 4201:80 ${PROD_TAG}"   
+   		sh "ansible-playbook ansible/kubernetes.yml -i ansible/inventory/host.yml"   
 	   } 
 	}
 
