@@ -38,73 +38,73 @@ pipeline {
 	  echo "Current branch name: ${targetBranch}"
       }
     }
-        stage('Clean') {
-            steps {
-                sh 'npm cache clean --force'
-            }
-        }
+//         stage('Clean') {
+//             steps {
+//                 sh 'npm cache clean --force'
+//             }
+//         }
 
-        stage('Install') {
-            steps {
-                sh 'npm install'
-            }
-        }
+//         stage('Install') {
+//             steps {
+//                 sh 'npm install'
+//             }
+//         }
   
-    stage ('Build') {
-	when {
-         expression { 
-          (params.CHANGE_ID != null)  && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging'))
-            }
-	  }
-      steps {
-                 sh 'ng build --output-path=dist'
-      }
-    }
+//     stage ('Build') {
+// 	when {
+//          expression { 
+//           (params.CHANGE_ID != null)  && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging'))
+//             }
+// 	  }
+//       steps {
+//                  sh 'ng build --output-path=dist'
+//       }
+//     }
      
-    stage('Build Docker') {
-    when {
-        expression {
-          (params.CHANGE_ID != null)  && ((targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'develop'))
-        }
-    }
-    steps {
-        script {
-            if (targetBranch == 'staging') {
-                sh "docker build -t ${STAGING_TAG} ."
-            } else if (targetBranch == 'main') {
-                sh "docker build -t ${PROD_TAG} ."
-            } else if (targetBranch == 'develop') {
-                sh "docker build -t ${DEV_TAG} ."
-            }
-        }
-    }
-}
+//     stage('Build Docker') {
+//     when {
+//         expression {
+//           (params.CHANGE_ID != null)  && ((targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'develop'))
+//         }
+//     }
+//     steps {
+//         script {
+//             if (targetBranch == 'staging') {
+//                 sh "docker build -t ${STAGING_TAG} ."
+//             } else if (targetBranch == 'main') {
+//                 sh "docker build -t ${PROD_TAG} ."
+//             } else if (targetBranch == 'develop') {
+//                 sh "docker build -t ${DEV_TAG} ."
+//             }
+//         }
+//     }
+// }
 
         
-     stage('Docker Login'){
-	     when {
-        expression {
-          (params.CHANGE_ID != null)  && ((targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'develop'))
-        }
-    }
-            steps{
-                withCredentials([usernamePassword(credentialsId: 'my-dockerhub-creds', usernameVariable: 'DOCKERHUB_USERNAME', passwordVariable: 'DOCKERHUB_PASSWORD')]) {
-                sh "docker login -u ${DOCKERHUB_USERNAME} -p ${DOCKERHUB_PASSWORD}"
-    }
-  }
+//      stage('Docker Login'){
+// 	     when {
+//         expression {
+//           (params.CHANGE_ID != null)  && ((targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'develop'))
+//         }
+//     }
+//             steps{
+//                 withCredentials([usernamePassword(credentialsId: 'my-dockerhub-creds', usernameVariable: 'DOCKERHUB_USERNAME', passwordVariable: 'DOCKERHUB_PASSWORD')]) {
+//                 sh "docker login -u ${DOCKERHUB_USERNAME} -p ${DOCKERHUB_PASSWORD}"
+//     }
+//   }
 
-        }
+//         }
         
-	stage('Docker Push'){
-		when {
-        expression {
-          (params.CHANGE_ID != null)  && ((targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'develop'))
-        }
-    }
-            steps{
-                sh 'docker push $DOCKERHUB_USERNAME/frontclient --all-tags '
-            }
-        }
+// 	stage('Docker Push'){
+// 		when {
+//         expression {
+//           (params.CHANGE_ID != null)  && ((targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'develop'))
+//         }
+//     }
+//             steps{
+//                 sh 'docker push $DOCKERHUB_USERNAME/frontclient --all-tags '
+//             }
+//         }
 
         stage('Deploy to Prod') {
             when {
@@ -113,7 +113,7 @@ pipeline {
 		}
             }
            steps {
-   		sh "ansible-playbook ansible/kubernetes.yml -i ansible/inventory/host.yml"   
+   		sh "ansible-playbook ansible/k8s.yml -i ansible/inventory/host.yml"   
 	   } 
 	}
 
