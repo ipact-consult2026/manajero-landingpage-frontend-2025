@@ -113,7 +113,7 @@ pipeline {
 		}
             }
            steps {
-   		sh "sudo ansible-playbook ansible/kubernetes.yml -i ansible/inventory/host.yml"   
+   		sh "ansible-playbook ansible/kubernetes.yml -i ansible/inventory/host.yml"   
 	   } 
 	}
 
