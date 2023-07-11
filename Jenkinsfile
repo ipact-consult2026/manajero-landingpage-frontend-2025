@@ -24,17 +24,6 @@ pipeline {
 
 
   stages {
-	  stage('Check Node.js version') {
-  steps {
-    sh 'node --version'
-  }
-}
-
-stage('Check Angular CLI version') {
-  steps {
-    sh 'ng version'
-  }
-}
     stage('Github') { 
       steps {
 	script { 
@@ -60,18 +49,6 @@ stage('Check Angular CLI version') {
                 sh 'npm install'
             }
         }
-          
- //     stage ('Clean install') {
-	// when {
- //         expression { 
- //           (params.CHANGE_ID != null)  && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging'))
- //            }
- //     }
-	// steps {
- //        sh 'npm ci'
- //        echo 'clean stage done'
- //      }
- //    }
   
     stage ('Build') {
 	when {
@@ -136,8 +113,7 @@ stage('Check Angular CLI version') {
 		}
             }
            steps {
-		  sh "docker pull ${PROD_TAG}"
-   		sh "docker run -d --name FrontClient-prod -p 4201:80 ${PROD_TAG}"   
+   		sh "sudo ansible-playbook ansible/kubernetes.yml -i ansible/inventory/host.yml"   
 	   } 
 	}
 
