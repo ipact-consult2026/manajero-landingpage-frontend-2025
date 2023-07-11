@@ -1,0 +1,48 @@
+---
+- name: Deploy application on Kubernetes
+  hosts: master
+  gather_facts: false
+  tasks:
+    - name: Create deployment
+      k8s:
+        api_version: apps/v1
+        kind: Deployment
+        name: my-deployment
+        namespace: my-namespace
+        definition:
+          metadata:
+            labels:
+              app: my-app
+          spec:
+            replicas: 3
+            selector:
+              matchLabels:
+                app: my-app
+            template:
+              metadata:
+                labels:
+                  app: my-app
+              spec:
+                containers:
+                  - name: front-client-manajero
+                    image: mariemmnijli/frontclient:v1.0.0-prod
+                    ports:
+                      - containerPort: 80
+    - name: Create service
+      k8s:
+        api_version: v1
+        kind: Service
+        name: my-service
+        namespace: my-namespace
+        definition:
+          metadata:
+            labels:
+              app: my-app
+          spec:
+            selector:
+              app: my-app
+            ports:
+              - protocol: TCP
+                port: 4201
+                targetPort: 80
+            type: LoadBalancer
