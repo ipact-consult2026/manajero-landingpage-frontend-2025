@@ -8,7 +8,7 @@
       k8s:
         api_version: apps/v1
         kind: Deployment
-        name: my-deployment
+        name: front-client-deployment
         namespace: my-namespace
         definition:
           metadata:
@@ -33,7 +33,7 @@
       k8s:
         api_version: v1
         kind: Service
-        name: my-service
+        name: front-client-service
         namespace: my-namespace
         definition:
           metadata:
