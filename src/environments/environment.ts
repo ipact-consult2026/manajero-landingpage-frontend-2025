@@ -7,7 +7,7 @@ export const environment = {
   apiRequest: 'http://localhost:8092/',
   apiRegister:'http://102.219.178.33:8070/',
   apiGateway: 'http://102.219.178.33:8888/',
-  captchaKey : '6LefEQUlAAAAAML6WrrZB7ZyuOgbrTG5Woo20LHc',
+  captchaKey : '6LdAGegmAAAAAOZKhiqaHlhLPZC-Mjg3_R2oeNxp',
   };
 
 /*
