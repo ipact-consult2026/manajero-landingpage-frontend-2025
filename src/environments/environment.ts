@@ -4,9 +4,9 @@
 
 export const environment = {
   production: false,
-  apiRequest: 'http://localhost:8092/',
-  apiRegister:'http://102.219.178.33:8070/',
-  apiGateway: 'http://102.219.178.33:8888/',
+  apiRequest: 'http://localhost:32632/',
+  apiRegister:'http://102.219.178.33:31280/',
+  apiGateway: 'http://102.219.178.33:30573/',
   captchaKey : '6LdAGegmAAAAAOZKhiqaHlhLPZC-Mjg3_R2oeNxp',
   };
 
