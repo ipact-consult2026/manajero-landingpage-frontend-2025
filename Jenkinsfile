@@ -60,7 +60,7 @@ pipeline {
                 }
             }
              steps{
-                nodejs('nodeJSInstallationName'){
+                nodejs('NodeJsManjero'){
                     sh 'node sonar-project.js'
                 }
             }
