@@ -1,7 +1,7 @@
 const sonarqubeScanner = require ('sonarqube-scanner');
 
 sonarqubeScanner({
-    serverUrl : 'http://185.192.96.18:31265/:9000/',
+    serverUrl : 'http://185.192.96.18:31265/:31265/',
     options : {
         'sonar.projectDescription': 'manajero-client-webapp Sonar Analysis Backend',
         'sonar.projectName':'manajero-client-webapp',
