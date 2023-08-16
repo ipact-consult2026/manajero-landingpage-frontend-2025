@@ -15,7 +15,7 @@
             labels:
               app: my-app
           spec:
-            replicas: 3
+            replicas: 1
             selector:
               matchLabels:
                 app: my-app
@@ -29,6 +29,14 @@
                     image: mariemmnijli/frontclient:v1.0.1-prod
                     ports:
                       - containerPort: 4201
+                    resources:
+                      requests:
+                        memory: "512Mi"
+                        cpu: "0.5"
+                      limits:
+                        memory: "2Gi"
+                        cpu: "2" 
+
     - name: Create service
       k8s:
         api_version: v1
