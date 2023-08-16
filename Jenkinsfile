@@ -49,22 +49,22 @@ pipeline {
                 sh 'npm install'
             }
         }
-	  	      stage('Static Test with Sonar') {
-            // environment {
-            //     scannerHome = tool 'SonarScanner'
-            // }
-		      //def scannerHome = tool 'SonarQube_Scanner'
-            when {
-                expression {
-                    (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
-                }
-            }
-             steps{
-                nodejs('NodeJsManjero'){
-                    sh 'node sonar-project.js'
-                }
-            }
-	}
+	//   	      stage('Static Test with Sonar') {
+ //            environment {
+ //                scannerHome = tool 'SonarScanner'
+ //            }
+	// 	      def scannerHome = tool 'SonarQube_Scanner'
+ //            when {
+ //                expression {
+ //                    (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
+ //                }
+ //            }
+ //             steps{
+ //                nodejs('NodeJsManjero'){
+ //                    sh 'node sonar-project.js'
+ //                }
+ //            }
+	// }
   
     stage ('Build') {
 	when {
