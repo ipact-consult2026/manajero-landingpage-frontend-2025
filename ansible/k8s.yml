@@ -31,11 +31,11 @@
                       - containerPort: 4201
                     resources:
                       requests:
-                        memory: "512Mi"
-                        cpu: "0.5"
+                        memory: "1Gi"
+                        cpu: "1"
                       limits:
-                        memory: "2Gi"
-                        cpu: "2" 
+                        memory: "3Gi"
+                        cpu: "3" 
 
     - name: Create service
       k8s:
