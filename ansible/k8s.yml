@@ -29,13 +29,6 @@
                     image: mariemmnijli/frontclient:v1.0.1-prod
                     ports:
                       - containerPort: 4201
-                    resources:
-                      requests:
-                        memory: "3Gi"
-                        cpu: "2"
-                      limits:
-                        memory: "6Gi"
-                        cpu: "5" 
 
     - name: Create service
       k8s:
