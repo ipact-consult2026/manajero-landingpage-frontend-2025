@@ -28,7 +28,7 @@
                   - name: front-client-manajero
                     image: mariemmnijli/frontclient:v1.0.1-prod
                     ports:
-                      - containerPort: 4201
+                      - containerPort: 80
 
     - name: Create service
       k8s:
@@ -46,5 +46,5 @@
             ports:
               - protocol: TCP
                 port: 4001
-                targetPort: 4201
+                targetPort: 80
             type: LoadBalancer
