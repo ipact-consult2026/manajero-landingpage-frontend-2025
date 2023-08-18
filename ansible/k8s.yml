@@ -1,6 +1,6 @@
 ---
 - name: Deploy application on Kubernetes
-  hosts: all
+  hosts: all 
   gather_facts: false
   become: yes
   tasks:
