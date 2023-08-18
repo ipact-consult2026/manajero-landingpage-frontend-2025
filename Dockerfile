@@ -9,5 +9,5 @@ RUN ./node_modules/.bin/ng --output-path=dist
 # Run Stage
 FROM nginx:1.21-alpine as production-stage
 COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 4001
+EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]
