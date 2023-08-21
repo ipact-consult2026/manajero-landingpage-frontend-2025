@@ -47,4 +47,5 @@
               - protocol: TCP
                 port: 4001
                 targetPort: 80
-            type: LoadBalancer
+                nodePort: 32483
+            type: NodePort
