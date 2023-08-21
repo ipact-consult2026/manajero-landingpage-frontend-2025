@@ -18,11 +18,11 @@
             replicas: 1
             selector:
               matchLabels:
-                app: my-app
+                app: my-app-client
             template:
               metadata:
                 labels:
-                  app: my-app
+                  app: my-app-client
               spec:
                 containers:
                   - name: front-client-manajero
@@ -39,10 +39,10 @@
         definition:
           metadata:
             labels:
-              app: my-app
+              app: my-app-client
           spec:
             selector:
-              app: my-app
+              app: my-app-client
             ports:
               - protocol: TCP
                 port: 4001
