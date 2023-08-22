@@ -1,6 +1,7 @@
 # Manajero Client Web Application
 
 This project is the client side of the web application Manajero.
+Production URL: http://185.192.96.18:32483/
 This Angular application contains a home page that describes the software's mission, vision, values, and services. It also includes a page where users can send rental requests with the necessary information about their company and a page where they can register a new account.
 
 # Table of Content
