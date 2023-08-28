@@ -18,6 +18,6 @@ export class ContactService {
   }
 
   sendEmail(body:any) {
-    return this.http.post(environment.apiGateway+'administration/rentalRequest/contact', body, this.httpOptions);
+    return this.http.post(environment.apiRequest+'administration/rentalRequest/contact', body, this.httpOptions);
   }
 }
