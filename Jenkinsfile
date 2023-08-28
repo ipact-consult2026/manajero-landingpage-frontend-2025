@@ -10,7 +10,7 @@ pipeline {
      DOCKERHUB_USERNAME = "mariemmnijli"
      DEV_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-dev"
      STAGING_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-staging"
-     PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.1-prod"
+     PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.2-prod"
     }
 	parameters {
 	string(name: 'BRANCH_NAME', defaultValue: "${scm.branches[0].name}", description: 'Git branch name')
