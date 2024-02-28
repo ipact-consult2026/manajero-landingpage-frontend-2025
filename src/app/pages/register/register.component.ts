@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import Stepper from 'bs-stepper';
 import {AuthUser} from '../models/AuthUser';
@@ -27,7 +27,7 @@ export class RegisterComponent implements OnInit {
   matriculate = '';
   isValid = true;
   authUser: AuthUser = new AuthUser();
-  formRegister: FormGroup;
+  formRegister: UntypedFormGroup;
   showPassword = false;
   showcfPassword = false;
   showValidationErrors = false;
@@ -44,7 +44,7 @@ export class RegisterComponent implements OnInit {
   recaptchaSecret: string = environment.captchaKey;
 
   constructor(
-      private formBuilder: FormBuilder,
+      private formBuilder: UntypedFormBuilder,
       private router: Router,
       private route: ActivatedRoute,
       private us: RegisterService,
@@ -114,15 +114,15 @@ export class RegisterComponent implements OnInit {
 
     this.formRegister = this.formBuilder.group(
         {
-          email: new FormControl(this?._email, [Validators.required]),
-          password: new FormControl('', [
+          email: new UntypedFormControl(this?._email, [Validators.required]),
+          password: new UntypedFormControl('', [
               Validators.required,
               Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)(?=.*?[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)]),
-          cfPassword: new FormControl('', [Validators.required]),
-          answer1: new FormControl('', [Validators.required]),
-          answer2: new FormControl('', [Validators.required]),
-          answer3: new FormControl('', [Validators.required]),
-          recaptcha: new FormControl('', [Validators.required]),
+          cfPassword: new UntypedFormControl('', [Validators.required]),
+          answer1: new UntypedFormControl('', [Validators.required]),
+          answer2: new UntypedFormControl('', [Validators.required]),
+          answer3: new UntypedFormControl('', [Validators.required]),
+          recaptcha: new UntypedFormControl('', [Validators.required]),
           acceptTerms: [false, Validators.requiredTrue]
         },
         {
@@ -198,7 +198,7 @@ export class RegisterComponent implements OnInit {
   }
 
   ConfirmedValidator(controlName: string, matchingControlName: string) {
-    return (formGroup: FormGroup) => {
+    return (formGroup: UntypedFormGroup) => {
       const control = formGroup.controls[controlName];
       const matchingControl = formGroup.controls[matchingControlName];
       if (

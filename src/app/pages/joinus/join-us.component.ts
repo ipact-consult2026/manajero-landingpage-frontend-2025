@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, Validators,} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators,} from '@angular/forms';
 import Stepper from 'bs-stepper';
 import {ToastrService} from 'ngx-toastr';
 import {RentalRequest} from '../models/rentalRequest';
@@ -15,7 +15,7 @@ import { Country, State, City }  from 'country-state-city';
   styleUrls: ['./join-us.component.css'],
 })
 export class JoinUsComponent implements OnInit, OnDestroy {
-  registerform: FormGroup;
+  registerform: UntypedFormGroup;
   private stepper: Stepper;
   showValidationError = false;
   companyStep = false;
@@ -41,50 +41,50 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   // Country and Cities Properties
   countryList;
   citiesList;
-  constructor(private fb: FormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService) {
+  constructor(private fb: UntypedFormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService) {
     const formcontrols = {
-      firstName: new FormControl('', [
+      firstName: new UntypedFormControl('', [
         Validators.required,
         Validators.pattern(/^[a-zA-Z\s'éçàè]+$/),
       ]),
-      lastName: new FormControl('', [
+      lastName: new UntypedFormControl('', [
         Validators.required,
         Validators.pattern(/^[a-zA-Z\s'éçàè]+$/),
       ]),
-      email: new FormControl('', [
+      email: new UntypedFormControl('', [
         Validators.required,
         Validators.email,
       ]),
-      secondEmail: new FormControl('', [
+      secondEmail: new UntypedFormControl('', [
         Validators.email,
       ]),
-      phone: new FormControl('', [
+      phone: new UntypedFormControl('', [
         Validators.required,
       ]),
-      secondPhone: new FormControl('', [
+      secondPhone: new UntypedFormControl('', [
       ]),
-      matriculateFiscal: new FormControl('', [
+      matriculateFiscal: new UntypedFormControl('', [
         Validators.required,
       ]),
-      company: new FormControl('', [
+      company: new UntypedFormControl('', [
         Validators.required,
       ]),
-      address: new FormControl('', [
+      address: new UntypedFormControl('', [
         Validators.required,
       ]),
-      country: new FormControl('', [
+      country: new UntypedFormControl('', [
         Validators.required,
       ]),
-      city: new FormControl('', [
+      city: new UntypedFormControl('', [
         Validators.required,
       ]),
-      postalCode: new FormControl('', [
+      postalCode: new UntypedFormControl('', [
         Validators.required,
         Validators.pattern(/^[0-9]+$/),
       ]),
-      webSiteLink: new FormControl('', []),
-      linkedinUrl: new FormControl('', []),
-      recaptcha: new FormControl('', [Validators.required])
+      webSiteLink: new UntypedFormControl('', []),
+      linkedinUrl: new UntypedFormControl('', []),
+      recaptcha: new UntypedFormControl('', [Validators.required])
     };
     this.registerform = this.fb.group(formcontrols);
     this.countryList = Country.getAllCountries();
