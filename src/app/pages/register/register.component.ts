@@ -114,7 +114,7 @@ export class RegisterComponent implements OnInit {
 
     this.formRegister = this.formBuilder.group(
         {
-          email: new UntypedFormControl({value: this?._email, disabled: true}, [Validators.required]),
+          email: new UntypedFormControl(this?._email, [Validators.required, Validators.email]),
           password: new UntypedFormControl('', [
               Validators.required,
               Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)(?=.*?[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)]),
