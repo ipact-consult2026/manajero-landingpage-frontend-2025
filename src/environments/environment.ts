@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  apiRequest: 'http://185.192.96.18:32632/',
-  apiRegister:'http://185.192.96.18:31280/',
+  apiRequest: 'http://localhost:8092/',
+  apiRegister:'http://localhost:8070/',
 // apiGateway: 'http://185.192.96.18:30573/',
   captchaKey : '6LdAGegmAAAAAOZKhiqaHlhLPZC-Mjg3_R2oeNxp',
   };
@@ -17,4 +17,4 @@ export const environment = {
  * This import should be commented out in production mode because it will have a negative impact
  * on performance if an error is thrown.
  */
-// import 'zone.js/dist/zone-error';// Included with Angular CLI.
+// import 'zone.js/plugins/zone-error';// Included with Angular CLI.
