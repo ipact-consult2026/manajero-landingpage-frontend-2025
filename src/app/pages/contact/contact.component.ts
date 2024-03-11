@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import {ContactService} from '../services/ContactService/contact.service';
 import {ToastrService} from 'ngx-toastr';
 import {CountryISO, PhoneNumberFormat, SearchCountryField} from 'ngx-intl-tel-input';
@@ -12,7 +12,7 @@ import { Contact } from '../models/Contact';
 })
 export class ContactComponent implements OnInit {
 
-    contactForm: FormGroup;
+    contactForm: UntypedFormGroup;
     buttonPrompt = 'submit';
     // Phone NUmber Properties
     SearchCountryField = SearchCountryField;
@@ -24,31 +24,31 @@ export class ContactComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.contactForm = new FormGroup(
+        this.contactForm = new UntypedFormGroup(
             {
-              firstName: new FormControl('', [
+              firstName: new UntypedFormControl('', [
                     Validators.required,
                     Validators.pattern(/^[\p{L}'-]+$/u),
                 ]),
-              lastName: new FormControl('', [
+              lastName: new UntypedFormControl('', [
                 Validators.required,
                 Validators.pattern(/^[\p{L}'-]+$/u),
               ]),
-                companyName: new FormControl('', [
+                companyName: new UntypedFormControl('', [
                 Validators.required,
               ]),
-              webSiteLink: new FormControl('', []),
-              phone: new FormControl('', [
+              webSiteLink: new UntypedFormControl('', []),
+              phone: new UntypedFormControl('', [
                 Validators.required,
               ]),
-              email: new FormControl('', [
+              email: new UntypedFormControl('', [
                 Validators.required,
                 Validators.email,
               ]),
-              subject: new FormControl('', [
+              subject: new UntypedFormControl('', [
                 Validators.required,
               ]),
-              message: new FormControl('', [
+              message: new UntypedFormControl('', [
                 Validators.required,
               ]),
             }

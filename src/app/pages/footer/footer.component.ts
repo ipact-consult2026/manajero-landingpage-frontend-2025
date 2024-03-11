@@ -6,7 +6,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent implements OnInit {
-  year;
+  year: number;
+ 
   displayStyleTermsModal = 'none';
 
   constructor() { }
@@ -14,10 +15,12 @@ export class FooterComponent implements OnInit {
   ngOnInit(): void {
     this.year = new Date().getFullYear();
   }
-  openTermsPopup(){
+
+  openTermsPopup() {
     this.displayStyleTermsModal = 'block';
   }
-  closeTermsPopup(){
+
+  closeTermsPopup() {
     this.displayStyleTermsModal = 'none';
   }
 }
