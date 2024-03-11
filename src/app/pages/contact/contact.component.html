@@ -1,0 +1,147 @@
+<section id="contact" class="subscribe-section pt-120">
+    <div class="container">
+        <h2 id="contactTitle" class="mb-25 wow fadeInUp text-center" data-wow-delay=".2s">{{'Manajero.Contact_title' | translate}}</h2>
+        <div class="subscribe-wrapper img-bg wow fadeInUp">
+            <div class="row align-items-center">
+                <form [formGroup]="contactForm" (ngSubmit)="sendMail()" class="subscribe-form wow fadeInUp">
+                    <p class="text-white">(&#42;) {{'Manajero.Contact_Mandatory' | translate}}</p>
+                    <div class="contact-wrapper">
+                        <input
+                                [formControlName]="'firstName'"
+                                type="text"
+                                name="subs-fname"
+                                id="subs-fname"
+
+                                [placeholder]="('Manajero.Contact_FN' | translate) + '&#42;'"
+                        />
+
+                        <input
+                                [formControlName]="'lastName'"
+                                type="text"
+                                name="subs-lname"
+                                id="subs-lname"
+                                [placeholder]="('Manajero.Contact_LN' | translate )+ '&#42;'"
+                        />
+                    </div>
+                    <div class="contact-wrapper">
+                        <div *ngIf="(firstName.invalid && firstName.touched)">
+                            <div *ngIf="firstName.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_FN_Validation_1' | translate}}</p>
+                            </div>
+                            <div *ngIf="firstName.errors?.pattern" class="w-100">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_FN_Validation_2' | translate}}</p>
+                            </div>
+                        </div>
+                        <div *ngIf="(lastName.invalid && lastName.touched)">
+                            <div *ngIf="lastName.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_LN_Validation_1' | translate}}</p>
+                            </div>
+                            <div *ngIf="lastName.errors?.pattern" class="w-100">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_LN_Validation_2' | translate}}</p>
+                            </div>
+                        </div>
+                        <div></div>
+                    </div>
+                    <input
+                            [formControlName]="'companyName'"
+                            type="text"
+                            name="subs-company"
+                            id="subs-company"
+                            [placeholder]="('Manajero.Contact_Company' | translate) + '&#42;'"
+                    />
+                    <div class="contact-wrapper">
+                        <div *ngIf="(companyName.invalid && companyName.touched)">
+                            <div *ngIf="companyName.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Company_Validation' | translate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-wrapper">
+                        <input
+                                [formControlName]="'webSiteLink'"
+                                type="text"
+                                name="subs-website"
+                                id="subs-website"
+                                [placeholder]="'Manajero.Contact_Website' | translate"
+                        />
+                        <div class="col-md-6 phone-input">
+                            <ngx-intl-tel-input
+                                id="phone"
+                                class="form-control"
+                                [preferredCountries]="preferredCountries"
+                                [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                                [selectedCountryISO]="CountryISO.Tunisia"
+                                [maxLength]="maxLengthNumber"
+                                [enableAutoCountrySelect]="true"
+                                [enablePlaceholder]="true"
+                                [selectFirstCountry]="false"
+                                [searchCountryFlag]="true"
+                                [phoneValidation]="true"
+                                [separateDialCode]="true"
+                                [numberFormat]="PhoneNumberFormat.National"
+                                formControlName="phone">
+                        </ngx-intl-tel-input>
+                        </div>
+                    </div>
+                    <div class="contact-wrapper">
+                        <div *ngIf="(phone.invalid && phone.touched)">
+                            <div *ngIf="phone.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation_1' | translate}}</p>
+                            </div>
+                            <div *ngIf="phone.errors && !phone.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Phone_Validation_2' | translate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <input
+                            [formControlName]="'email'"
+                            type="email"
+                            name="subs-email"
+                            id="subs-email"
+                            [placeholder]="('Manajero.Contact_Email' | translate )+ '&#42;'"
+                    />
+                    <div class="contact-wrapper">
+                        <div *ngIf="(email.invalid && email.touched)">
+                            <div *ngIf="email.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation_1' | translate}}</p>
+                            </div>
+                            <div *ngIf="email.errors?.email">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Email_Validation_2' | translate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <input
+                            [formControlName]="'subject'"
+                            type="text"
+                            name="subs-subject"
+                            id="subs-subject"
+                            [placeholder]="('Manajero.Contact_Subject' | translate) + '&#42;'"
+                    />
+                    <div class="contact-wrapper">
+                        <div *ngIf="(subject.invalid && subject.touched)">
+                            <div *ngIf="subject.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Subject_Validation' | translate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea
+                            [formControlName]="'message'"
+                            name="subs-message"
+                            id="subs-message"
+                            [placeholder]="('Manajero.Contact_Message' | translate )+ '&#42;'"
+                    ></textarea>
+                    <div class="contact-wrapper">
+                        <div *ngIf="(message.invalid && message.touched)">
+                            <div *ngIf="message.errors?.required">
+                                <p class="mt-2 mb-0 text-white">{{'Manajero.Contact_Message_Validation' | translate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button [disabled]="contactForm.invalid" type="submit" class="main-btn btn-hover" (click)="btnClick()" [innerText]="buttonPrompt" id="btnSubmit">
+                        {{'Manajero.Rental_Form_Btn'|translate}}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,11 @@
+version: "3.3"
+
+services:
+  angular-app:
+    #The docker file in FE, builds and provides the docker image.
+    image: mariemmnijli/manajero::Client-Front-app
+    ports:
+      - 4201:4201 #Forwars the exposed port 4200 on the container to port 4200 on the host machine
+
+volumes:
+  db:

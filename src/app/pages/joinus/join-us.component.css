@@ -1,0 +1,230 @@
+@import "~flag-icon-css/css/flag-icons";
+
+.btn-send{
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+    color: #FFFFFF;
+}
+.captcha{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.validation-msg {
+    color: #ab0303;
+    font-weight: 600;
+}
+.hero-section {
+    background-image: url("../../../assets/img/hero/hero-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.hero-img img {
+    width: 70%;
+}
+
+.hero-section .hero-content {
+    margin-bottom: 100px;
+}
+
+.hero-section .hero-content h1 {
+    font-size: 60px;
+    margin-bottom: 35px;
+    color: #9cbeef;
+}
+.hero-section .hero-content h2 {
+    color: #b9d2f6;
+}
+
+.hero-section .hero-content p {
+    margin-bottom: 40px;
+    font-size: 18px;
+    line-height: 28px;
+    color: #ffffff;
+}
+.join-form{
+    margin-top: 10%;
+}
+
+.bs-stepper-circle{
+    background-color: #0f63b0;
+    font-size: 25px;
+}
+
+.bs-stepper-label{
+    font-family: 'Poppins',sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0a3b85;
+}
+
+.bs-stepper-content label {
+    color: #000000;
+    font-family: "Open Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+.bs-stepper-content input, select{
+    padding: 12px 20px 12px 20px;
+    border-radius: 10px;
+    border: 1px solid #00498D ;
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+.bs-stepper-content ngx-intl-tel-input{
+    padding: 5px 0 5px 5px;
+    border-radius: 10px;
+    border: 1px solid #00498D ;
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    margin-top: 15px;
+
+    display: block;
+    width: 61%;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+.btns{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-previous{
+    display: flex;
+    background-color: #046ece;
+    font-size: 20px;
+    color: #fff;
+}
+.btn-after{
+    display: flex;
+    background-color: #046ece;
+    font-size: 20px;
+    color: #fff;
+}
+#description2{
+    text-align: justify;
+}
+@media (max-width: 767px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+@media (max-width: 767px) {
+    .hero-section {
+        padding-top: 130px;
+    }
+}@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+    .hero-section .hero-img {
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+    .hero-section .hero-img {
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+    .hero-section .hero-img img {
+        width: 60%;
+    }
+}
+@media only screen and (min-width: 1400px) {
+    .hero-section .hero-content p {
+        padding-right: 120px;
+    }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+    .hero-section .hero-content p {
+        padding-right: 70px;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+    .hero-section .hero-content {
+        margin-bottom: 0;
+    }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+    .hero-section .hero-content h1 {
+        font-size: 52px;
+    }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .hero-section .hero-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-section .hero-content h1 {
+        font-size: 32px;
+    }
+}
+
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .hero-section .hero-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 480px)  {
+    .bs-stepper-circle{
+        font-size: 18px;
+    }
+    .bs-stepper-label{
+        font-size: 16px;
+    }
+    .bs-stepper-content label {
+        font-size: 15px;
+    }
+    .bs-stepper-content input {
+        font-size: 12px;
+    }
+    .btn-previous{
+        font-size: 13px;
+    }
+    .btn-after{
+        font-size: 13px;
+    }
+    .btns {
+        flex-wrap: wrap;
+    }
+}
+@media only screen and (min-width: 480px) and (max-width: 767px)  {
+    bs-stepper-circle{
+        font-size: 20px;
+    }
+    .bs-stepper-label{
+        font-size: 18px;
+    }
+    .bs-stepper-content label {
+        font-size: 16px;
+    }
+    .bs-stepper-content input {
+        font-size: 14px;
+    }
+    .btn-previous{
+        font-size: 15px;
+    }
+    .btn-after{
+        font-size: 15px;
+    }
+}

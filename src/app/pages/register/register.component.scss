@@ -1,0 +1,292 @@
+.password-input {
+  background-color: #fff;
+  padding: 5px 10px 5px 20px;
+  border-radius: 10px;
+  border: 2px solid #00498D ;
+  font-family: "Open Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  margin-top: 15px;
+
+  .password-strength-meter {
+    margin-bottom: 5px;
+    width: 95%;
+    background-color: #eee;
+    border-radius: 5px;
+    margin-top: 10px;
+  }
+  
+  .password-strength {
+    height: 7px;
+    border-radius: 5px;
+  }
+  
+  .password-strength-text {
+    font-size: 12px;
+    font-weight: bold;
+  }
+  
+  .form-control:focus {
+    box-shadow: none;
+  }
+  .show-password-icon {
+    margin-right: 5px;
+    color: #7c7b7b;
+  }
+}
+.modal-terms {
+  max-width: 800px;
+}
+.modal-backdrop {
+    opacity: 0.6 !important;
+    background-color: #171941;
+    min-width: 100vh;
+    min-height: 100vh;
+  }
+.modal-body {
+  margin: 20px;
+  h1{
+    color: #062f70;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  h2{
+    color: #1f639f;
+    font-size: 24px;
+  }
+  p, ul{
+    font-size: 16px;
+    text-align: justify;
+  }
+}
+  .center {
+    margin: auto;
+    width: 50%;
+    padding: 10px;
+  }
+
+.navbar-area{
+  background-color: #1272c9;
+}
+
+.hero-section {
+  background-image: url("../../../assets/img/hero/hero-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.hero-img img {
+  width: 100%;
+}
+
+.hero-section .hero-content {
+  margin-bottom: 100px;
+}
+
+.hero-section .hero-content h1 {
+  font-size: 60px;
+  margin-bottom: 35px;
+  color: #9cbeef;
+}
+.hero-section .hero-content h2 {
+  color: #b9d2f6;
+}
+
+.hero-section .hero-content p {
+  font-family: 'Poppins',sans-serif;
+  margin-bottom: 40px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .hero-section {
+    padding-top: 130px;
+  }
+}@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+  .hero-section .hero-img {
+    padding-top: 30px;
+    padding-bottom: 50px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+  .hero-section .hero-img {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+  .hero-section .hero-img img {
+    width: 60%;
+  }
+}
+@media only screen and (min-width: 1400px) {
+  .hero-section .hero-content p {
+    padding-right: 120px;
+  }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .hero-section .hero-content p {
+    padding-right: 70px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
+  .hero-section .hero-content {
+    margin-bottom: 0;
+  }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .hero-section .hero-content h1 {
+    font-size: 52px;
+  }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+  .hero-section .hero-content h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section .hero-content h1 {
+    font-size: 32px;
+  }
+}
+
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+  .hero-section .hero-content h1 {
+    font-size: 42px;
+  }
+}
+
+.bs-stepper-circle{
+  background-color: #00498D;
+  font-size: 25px;
+}
+
+.bs-stepper-label{
+  font-family: 'Poppins',sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+.bs-stepper-content label {
+  color: #000000;
+  font-family: "Open Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+.bs-stepper-content .input {
+  padding: 10px 20px 10px 20px;
+  border-radius: 10px;
+  border: 2px solid #00498D ;
+  font-family: "Open Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+.btns{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-after{
+  display: flex;
+  background-color: #046ece;
+  font-size: 20px;
+  color: #fff;
+}
+.btn-register{
+  background-color: transparent;
+  border: none;
+  color: #FFFFFF;
+}
+@media (max-width: 480px)  {
+  .step-trigger{
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+  }
+  .bs-stepper-circle{
+    font-size: 16px;
+  }
+  .bs-stepper-label{
+    font-size: 14px;
+    margin-right: 0;
+  }
+  .bs-stepper-content label {
+    font-size: 14px;
+  }
+  .bs-stepper-content input {
+    font-size: 12px;
+  }
+  .btn-after{
+    font-size: 12px;
+  }
+  .btns{
+    flex-wrap: wrap;
+  }
+  .bs-stepper-header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .line{
+    display: none;
+  }
+  .modal-dialog {
+    max-width: 400px;
+  }
+}
+@media only screen and (min-width: 480px) and (max-width: 767px)  {
+  .step-trigger{
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+  .bs-stepper-circle{
+    font-size: 18px;
+  }
+  .bs-stepper-label{
+    font-size: 18px;
+    font-weight: normal;
+  }
+  .bs-stepper-content label {
+    font-size: 16px;
+  }
+  .bs-stepper-content input {
+    font-size: 14px;
+  }
+  .btn-after{
+    font-size: 15px;
+  }
+  .bs-stepper-header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .line{
+    display: none;
+  }
+  .modal-dialog {
+    max-width: 550px;
+  }
+}
+@media only screen and (max-width: 991px) {
+  .bs-stepper-header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
