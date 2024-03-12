@@ -1,6 +1,9 @@
+@import "~flag-icon-css/css/flag-icons";
+
 .btn-send{
     background-color: transparent;
     border: none;
+    font-size: 20px;
     color: #FFFFFF;
 }
 .captcha{
@@ -99,7 +102,8 @@
     align-items: center;
 }
 .btn-previous{
-    background-color: #033a6e;
+    display: flex;
+    background-color: #046ece;
     font-size: 20px;
     color: #fff;
 }

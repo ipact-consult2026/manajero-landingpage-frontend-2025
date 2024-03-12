@@ -8,6 +8,7 @@ import {environment} from '../../../environments/environment';
 import {ReCaptcha2Component} from 'ngx-captcha';
 import {CountryISO, PhoneNumberFormat, SearchCountryField} from 'ngx-intl-tel-input';
 import { Country, State, City }  from 'country-state-city';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-joinus',
@@ -41,7 +42,8 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   // Country and Cities Properties
   countryList;
   citiesList;
-  constructor(private fb: UntypedFormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService) {
+  constructor(private fb: UntypedFormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService, private router: Router) {
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const formcontrols = {
       firstName: new UntypedFormControl('', [
         Validators.required,
@@ -54,9 +56,11 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       email: new UntypedFormControl('', [
         Validators.required,
         Validators.email,
+        Validators.pattern(emailPattern)
       ]),
       secondEmail: new UntypedFormControl('', [
         Validators.email,
+        Validators.pattern(emailPattern)
       ]),
       phone: new UntypedFormControl('', [
         Validators.required,
@@ -192,21 +196,32 @@ export class JoinUsComponent implements OnInit, OnDestroy {
      const  request:RentalRequest=this.registerform.value;
      request.phone = this.registerform.value.phone.internationalNumber
      request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ?
-         this.registerform.value.secondPhone?.internationalNumber : ''
+     this.registerform.value.secondPhone?.internationalNumber : ''
      request.country = this.registerform.value.country?.name
     console.log(request)
     this.rentalService.sendRequest(request).subscribe(res => {
+      // console.log(res.status,"iciiiiiiiiiii")
       if((res.status=== 'APPROVED')||(res.status=== 'BLOCKED') ){
+        // console.log(res.status,"baedIIIIFfffff")
         this.toastr.info('this request is ' + res.status , 'Information');
+        setTimeout(() => {
+          this.router.navigate(['/about']);
+      }, 3000);
       }else if(res.status === 'PENDING'){
-        this.toastr.success('Your account activation request sent successfully!', 'Success');
+        this.toastr.success('Your account activation request sent successfully!', 'Success')
         console.log(res);
+        setTimeout(() => {
+          this.router.navigate(['/about']);
+      }, 3000);
       }
       },err => {
-      if (err.status === 302) {
+      if (err.status === 302 || err.status === 500) {
         this.toastr.warning('An account with this Tax Number or Email already exists', 'Account Activation Request Failed');
       } else {
         this.toastr.error('An error occurred while sending your request. Try again later ', 'Account Activation Request Failed');
+        setTimeout(() => {
+          this.router.navigate(['/about']);
+      }, 3000);
       }
       });
   }

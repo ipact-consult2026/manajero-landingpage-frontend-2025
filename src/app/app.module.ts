@@ -22,7 +22,6 @@ import {HttpClientModule} from '@angular/common/http';
     AppRoutingModule,
     StepperModule,
     PagesModule,
-    
   ],
   providers: [],
   bootstrap: [AppComponent]
