@@ -1,6 +1,15 @@
+<<<<<<< HEAD
 .btn-send{
     background-color: transparent;
     border: none;
+=======
+@import "~flag-icon-css/css/flag-icons";
+
+.btn-send{
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+>>>>>>> 2024/sprint1/Security+Monitoring
     color: #FFFFFF;
 }
 .captcha{
