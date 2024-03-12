@@ -53,6 +53,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
         Validators.required,
         Validators.pattern(/^[a-zA-Z\s'éçàè]+$/),
       ]),
+      //test
       email: new UntypedFormControl('', [
         Validators.required,
         Validators.email,
