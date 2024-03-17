@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+declare const L: any;
 
 @Component({
   selector: 'app-footer',
@@ -6,32 +7,39 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent implements OnInit {
-<<<<<<< HEAD
   year: number;
- 
-=======
-  year;
->>>>>>> 2024/sprint1/Security+Monitoring
   displayStyleTermsModal = 'none';
+  title = 'location';
 
   constructor() { }
 
   ngOnInit(): void {
     this.year = new Date().getFullYear();
+
+  //Add map 
+  
+    const fixedCoords = [36.84370269265105, 10.278647409498156];
+    const mymap = L.map('map').setView(fixedCoords, 13);
+
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+     // attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+     lang: 'en' // Specify the language here
+
+  }).addTo(mymap);
+
+    const marker = L.marker(fixedCoords).addTo(mymap);
+   // marker.bindPopup('<b>Ipact</b>').openPopup();
+
+   
   }
-<<<<<<< HEAD
 
   openTermsPopup() {
     this.displayStyleTermsModal = 'block';
   }
 
   closeTermsPopup() {
-=======
-  openTermsPopup(){
-    this.displayStyleTermsModal = 'block';
-  }
-  closeTermsPopup(){
->>>>>>> 2024/sprint1/Security+Monitoring
     this.displayStyleTermsModal = 'none';
   }
 }
