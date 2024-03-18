@@ -36,8 +36,6 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {NgxIntlTelInputModule} from 'ngx-intl-tel-input';
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
-// import { DividerModule } from 'primeng/divider';
-// import {PasswordModule} from 'primeng/password';
 @NgModule({
     imports: [
         CommonModule,
@@ -84,7 +82,7 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
     OurServicesComponent,
     SdgComponent,
     ContactComponent,
-    FooterComponent
+    FooterComponent,
   ],
   exports: [
     JoinUsComponent,
