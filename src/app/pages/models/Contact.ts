@@ -8,3 +8,7 @@ export class Contact {
     subject: string;
     message: string;
 }
+
+
+
+  
