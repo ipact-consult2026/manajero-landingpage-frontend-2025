@@ -33,4 +33,24 @@ countries = [];
     const country = this.countries.filter(c => c.isoCode === countryCode).pop();
     return country.flag;
   }
+
+
+
+
+  getFlagByCountry(countryCode: string): string {
+    const flagMapping: { [key: string]: string } = {
+      'en': 'en',
+      'fr': 'fr',
+      'es': 'es',
+      'pt': 'pt',
+      'ar': 'ar',
+      'de': 'de'
+        
+    };
+  
+
+    return flagMapping[countryCode] || '';
+}
+
+
 }
