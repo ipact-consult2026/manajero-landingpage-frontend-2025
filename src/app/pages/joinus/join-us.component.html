@@ -1,5 +1,4 @@
 <app-header></app-header>
-
 <section class="join-form">
     <div class="register-right">
         <div class="container">
@@ -80,28 +79,25 @@
                                 <div class="col-md-6">
                                     <label for="exampleInputEmail1">{{'Manajero.Rental_Form_Email_Label' | translate}}&#42;</label>
                                     <input type="email" class="form-control"
-                                           formControlName="email" name="email" id="exampleInputEmail1"[placeholder]="'Manajero.Rental_Form_Email' | translate"/>
-                                    <div *ngIf="(email.invalid && email.touched)" class="col-lg-12">
-                                        <div *ngIf="email.errors?.required">
-                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
-                                        </div>
-                                        <div *ngIf="email.errors?.email" class="w-100">
-                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
-                                        </div>
+                                           formControlName="email" name="email" id="exampleInputEmail1"
+                                           [placeholder]="'Manajero.Rental_Form_Email' | translate"
+                                           (input)="validateEmail($event.target.value)" />
+                                    <div *ngIf="!emailIsValid && email.touched" class="col-lg-12">
+                                        <p class="mt-2 text-danger">{{'You should enter a valid Email'}}</p> <!-- Display custom error message -->
                                     </div>
                                 </div>
+            
                                 <div class="col-md-6">
                                     <label for="secondEmail">{{'Manajero.Rental_Form_Email_2_Label'|translate}}</label>
                                     <input type="email" class="form-control "
-                                           formControlName="secondEmail" name="secondEmail"
-                                           id="secondEmail" [placeholder]="'Manajero.Rental_Form_Email' | translate"/>
-                                    <div *ngIf="(secondEmail.invalid && secondEmail.touched)" class="col-lg-12">
-                                        <div *ngIf="secondEmail.errors?.email" class="w-100">
-                                            <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
+                                           formControlName="secondEmail" name="secondEmail" id="secondEmail"
+                                           [placeholder]="'Manajero.Rental_Form_Email' | translate"
+                                           (input)="validateEmail($event.target.value)" />
+                                    <div *ngIf="(!emailIsValid && email.touched)" class="col-lg-12">
+                                            <p class="mt-2 text-danger">{{'You should enter a valid Email' |translate}}</p>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="phone">{{'Manajero.Rental_Form_Phone_Label'|translate}}&#42;</label>

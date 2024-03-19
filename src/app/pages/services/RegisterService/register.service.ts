@@ -4,11 +4,13 @@ import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { AuthUser } from '../../models/AuthUser';
 import { RentalRequest } from '../../models/rentalRequest';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RegisterService {
+  //public showJoinUsFormSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   httpOptions = {
     headers: new HttpHeaders({

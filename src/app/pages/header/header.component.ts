@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {Country} from 'country-state-city';
 import {TranslationService} from '../services/TranslationService/translation.service';
+import { RegisterService } from '../services/RegisterService/register.service';
+import { BehaviorSubject } from 'rxjs';
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -8,8 +10,11 @@ import {TranslationService} from '../services/TranslationService/translation.ser
 })
 export class HeaderComponent implements OnInit {
 countries = [];
+//showJoinUsFormSubject: BehaviorSubject<boolean>;
   constructor(public translationService : TranslationService) {
+   // this.showJoinUsFormSubject = this.RegisterService.showJoinUsFormSubject;
   }
+  
 
   ngOnInit(): void {
     this.countries.push(Country.getCountryByCode('GB'))
@@ -21,6 +26,9 @@ countries = [];
   switchLang(lang: string) {
     this.translationService.switchLang(lang);
   }
+ // toggleJoinUsForm() {
+ //   this.showJoinUsFormSubject.next(!this.showJoinUsFormSubject.value);
+  //}
   getFlagByCountry(countryCode: string) {
     const country = this.countries.filter(c => c.isoCode === countryCode).pop();
     return country.flag;
