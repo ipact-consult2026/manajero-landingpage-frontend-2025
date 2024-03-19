@@ -75,7 +75,7 @@
                                         <label for="email">{{'Manajero.Register_Form_Email_Label'|translate}}&#42;</label>
                                         <input name="email" id="email" formControlName="email" type="text"
                                                class="form-control input"
-                                               disabled
+                                               readonly
                                                placeholder="Enter Field"/>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@
                                             </span>
                                         </div>
 
-                                        <div *ngIf="(password.invalid && password.touched)" class="col-lg-12">
+                                       <div *ngIf="(password.invalid && password.touched)" class="col-lg-12">
                                             <div *ngIf="password.errors?.required">
                                                 <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
                                             </div>
@@ -140,8 +140,18 @@
                                                       aria-hidden="true"
                                                       (click)="toggleShowCfPassword()"
                                               ></i>
-                                            </span>
+                                           </span>
                                         </div>
+                                        <label >Vérification Code :</label>
+                                        <div class="code-inputs">
+                                            <input #input0 id="input0" type="text" maxlength="1" (keyup)="onKeyup($event, 0)" [readonly]="false">
+                                            <input #input1 id="input1" type="text" maxlength="1" (keyup)="onKeyup($event, 1)" [readonly]="true">
+                                            <input #input2 id="input2" type="text" maxlength="1" (keyup)="onKeyup($event, 2)" [readonly]="true">
+                                            <input #input3 id="input3" type="text" maxlength="1" (keyup)="onKeyup($event, 3)" [readonly]="true">
+                                            <input #input4 id="input4" type="text" maxlength="1" (keyup)="onKeyup($event, 4)" [readonly]="true">
+                                            <input #input5 id="input5" type="text" maxlength="1" (keyup)="onKeyup($event, 5)" [readonly]="true">
+                                        </div>
+
                                         <div *ngIf="(cfPassword.invalid && cfPassword.touched)" class="col-lg-12">
                                             <div *ngIf="cfPassword.errors?.required">
                                                 <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
@@ -153,6 +163,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div id="test-l-3" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -163,7 +174,7 @@
                                         <div *ngIf="(answer1.invalid && answer1.touched)" class="col-lg-12">
                                             <div *ngIf="answer1.errors?.required">
                                                 <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
-                                            </div> 
+                                            </div>
                                         </div>
                                     </div>
 
@@ -175,22 +186,21 @@
                                         <div *ngIf="(answer2.invalid && answer2.touched)" class="col-lg-12">
                                             <div *ngIf="answer2.errors?.required">
                                                 <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
-                                            </div> 
+                                            </div>
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label for="answer3">{{'Manajero.Register_Form_Answer_3_Label'|translate}}&#42;</label>
+                                       <label for="answer3">{{'Manajero.Register_Form_Answer_3_Label'|translate}}&#42;</label>
                                         <input type="text" class="form-control input"
                                                formControlName="answer3" name="answer"
                                                id="answer3" [placeholder]="'Manajero.Register_Form_Answer'|translate"/>
                                         <div *ngIf="(answer3.invalid && answer3.touched)" class="col-lg-12">
                                             <div *ngIf="answer3.errors?.required">
                                                 <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
-                                            </div> 
+                                            </div>
                                         </div>
                                     </div>
-
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div>
@@ -240,8 +250,8 @@
 
                                     </div>
                                 </div>
-                                 
-                            </div> 
+                                
+                            </div>
                         </form>
                     </div>
                 </div>

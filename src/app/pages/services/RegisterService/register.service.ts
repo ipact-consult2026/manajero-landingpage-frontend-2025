@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment';
 import { AuthUser } from '../../models/AuthUser';
 import { RentalRequest } from '../../models/rentalRequest';
 import { BehaviorSubject } from 'rxjs';
+import { VerificationCode } from '../../models/VerificationCode';
 
 @Injectable({
   providedIn: 'root'
@@ -33,6 +34,9 @@ export class RegisterService {
 
   refreshToken(email: string) {
     return this.http.get(environment.apiRegister+'api/auth/generateToken/'+email , this.httpOptions);
+  }
+  verifyCode(Verification: VerificationCode): Observable<any> {
+    return this.http.post(environment.apiRequest + 'administration/rentalRequest/verifyCode', Verification, this.httpOptions);
   }
 
 }
