@@ -1,6 +1,13 @@
+
+@import "~flag-icon-css/css/flag-icons";
+
+.btn-send{
+
 .btn-send {
+
     background-color: transparent;
     border: none;
+    font-size: 20px;
     color: #FFFFFF;
 }
 
@@ -108,8 +115,14 @@ select {
     align-items: center;
 }
 
+.btn-previous{
+    display: flex;
+    background-color: #046ece;
+
+
 .btn-previous {
     background-color: #033a6e;
+
     font-size: 20px;
     color: #fff;
 }

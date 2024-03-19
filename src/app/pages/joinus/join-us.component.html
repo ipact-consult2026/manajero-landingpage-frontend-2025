@@ -1,7 +1,9 @@
 <app-header></app-header>
+
 <section id="home" class="hero-section">
 
 </section>
+
 <section class="join-form">
     <div class="register-right">
         <div class="container">
@@ -76,6 +78,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="exampleInputEmail1">{{'Manajero.Rental_Form_Email_Label' | translate}}&#42;</label>
+                                    <input type="email" class="form-control"
+                                           formControlName="email" name="email" id="exampleInputEmail1"
+                                           [placeholder]="'Manajero.Rental_Form_Email' | translate"
+                                           (input)="validateEmail($event.target.value)" />
+                                    <div *ngIf="!emailIsValid && email.touched" class="col-lg-12">
+                                        <p class="mt-2 text-danger">{{'You should enter a valid Email'}}</p> <!-- Display custom error message -->
+
                                     <input type="email" class="form-control" formControlName="email" name="email" id="exampleInputEmail1" [placeholder]="'Manajero.Rental_Form_Email' | translate" />
                                     <div *ngIf="(email.invalid && email.touched)" class="col-lg-12">
                                         <div *ngIf="email.errors?.required">
@@ -84,18 +93,28 @@
                                         <div *ngIf="email.errors?.email" class="w-100">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
                                         </div>
+
                                     </div>
                                 </div>
+            
                                 <div class="col-md-6">
                                     <label for="secondEmail">{{'Manajero.Rental_Form_Email_2_Label'|translate}}</label>
+
+                                    <input type="email" class="form-control "
+                                           formControlName="secondEmail" name="secondEmail" id="secondEmail"
+                                           [placeholder]="'Manajero.Rental_Form_Email' | translate"
+                                           (input)="validateEmail($event.target.value)" />
+                                    <div *ngIf="(!emailIsValid && email.touched)" class="col-lg-12">
+                                            <p class="mt-2 text-danger">{{'You should enter a valid Email' |translate}}</p>
+
                                     <input type="email" class="form-control " formControlName="secondEmail" name="secondEmail" id="secondEmail" [placeholder]="'Manajero.Rental_Form_Email' | translate" />
                                     <div *ngIf="(secondEmail.invalid && secondEmail.touched)" class="col-lg-12">
                                         <div *ngIf="secondEmail.errors?.email" class="w-100">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
+
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="phone">{{'Manajero.Rental_Form_Phone_Label'|translate}}&#42;</label>
@@ -134,7 +153,7 @@
                                 <div>
                                     <a class="btn btn-after" (click)="next('company')">
                                         <span class="icon icon-light">
-                                            <i class="tim-icons icon-minimal-right"></i>
+                                            <span>Next<i class="tim-icons icon-minimal-right"></i></span>
                                         </span>
                                     </a>
                                 </div>
@@ -167,7 +186,9 @@
                                     <label for="country">{{'Manajero.Rental_Form_Country_Label'|translate}}&#42;</label>
                                     <select id="country" class="form-select" formControlName="country" (change)="getCountryStates()">
                                         <option *ngFor="let country of countryList" [ngValue]="country">
-                                            {{country.flag}} {{ country.name }}
+                                            <span class="flag-icon" [ngClass]="'flag-icon-' + country.isoCode.toLowerCase()"></span>
+                                            {{ country.name }}
+
                                         </option>
                                     </select>
                                     <div *ngIf="(country.invalid && country.touched)" class="col-lg-12">
@@ -223,15 +244,20 @@
                             <div class="mt-2 btns">
                                 <div>
                                     <a class="btn btn-previous" (click)="previous()">
-                                        <span class="icon icon-info">
-                                            <i class="tim-icons icon-minimal-left"></i>
-                                        </span>
+                                         <span class="icon icon-light">
+                                            <span><i class="tim-icons icon-minimal-left"></i>Back</span>
+                                         </span>
                                     </a>
                                 </div>
                                 <div>
                                     <a class="btn btn-after" (click)="next('additional')">
+
+                                         <span class="icon icon-light">
+                                            <span>Next<i class="tim-icons icon-minimal-right"></i></span>
+
                                         <span class="icon icon-light">
                                             <i class="tim-icons icon-minimal-right"></i>
+
                                          </span>
                                     </a>
                                 </div>
@@ -259,8 +285,8 @@
                             <div class="mt-2 btns">
                                 <div>
                                     <a class="btn btn-previous" (click)="previous()">
-                                        <span class="icon icon-info">
-                                            <i class="tim-icons icon-minimal-left"></i>
+                                        <span class="icon icon-light">
+                                           <span><i class="tim-icons icon-minimal-left"></i>Back</span> 
                                         </span>
                                     </a>
                                 </div>
@@ -268,7 +294,17 @@
                                     <button [disabled]="registerform.invalid" type="submit" class="btn-send">
                                         {{'Manajero.Rental_Form_Btn'|translate}}
                                     </button>
+
+                                    <lord-icon
+                                            (click)="onClick()"
+                                            src="https://cdn.lordicon.com/rhvddzym.json"
+                                            trigger="hover"
+                                            colors="primary:#fff,secondary:#000"
+                                            stroke="30"
+                                            style="width:30px;height:30px">
+
                                     <lord-icon (click)="onClick()" src="https://cdn.lordicon.com/rhvddzym.json" trigger="hover" colors="primary:#fff,secondary:#000" stroke="30" style="width:50px;height:50px">
+
                                     </lord-icon>
                                 </div>
                             </div>

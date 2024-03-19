@@ -11,11 +11,15 @@ declare const L: any;
   styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent implements OnInit {
+
+  
+
   year: number;
   title = 'location';
 
   displayStyleFAQModal = 'none';
   displayStylePrivacyPolicyModal = 'none';
+
   displayStyleTermsModal = 'none';
   displayStylePricingModal = 'none';
   displayStyleSupportModal = 'none';
@@ -95,12 +99,10 @@ export class FooterComponent implements OnInit {
 
     const marker = L.marker(coords).addTo(mymap);
   }
-
-  openTermsPopup() {
+  openTermsPopup(){
     this.displayStyleTermsModal = 'block';
   }
-
-  closeTermsPopup() {
+  closeTermsPopup(){
     this.displayStyleTermsModal = 'none';
   }
 

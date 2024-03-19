@@ -95,7 +95,15 @@ export class RegisterComponent implements OnInit {
   }
   stepSecurityIsInvalid() : boolean{
     return this.answer1.invalid || this.answer2.invalid || this.answer3.invalid || this.acceptTerms.invalid || this.recaptcha.invalid
+  } 
+ 
+  passwordLengthValidator(control) {
+    if (control.value && control.value.length < 8) {
+      return { 'passwordLength': true };
+    }
+    return null;
   }
+  
   ngOnInit(): void {
     this.route.queryParamMap
     .subscribe((params) => {
@@ -103,18 +111,26 @@ export class RegisterComponent implements OnInit {
       this._email = params.get('email');
       this.matriculate = params.get('mat');
       this.roles = params.get('role');
+      this.formRegister.get('email').valueChanges.subscribe(value => {
+        if (this.formRegister.get('email').invalid) {
+          // Handle invalid email error message
+          // You can display error messages or perform any other action here
+        }
+      });
     }
+    
   );
     this.callToken(this.token);
 
-    this.stepper = new Stepper(document.querySelector('#stepper1'), {
+    this.stepper = new Stepper(document.querySelector('#stepper1'), { 
       linear: false,
       animation: true,
     });
+    
 
     this.formRegister = this.formBuilder.group(
         {
-          email: new UntypedFormControl({value: this?._email, disabled: true}, [Validators.required]),
+          email: new UntypedFormControl(this?._email, [Validators.required, Validators.email]),
           password: new UntypedFormControl('', [
               Validators.required,
               Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)(?=.*?[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)]),

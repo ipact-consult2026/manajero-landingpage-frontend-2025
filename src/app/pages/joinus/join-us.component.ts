@@ -8,6 +8,12 @@ import {environment} from '../../../environments/environment';
 import {ReCaptcha2Component} from 'ngx-captcha';
 import {CountryISO, PhoneNumberFormat, SearchCountryField} from 'ngx-intl-tel-input';
 import { Country, State, City }  from 'country-state-city';
+import { Router } from '@angular/router';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { RegisterService } from '../services/RegisterService/register.service';
+
+
 
 @Component({
   selector: 'app-joinus',
@@ -15,6 +21,13 @@ import { Country, State, City }  from 'country-state-city';
   styleUrls: ['./join-us.component.css'],
 })
 export class JoinUsComponent implements OnInit, OnDestroy {
+ 
+  //stepper: any;
+  //private showJoinUsFormSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  //public showJoinUsForm$: Observable<boolean> = this.showJoinUsFormSubject.asObservable();
+
+  private readonly emailPattern: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
   registerform: UntypedFormGroup;
   private stepper: Stepper;
   showValidationError = false;
@@ -22,6 +35,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   additionalStep = false;
   // Captcha Properties
   @ViewChild('captchaElem') captchaElem: ReCaptcha2Component;
+  emailIsValid: boolean = true;
   public captchaIsLoaded = false;
   public captchaReset = false;
   public captchaSucess = false;
@@ -41,7 +55,8 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   // Country and Cities Properties
   countryList;
   citiesList;
-  constructor(private fb: UntypedFormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService) {
+  constructor(private fb: UntypedFormBuilder, private rentalService: RentalRequestService, private toastr: ToastrService, private router: Router, private RegisterService: RegisterService) {
+    //const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const formcontrols = {
       firstName: new UntypedFormControl('', [
         Validators.required,
@@ -54,9 +69,11 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       email: new UntypedFormControl('', [
         Validators.required,
         Validators.email,
+        Validators.pattern(this.emailPattern)
       ]),
       secondEmail: new UntypedFormControl('', [
         Validators.email,
+        Validators.pattern(this.emailPattern)
       ]),
       phone: new UntypedFormControl('', [
         Validators.required,
@@ -148,6 +165,9 @@ export class JoinUsComponent implements OnInit, OnDestroy {
   get recaptcha(){
     return this.registerform.get('recaptcha');
   }
+ // toggleJoinUsForm() {
+   // this.showJoinUsFormSubject.next(!this.showJoinUsFormSubject.value);
+  //}
 
   stepOwnerIsInvalid() : boolean{
     return this.firstName.invalid || this.lastName.invalid || this.email.invalid || this.phone.invalid;
@@ -185,28 +205,43 @@ export class JoinUsComponent implements OnInit, OnDestroy {
     this.stepper = new Stepper(document.querySelector('#stepper1'), {
       linear: false,
       animation: true
-    })
+    });
+   // this.showJoinUsForm$.subscribe(show => {
+     // this.showJoinUsFormSubject.next(show);
+    //});
+    
   }
 
   register(): void {
      const  request:RentalRequest=this.registerform.value;
      request.phone = this.registerform.value.phone.internationalNumber
      request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ?
-         this.registerform.value.secondPhone?.internationalNumber : ''
+     this.registerform.value.secondPhone?.internationalNumber : ''
      request.country = this.registerform.value.country?.name
     console.log(request)
     this.rentalService.sendRequest(request).subscribe(res => {
+      // console.log(res.status,"iciiiiiiiiiii")
       if((res.status=== 'APPROVED')||(res.status=== 'BLOCKED') ){
+        // console.log(res.status,"baedIIIIFfffff")
         this.toastr.info('this request is ' + res.status , 'Information');
+        setTimeout(() => {
+          this.router.navigate(['/about']);
+      }, 3000);
       }else if(res.status === 'PENDING'){
-        this.toastr.success('Your account activation request sent successfully!', 'Success');
+        this.toastr.success('Your account activation request sent successfully!', 'Success')
         console.log(res);
+        setTimeout(() => {
+          this.router.navigate(['/about']);
+      }, 3000);
       }
       },err => {
-      if (err.status === 302) {
+      if (err.status === 302 || err.status === 500) {
         this.toastr.warning('An account with this Tax Number or Email already exists', 'Account Activation Request Failed');
       } else {
         this.toastr.error('An error occurred while sending your request. Try again later ', 'Account Activation Request Failed');
+        setTimeout(() => {
+          this.router.navigate(['/about']);
+      }, 3000);
       }
       });
   }
@@ -233,5 +268,10 @@ export class JoinUsComponent implements OnInit, OnDestroy {
     this.citiesList = State.getStatesOfCountry(this.country.value.isoCode);
   }
   ngOnDestroy() {}
+  validateEmail(email: string) {
+    // Expression régulière pour valider l'email
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    this.emailIsValid = emailPattern.test(email); // Mise à jour de la propriété emailIsValid
+  }
 
 }
