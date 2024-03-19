@@ -29,7 +29,7 @@ countries = [];
  // toggleJoinUsForm() {
  //   this.showJoinUsFormSubject.next(!this.showJoinUsFormSubject.value);
   //}
-  getFlagByCountry(countryCode: string) {
+  getFlagByCountry1(countryCode: string) {
     const country = this.countries.filter(c => c.isoCode === countryCode).pop();
     return country.flag;
   }
