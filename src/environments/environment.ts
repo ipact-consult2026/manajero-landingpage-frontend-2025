@@ -11,6 +11,8 @@ export const environment = {
 // apiGateway: 'http://185.192.96.18:30573/', 
   
   captchaKey : '6LdAGegmAAAAAOZKhiqaHlhLPZC-Mjg3_R2oeNxp',
+  administrationUrl: 'http://localhost:8092/administration/',
+
   };
 
 /*
