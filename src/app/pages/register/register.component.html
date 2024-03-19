@@ -142,6 +142,16 @@
                                               ></i>
                                             </span>
                                         </div>
+                                        <label >Vérification Code :</label>
+                                        <div class="code-inputs">
+                                            <input #input0 id="input0" type="text" maxlength="1" (keyup)="onKeyup($event, 0)" [readonly]="false">
+                                            <input #input1 id="input1" type="text" maxlength="1" (keyup)="onKeyup($event, 1)" [readonly]="true">
+                                            <input #input2 id="input2" type="text" maxlength="1" (keyup)="onKeyup($event, 2)" [readonly]="true">
+                                            <input #input3 id="input3" type="text" maxlength="1" (keyup)="onKeyup($event, 3)" [readonly]="true">
+                                            <input #input4 id="input4" type="text" maxlength="1" (keyup)="onKeyup($event, 4)" [readonly]="true">
+                                            <input #input5 id="input5" type="text" maxlength="1" (keyup)="onKeyup($event, 5)" [readonly]="true">
+                                        </div>
+
                                         <div *ngIf="(cfPassword.invalid && cfPassword.touched)" class="col-lg-12">
                                             <div *ngIf="cfPassword.errors?.required">
                                                 <p class="mt-2 text-danger">{{'Manajero.Register_Form_Validation_Required'|translate}}</p>
@@ -153,6 +163,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div id="test-l-3" class="content">
                                 <div class="row">
                                     <div class="col-md-12">
