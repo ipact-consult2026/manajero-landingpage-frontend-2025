@@ -16,5 +16,6 @@ export class RentalRequest {
   linkedinUrl: string;
   status : string ;
   archived : boolean;
+  codeVerification : string;
 
 }
