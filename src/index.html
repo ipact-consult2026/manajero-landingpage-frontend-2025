@@ -14,7 +14,7 @@
     <!-- ======== CSS here ======== -->
     <link rel="stylesheet" href="assets/css/lineicons.css" />
     <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
     <!-- ======== end CSS  ======== -->
     <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="./assets/img/favicon.png"/>
@@ -120,22 +120,20 @@
         <div class="blob blob-5"></div>
     </div>
 
+    <app-root style="display: none;"></app-root>
 
-    <script
-          src="https://code.jquery.com/jquery-3.6.0.min.js"
-          integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
-          crossorigin="anonymous">
+    <script>
+        setTimeout(function() {
+            document.getElementById('nb-global-spinner').style.display = 'none';
+            document.getElementsByTagName('app-root')[0].style.display = 'block';
+        }, 1000); // wait 1 sec before removing the spinner
     </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js" integrity="sha512-KZmyTq3PLx9EZl0RHShHQuXtrvdJ+m35tuOiwlcZfs/rE7NZv29ygNA8SFCkMXTnYZQK2OX0Gm2qKGfvWEtRXA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    </script>
-    
-  </head>
-  <body>
-    <app-root></app-root>
-<!--    <script src="assets/js/lang.js"></script>-->
-<!--    <script src="assets/js/bootstrap.bundle.min.js"></script>-->
+
+    <!-- ======== Scripts JavaScript here ======== -->
     <script src="assets/js/wow.min.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="https://cdn.lordicon.com/ritcuqlt.js"></script>
-  </body>
+</body>
+
 </html>
+

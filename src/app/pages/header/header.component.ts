@@ -10,19 +10,23 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class HeaderComponent implements OnInit {
 countries = [];
-//showJoinUsFormSubject: BehaviorSubject<boolean>;
-  constructor(public translationService : TranslationService) {
-   // this.showJoinUsFormSubject = this.RegisterService.showJoinUsFormSubject;
+
+  constructor(public translationService: TranslationService) { }
+
+  ngOnInit(): void {
+    this.countries.push(Country.getCountryByCode('GB'));
+    this.countries.push(Country.getCountryByCode('FR'));
+    this.countries.push(Country.getCountryByCode('ES'));
+    this.countries.push(Country.getCountryByCode('PT'));
+    this.countries.push(Country.getCountryByCode('SA'));}
+   scrollToJoinForm() {
+    const element = document.getElementById('join-form');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
   
 
-  ngOnInit(): void {
-    this.countries.push(Country.getCountryByCode('GB'))
-    this.countries.push(Country.getCountryByCode('FR'))
-    this.countries.push(Country.getCountryByCode('ES'))
-    this.countries.push(Country.getCountryByCode('PT'))
-    this.countries.push(Country.getCountryByCode('SA'))
-  }
   switchLang(lang: string) {
     this.translationService.switchLang(lang);
   }
@@ -34,23 +38,10 @@ countries = [];
     return country.flag;
   }
 
-
-
-
-  getFlagByCountry(countryCode: string): string {
-    const flagMapping: { [key: string]: string } = {
-      'en': 'en',
-      'fr': 'fr',
-      'es': 'es',
-      'pt': 'pt',
-      'ar': 'ar',
-      'de': 'de'
-        
-    };
-  
-
-    return flagMapping[countryCode] || '';
-}
+ 
 
 
 }
+
+
+
