@@ -103,7 +103,7 @@ export class FooterComponent implements OnInit {
             this.initializeMap(coords);
           }
         } else {
-          console.log("coords not found")
+          console.log('coords not found');
 
         }
       });
@@ -111,7 +111,7 @@ export class FooterComponent implements OnInit {
 
 
   getFAQ(): void {
-    const id = "88f3c8d9d0eaff1f842b358b";
+    const id = '88f3c8d9d0eaff1f842b358b';
     this.faqService.getFAQById(id)
       .subscribe(faq => {
         if (faq) {
