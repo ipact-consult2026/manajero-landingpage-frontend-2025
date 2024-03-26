@@ -1,17 +1,13 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { AuthUser } from '../../models/AuthUser';
-import { RentalRequest } from '../../models/rentalRequest';
-import { BehaviorSubject } from 'rxjs';
-import { VerificationCode } from '../../models/VerificationCode';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RegisterService {
-  //public showJoinUsFormSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   httpOptions = {
     headers: new HttpHeaders({
@@ -35,8 +31,12 @@ export class RegisterService {
   refreshToken(email: string) {
     return this.http.get(environment.apiRegister+'api/auth/generateToken/'+email , this.httpOptions);
   }
-  verifyCode(Verification: VerificationCode): Observable<any> {
-    return this.http.post(environment.apiRequest + 'administration/rentalRequest/verifyCode', Verification, this.httpOptions);
+  verifyCode(codeVerification: string): Observable<any> {
+    return this.http.post(environment.apiRequest + 'administration/rentalRequest/verifyCode', { codeVerification }, this.httpOptions);
+  }
+  regenerateVerificationCode(email: string): Observable<any> {
+    const params = new HttpParams().set('email', email);
+    return this.http.post('http://localhost:8092/administration/rentalRequest/regenerateCode', null, { params , responseType: 'text' });
   }
 
 }

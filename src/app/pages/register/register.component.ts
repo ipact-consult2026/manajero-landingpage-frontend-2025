@@ -7,7 +7,6 @@ import {RegisterService} from '../services/RegisterService/register.service';
 import {ToastrService} from 'ngx-toastr';
 import {ReCaptcha2Component} from 'ngx-captcha';
 import {environment} from '../../../environments/environment';
-import {VerificationCode} from '../models/VerificationCode';
 
 @Component({
     selector: 'app-register',
@@ -23,9 +22,12 @@ export class RegisterComponent implements OnInit {
   displayStyleTermsModal = 'none';
   opacity = '0.8';
   token = '';
+  codeVerification= '';
   _email = '';
   roles;
   matriculate = '';
+  isCodeVerified = false;
+  errorMessage = '';
   isValid = true;
   authUser: AuthUser = new AuthUser();
   formRegister: UntypedFormGroup;
@@ -179,7 +181,7 @@ export class RegisterComponent implements OnInit {
       (res) => {
         this.toastr.success('Your account has been created successfully!', 'Success');
         // link to admin web app
-        window.location.href = 'http://localhost:4200/#/';
+        window.location.href = 'http://localhost:4200/#/home';
       },
       (err) => {
         if (err.status === 302) {
@@ -249,76 +251,105 @@ export class RegisterComponent implements OnInit {
   toggleShowCfPassword(){
     this.showcfPassword = !this.showcfPassword;
   }
-  onKeyup(event: KeyboardEvent, index: number) {
-    const target = event.target as HTMLInputElement;
-    let nextInput: HTMLInputElement | null = null;
 
-    // Vérifier si l'utilisateur a entré un caractère et non en train d'appuyer sur 'Backspace'
-    if (event.key !== 'Backspace' && target.value.length === 1) {
-      nextInput = document.getElementById(`input${index + 1}`) as HTMLInputElement | null;
 
-      target.readOnly = true; // Rendre le champ actuel en lecture seule
 
-      // Passer au champ suivant s'il existe
-      if (nextInput) {
-        nextInput.readOnly = false; // Rendre le champ suivant modifiable
-        nextInput.focus();
+  onKeyup(event: any, index: number) {
+    const currentElement: HTMLInputElement = event.target;
+    const previousElement: HTMLInputElement = currentElement.previousElementSibling as HTMLInputElement;
+
+    // Si ce n'est pas le premier input et que le champ précédent est vide, replacer le focus sur le champ précédent
+    if (index > 0 && (!previousElement || !previousElement.value)) {
+      previousElement.focus();
+      return; // Sortir de la fonction pour ne pas traiter d'autres logiques
+    }
+
+    const validKeys = /^[a-zA-Z0-9]$/; // Regex pour les caractères valides (lettres et chiffres)
+
+    // Vérifier si la touche pressée est un caractère valide
+    if (validKeys.test(event.key)) {
+      // Construire le code de validation complet
+      this.codeVerification = '';
+      for (let i = 0; i <= 5; i++) {
+        this.codeVerification += (document.getElementById(`input${i}`) as HTMLInputElement).value;
       }
-    } else if (event.key === 'Backspace') {
-      // Si 'Backspace' est pressé, passer au champ précédent si possible
-      if (index > 0) {
-        const prevInput = document.getElementById(`input${index - 1}`) as HTMLInputElement;
-        prevInput.readOnly = false; // Rendre le champ précédent modifiable
-        prevInput.focus();
+
+      if (this.codeVerification.length === 6) {
+        this.verifyCode(); // Appeler la fonction de vérification lorsque le code a 6 chiffres
+      } else {
+        // Se focaliser sur le prochain champ s'il est valide et disponible
+        const nextElement: HTMLInputElement = currentElement.nextElementSibling as HTMLInputElement;
+        if (nextElement) {
+          nextElement.readOnly = false; // Rendre le prochain champ modifiable
+          nextElement.focus(); // Mettre le focus sur le prochain input
+        }
       }
-      target.readOnly = false; // Assurer que le champ actuel est modifiable si 'Backspace' est utilisé
+
+      // Rendre le champ actuel readonly après la saisie
+      currentElement.readOnly = true;
     }
   }
 
 
-  onInputClick(index: number) {
-    for (let i = 0; i < index; i++) {
-      const input = document.getElementById(`input${i}`) as HTMLInputElement;
-      if (!input.value) {
-        input.focus();
-        break;
-      }
-    }
-  }
+
+
   verifyCode() {
-    const code = `${this.input0.nativeElement.value}${this.input1.nativeElement.value}${this.input2.nativeElement.value}${this.input3.nativeElement.value}${this.input4.nativeElement.value}${this.input5.nativeElement.value}`;
-    const verificationCode: VerificationCode = {
-      email: this._email,
-      code };
-    this.us.verifyCode(verificationCode).subscribe({
-      next: () => {
-        this.toastr.success('Verification successful!', 'Success');
-        // Gérez ici la réussite de la vérification
+    this.us.verifyCode(this.codeVerification).subscribe({
+      next: (response) => {
+        console.log('Code verified successfully', response);
+        this.isCodeVerified = true;
+        this.stepper.next();
       },
       error: (error) => {
-        this.toastr.error('Verification failed: Incorrect code.', 'Error');
-        // Réinitialisez les champs de saisie pour permettre une nouvelle tentative
+        console.error('Verification failed', error);
+        this.isCodeVerified = false;
+        if (error.error && error.error.errorCode) {
+          this.errorMessage = this.getErrorMessage(error.error.errorCode); // Utiliser errorCode pour déterminer le message
+          if (error.error.errorCode === 'EXPIRED_CODE') {
+            this.toastr.warning(this.errorMessage, 'EXPIRED CODE');
+          } else {
+            // Utiliser toastr.error pour les autres types d'erreurs
+            this.toastr.error(this.errorMessage, 'INVALID CODE');
+          }
+        } else {
+          this.toastr.error('Erreur inattendue. Veuillez réessayer plus tard.'); // Message d'erreur par défaut
+        }
         this.resetInputs();
       }
     });
   }
 
+
+  getErrorMessage(errorCode: string): string {
+    switch (errorCode) {
+      case 'INVALID_CODE':
+        return 'the verification code is invalid. Please check and try again.';
+      case 'EXPIRED_CODE':
+        return 'the verification code has expired. Please request a new one.';
+      default:
+        return 'Unexpected error. Please try again later.';
+    }
+  }
+
   resetInputs() {
-    // Réinitialise les champs de saisie et les réactive pour une nouvelle saisie
-    this.input0.nativeElement.value = '';
-    this.input1.nativeElement.value = '';
-    this.input2.nativeElement.value = '';
-    this.input3.nativeElement.value = '';
-    this.input4.nativeElement.value = '';
-    this.input5.nativeElement.value = '';
-
-    this.input0.nativeElement.disabled = false;
-    this.input1.nativeElement.disabled = true;
-    this.input2.nativeElement.disabled = true;
-    this.input3.nativeElement.disabled = true;
-    this.input4.nativeElement.disabled = true;
-    this.input5.nativeElement.disabled = true;
-
-    this.input0.nativeElement.focus(); // Met le focus sur le premier champ de saisie
+    for (let i = 0; i <= 5; i++) {
+      const input = (document.getElementById(`input${i}`) as HTMLInputElement);
+      input.value = ''; // Effacer la valeur
+      input.readOnly = i !== 0; // Seul le premier champ est modifiable
+    }
+    this.input0.nativeElement.focus(); // Mettre le focus sur le premier champ de saisie
+  }
+  regenerateCode() {
+    if (this._email) {
+      this.us.regenerateVerificationCode(this._email).subscribe({
+        next: (response) => {
+          console.log('Nouveau code généré avec succès', response);
+          this.toastr.success('New verification code generated successfully. Please check your email.', 'Success');
+        },
+        error: (error) => {
+          console.error('Erreur lors de la génération du nouveau code', error);
+        }
+      });
+    }
   }
 }
