@@ -1,7 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ContactService } from '../services/ContactService/contact.service';
-import { propertyContact } from '../models/propertyContact';
+import { Contact } from '../models/Contact';
+import { FAQService } from '../services/faq/faq.service';
+import { TermsAndConditionsService } from '../services/terms-and-conditions.service';
+import { PrivacyPolicyService } from '../services/privacy-policy/privacy-policy.service';
+import { DocumentationService } from '../services/documentation/documentation.service';
+import { FAQ } from '../models/FAQ';
+import { PrivacyPolicy } from '../models/PrivacyPolicy';
+import { TermsAndConditions } from '../models/TermsAndConditionst';
+import { Documentation } from '../models/Documentation';
 declare const L: any;
 
 
@@ -20,10 +28,22 @@ export class FooterComponent implements OnInit {
   displayStylePricingModal = 'none';
   displayStyleSupportModal = 'none';
 
-  contact: propertyContact;
+  contact: Contact;
+  faq: FAQ;
+  privacypolicy: PrivacyPolicy;
+  termsandcondtions: TermsAndConditions;
+  documentation: Documentation;
+
   constructor(
     private route: ActivatedRoute,
     private contactService: ContactService,
+    private faqService: FAQService,
+   private termsAndConditionsService: TermsAndConditionsService,
+    private privacyPolicyService: PrivacyPolicyService,
+    private documentationService: DocumentationService,
+
+
+
   ) { }
 
 
@@ -66,6 +86,10 @@ export class FooterComponent implements OnInit {
   ngOnInit(): void {
     this.year = new Date().getFullYear();
     this.getContact();
+    this. getFAQ()
+    this.getDocumentation()
+    this.getPrivacyPolicy()
+    this.getTermsAndCondtions()
   }
 
   getContact(): void {
@@ -80,6 +104,62 @@ export class FooterComponent implements OnInit {
           }
         } else {
           console.log("coords not found")
+
+        }
+      });
+  }
+
+
+  getFAQ(): void {
+    const id = "88f3c8d9d0eaff1f842b358b";
+    this.faqService.getFAQById(id)
+      .subscribe(faq => {
+        if (faq) {
+          this.faq = faq;
+          console.log('this is faq'+faq)
+         
+        } else {
+          console.log("data not found")
+
+        }
+      });
+  }
+  getTermsAndCondtions(): void {
+    const id = "61f3c8d9d0eaff1f842b358b";
+    this.termsAndConditionsService.getTermsAndConditionsById(id)
+      .subscribe(termsandcondtions => {
+        if (termsandcondtions) {
+          this.termsandcondtions = termsandcondtions;
+        
+        } else {
+          console.log("terms And Conditions data not found")
+
+        }
+      });
+  }
+
+  getPrivacyPolicy(): void {
+    const id = "33f3c8d9d0eaff1f842b358b";
+    this.privacyPolicyService.getPrivacyPolicyById(id)
+      .subscribe(privacypolicy => {
+        if (privacypolicy) {
+          this.privacypolicy = privacypolicy;
+        
+        } else {
+          console.log("privacy policy data not found")
+
+        }
+      });
+  }
+  getDocumentation(): void {
+    const id = "87f3c8d9d0eaff1f842b358b";
+    this.documentationService.getDocumentationById(id)
+      .subscribe(documentation => {
+        if (documentation) {
+          this.documentation = documentation;
+  
+        } else {
+          console.log("documentation data not found")
 
         }
       });

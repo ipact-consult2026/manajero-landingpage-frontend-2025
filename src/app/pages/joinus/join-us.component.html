@@ -1,6 +1,30 @@
 <app-header></app-header>
 <section id="home" class="hero-section">
-
+    <div class="container">
+        <div class="row position-relative">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="wow fadeInUp" data-wow-delay=".4s">
+                        {{ 'Manajero.Home_title' | translate }}
+                    </h1>
+<!--                    <h2 id="description1" class="wow fadeInUp" data-wow-delay=".4s">-->
+<!--                        {{ 'Manajero.Rental_Title_2' | translate }}-->
+<!--                    </h2>-->
+                    <p id="description2" class="wow fadeInUp" data-wow-delay=".6s">
+                        {{ 'Manajero.Rental_P' | translate }}
+                    </p>
+                    <p id="description3" class="wow fadeInUp" data-wow-delay=".6s">
+                        {{ 'Manajero.Rental_P2' | translate }}
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-img wow fadeInUp" data-wow-delay=".5s">
+                    <img src="../../../assets/img/customers.png" alt=""/>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 <section class="join-form">
     <div class="register-right">
@@ -50,7 +74,10 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="firstname">{{'Manajero.Rental_Form_FN_Label' | translate}}&#42;</label>
-                                    <input type="text" class="form-control" formControlName="firstName" name="firstName" id="firstName" [placeholder]="'Manajero.Rental_Form_FN' | translate" />
+                                    <input type="text" class="form-control"
+                                           formControlName="firstName" name="firstName"
+                                           id="firstName" [placeholder]="'Manajero.Rental_Form_FN' | translate"
+                                           />
                                     <div *ngIf="(firstName.invalid && firstName.touched)" class="col-lg-12">
                                         <div *ngIf="firstName.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
@@ -62,7 +89,9 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="lastname">{{'Manajero.Rental_Form_LN_Label' | translate}}&#42;</label>
-                                    <input type="text" class="form-control" formControlName="lastName" name="lastName" id="lastName" [placeholder]="'Manajero.Rental_Form_LN' | translate" />
+                                    <input type="text" class="form-control"
+                                           formControlName="lastName" name="lastName"
+                                           id="lastName" [placeholder]="'Manajero.Rental_Form_LN' | translate"/>
                                     <div *ngIf="(lastName.invalid && lastName.touched)" class="col-lg-12">
                                         <div *ngIf="lastName.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required' | translate}}</p>
@@ -76,7 +105,11 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="exampleInputEmail1">{{'Manajero.Rental_Form_Email_Label' | translate}}&#42;</label>
-                                    <input type="email" class="form-control" formControlName="email" name="email" id="exampleInputEmail1" [placeholder]="'Manajero.Rental_Form_Email' | translate" />
+                                    <input type="email" class="form-control"
+                                           formControlName="email" name="email"
+                                           id="exampleInputEmail1"
+                                           [placeholder]="'Manajero.Rental_Form_Email' | translate"
+                                           />
                                     <div *ngIf="(email.invalid && email.touched)" class="col-lg-12">
                                         <div *ngIf="email.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
@@ -88,7 +121,9 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="secondEmail">{{'Manajero.Rental_Form_Email_2_Label'|translate}}</label>
-                                    <input type="email" class="form-control " formControlName="secondEmail" name="secondEmail" id="secondEmail" [placeholder]="'Manajero.Rental_Form_Email' | translate" />
+                                    <input type="email" class="form-control "
+                                           formControlName="secondEmail" name="secondEmail"
+                                           id="secondEmail" [placeholder]="'Manajero.Rental_Form_Email' | translate"/>
                                     <div *ngIf="(secondEmail.invalid && secondEmail.touched)" class="col-lg-12">
                                         <div *ngIf="secondEmail.errors?.email" class="w-100">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Validation_Email' |translate}}</p>
@@ -99,8 +134,21 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="phone">{{'Manajero.Rental_Form_Phone_Label'|translate}}&#42;</label>
-                                    <ngx-intl-tel-input id="phone" class="form-control" [preferredCountries]="preferredCountries" [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]" [selectedCountryISO]="CountryISO.Tunisia" [maxLength]="maxLengthNumber" [enableAutoCountrySelect]="true"
-                                        [enablePlaceholder]="true" [selectFirstCountry]="false" [searchCountryFlag]="true" [phoneValidation]="true" [separateDialCode]="true" [numberFormat]="PhoneNumberFormat.National" formControlName="phone">
+                                    <ngx-intl-tel-input
+                                            id="phone"
+                                            class="form-control"
+                                            [preferredCountries]="preferredCountries"
+                                            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                                            [selectedCountryISO]="CountryISO.Tunisia"
+                                            [maxLength]="maxLengthNumber"
+                                            [enableAutoCountrySelect]="true"
+                                            [enablePlaceholder]="true"
+                                            [selectFirstCountry]="false"
+                                            [searchCountryFlag]="true"
+                                            [phoneValidation]="true"
+                                            [separateDialCode]="true"
+                                            [numberFormat]="PhoneNumberFormat.National"
+                                            formControlName="phone">
                                     </ngx-intl-tel-input>
                                     <div *ngIf="(phone.invalid && phone.touched)" class="col-lg-12">
                                         <div *ngIf="phone.errors?.required">
@@ -113,8 +161,21 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="secondPhone">{{'Manajero.Rental_Form_Phone_2_Label'|translate}}</label>
-                                    <ngx-intl-tel-input id="secondPhone" class="form-control" [preferredCountries]="preferredCountries" [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]" [selectedCountryISO]="CountryISO.Tunisia" [maxLength]="maxLengthNumber" [enableAutoCountrySelect]="true"
-                                        [enablePlaceholder]="true" [selectFirstCountry]="false" [searchCountryFlag]="true" [phoneValidation]="true" [separateDialCode]="true" [numberFormat]="PhoneNumberFormat.National" formControlName="secondPhone">
+                                    <ngx-intl-tel-input
+                                            id="secondPhone"
+                                            class="form-control"
+                                            [preferredCountries]="preferredCountries"
+                                            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                                            [selectedCountryISO]="CountryISO.Tunisia"
+                                            [maxLength]="maxLengthNumber"
+                                            [enableAutoCountrySelect]="true"
+                                            [enablePlaceholder]="true"
+                                            [selectFirstCountry]="false"
+                                            [searchCountryFlag]="true"
+                                            [phoneValidation]="true"
+                                            [separateDialCode]="true"
+                                            [numberFormat]="PhoneNumberFormat.National"
+                                            formControlName="secondPhone">
                                     </ngx-intl-tel-input>
                                     <div *ngIf="(secondPhone.invalid && secondPhone.touched)" class="col-lg-12">
                                         <div *ngIf="secondPhone.errors">
@@ -144,9 +205,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="matriculateFiscal">{{'Manajero.Rental_Form_Tax_Label'|translate}}&#42;</label>
-                                    <input type="text" class="form-control " formControlName="matriculateFiscal" name="matriculateFiscal" id="matriculateFiscal" [placeholder]="'Manajero.Rental_Form_Tax' | translate" />
+                                    <input type="text" class="form-control "
+                                           formControlName="matriculateFiscal" name="matriculateFiscal"
+                                           id="matriculateFiscal"
+                                           [placeholder]="'Manajero.Rental_Form_Tax' | translate"
+                                           />
 
-                                    <div *ngIf="(matriculateFiscal.invalid && matriculateFiscal.touched)" class="col-lg-12">
+                                    <div *ngIf="(matriculateFiscal.invalid && matriculateFiscal.touched)"
+                                         class="col-lg-12">
                                         <div *ngIf="matriculateFiscal.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
                                         </div>
@@ -154,7 +220,11 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="company">{{'Manajero.Rental_Form_Comapny_Label'|translate}}&#42;</label>
-                                    <input type="text" class="form-control " formControlName="company" name="company" id="company" [placeholder]="'Manajero.Rental_Form_Comapny' | translate" />
+                                    <input type="text" class="form-control "
+                                           formControlName="company" name="company"
+                                           id="company"
+                                           [placeholder]="'Manajero.Rental_Form_Comapny' | translate"
+                                           />
                                     <div *ngIf="(company.invalid && company.touched)" class="col-lg-12">
                                         <div *ngIf="company.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
@@ -193,7 +263,10 @@
                             <div class="row">
                                 <div class="col-md-12 mt-0">
                                     <label for="address">{{'Manajero.Rental_Form_Address_Label'|translate}}&#42;</label>
-                                    <input [placeholder]="'Manajero.Rental_Form_Address' | translate" class="form-control " formControlName="address" name="address" id="address" />
+                                    <input   [placeholder]="'Manajero.Rental_Form_Address' | translate"
+                                             class="form-control "
+                                           formControlName="address"
+                                           name="address" id="address"/>
                                     <div *ngIf="(address.invalid && address.touched)" class="col-lg-12">
                                         <div *ngIf="address.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
@@ -204,7 +277,9 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label for="postalCode">{{'Manajero.Rental_Form_PostalC_Label'|translate}}&#42;</label>
-                                    <input type="text" class="form-control " formControlName="postalCode" name="postalCode" id="postalCode" [placeholder]="'Manajero.Rental_Form_PostalC' | translate" />
+                                    <input type="text" class="form-control "
+                                           formControlName="postalCode" name="postalCode" id="postalCode"
+                                           [placeholder]="'Manajero.Rental_Form_PostalC' | translate"/>
                                     <div *ngIf="(postalCode.invalid && postalCode.touched)" class="col-lg-12">
                                         <div *ngIf="postalCode.errors?.required">
                                             <p class="mt-2 text-danger">{{'Manajero.Rental_Form_Validation_Required'|translate}}</p>
@@ -215,7 +290,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="validation-msg" *ngIf="((stepCompanyIsInvalid()) && showValidationError == true)">
+                            <div class="validation-msg"
+                                 *ngIf="((stepCompanyIsInvalid()) && showValidationError == true)">
                                 <i class="lni lni-warning validation-msg"></i>
                                 <span>
                                     <p>{{'Manajero.Rental_Form_Validation_Step'|translate}}</p>
@@ -230,7 +306,7 @@
                                 </div>
                                 <div>
                                     <a class="btn btn-after" (click)="next('additional')">
-                                        <span class="icon icon-light">
+                                         <span class="icon icon-light">
                                             <i class="tim-icons icon-minimal-right"></i>
                                          </span>
                                     </a>
@@ -241,18 +317,35 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label for="webSiteLink">{{'Manajero.Rental_Form_WebsiteLabel'|translate}}</label>
-                                    <input type="text" class="form-control " formControlName="webSiteLink" name="webSiteLink" id="webSiteLink" [placeholder]="'Manajero.Rental_Form_Website' | translate" />
+                                    <input type="text" class="form-control "
+                                           formControlName="webSiteLink" name="webSiteLink"
+                                           id="webSiteLink" [placeholder]="'Manajero.Rental_Form_Website' | translate"/>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
                                     <label for="linkedinUrl">{{'Manajero.Rental_Form_Linkedin_Label'|translate}}</label>
-                                    <input type="text" class="form-control " formControlName="linkedinUrl" name="linkedinUrl" id="linkedinUrl" [placeholder]="'Manajero.Rental_Form_Linkedin' | translate" />
+                                    <input type="text" class="form-control "
+                                           formControlName="linkedinUrl" name="linkedinUrl"
+                                           id="linkedinUrl"
+                                           [placeholder]="'Manajero.Rental_Form_Linkedin' | translate"
+                                           />
                                 </div>
                             </div>
                             <div class="captcha">
-                                <ngx-recaptcha2 #captchaElem [siteKey]="recaptchaSecret" [size]="captchaSize" [hl]="captchaLang" [type]="captchaType" [theme]="captchaTheme" (success)="handleCaptchaSuccess($event)" (reset)="handleCaptchaReset()" (expire)="handleCaptchaExpire()" (load)="handleCaptchaLoad()"
-                                    formControlName="recaptcha">
+                                <ngx-recaptcha2
+                                    #captchaElem
+                                    [siteKey]="recaptchaSecret"
+                                    [size]="captchaSize"
+                                    [hl]="captchaLang"
+                                    [type]="captchaType"
+                                    [theme]="captchaTheme"
+                                    (success)="handleCaptchaSuccess($event)"
+                                    (reset)="handleCaptchaReset()"
+                                    (expire)="handleCaptchaExpire()"
+                                    (load)="handleCaptchaLoad()"
+                                    formControlName="recaptcha"
+                                >
                                 </ngx-recaptcha2>
                             </div>
 
@@ -268,7 +361,13 @@
                                     <button [disabled]="registerform.invalid" type="submit" class="btn-send">
                                         {{'Manajero.Rental_Form_Btn'|translate}}
                                     </button>
-                                    <lord-icon (click)="onClick()" src="https://cdn.lordicon.com/rhvddzym.json" trigger="hover" colors="primary:#fff,secondary:#000" stroke="30" style="width:50px;height:50px">
+                                    <lord-icon
+                                            (click)="onClick()"
+                                            src="https://cdn.lordicon.com/rhvddzym.json"
+                                            trigger="hover"
+                                            colors="primary:#fff,secondary:#000"
+                                            stroke="30"
+                                            style="width:50px;height:50px">
                                     </lord-icon>
                                 </div>
                             </div>

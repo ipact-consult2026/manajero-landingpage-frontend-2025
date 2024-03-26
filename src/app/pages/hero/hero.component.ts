@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Contact } from '../models/Contact';
 import { ActivatedRoute } from '@angular/router';
 import { ContactService } from '../services/ContactService/contact.service';
-import { propertyContact } from '../models/propertyContact';
 
 @Component({
   selector: 'app-hero',
@@ -10,17 +10,14 @@ import { propertyContact } from '../models/propertyContact';
 })
 export class HeroComponent implements OnInit {
 
-  contact: propertyContact;
+  contact: Contact;
   constructor(
     private route: ActivatedRoute,
     private contactService: ContactService,
   ) { }
 
-
   ngOnInit(): void {
-   this.getContact();
-
-   
+    this.getContact();
   }
 
   getContact(): void {
@@ -29,10 +26,11 @@ export class HeroComponent implements OnInit {
       .subscribe(contact => {
         if (contact) {
           this.contact = contact;
+        
         } else {
+          console.log("coords not found")
+
         }
       });
   }
-
- 
 }

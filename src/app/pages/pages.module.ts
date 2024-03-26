@@ -82,7 +82,7 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
     OurServicesComponent,
     SdgComponent,
     ContactComponent,
-    FooterComponent,
+    FooterComponent
   ],
   exports: [
     JoinUsComponent,

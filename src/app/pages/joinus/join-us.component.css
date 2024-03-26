@@ -1,26 +1,22 @@
-.btn-send {
+.btn-send{
     background-color: transparent;
     border: none;
     color: #FFFFFF;
 }
-
-.captcha {
+.captcha{
     display: flex;
     justify-content: center;
     align-items: center;
 }
-
 .validation-msg {
     color: #ab0303;
     font-weight: 600;
 }
-
 .hero-section {
     background-image: url("../../../assets/img/hero/hero-bg.png");
     background-size: cover;
-    background-repeat: repeat;
+    background-repeat: no-repeat;
 }
-
 .hero-img img {
     width: 70%;
 }
@@ -34,7 +30,6 @@
     margin-bottom: 35px;
     color: #9cbeef;
 }
-
 .hero-section .hero-content h2 {
     color: #b9d2f6;
 }
@@ -45,18 +40,17 @@
     line-height: 28px;
     color: #ffffff;
 }
-
-.join-form {
+.join-form{
     margin-top: 10%;
 }
 
-.bs-stepper-circle {
+.bs-stepper-circle{
     background-color: #0f63b0;
     font-size: 25px;
 }
 
-.bs-stepper-label {
-    font-family: 'Poppins', sans-serif;
+.bs-stepper-label{
+    font-family: 'Poppins',sans-serif;
     font-size: 20px;
     font-weight: 600;
     color: #0a3b85;
@@ -68,28 +62,26 @@
     font-size: 18px;
     font-weight: 500;
 }
-
-.bs-stepper-content input,
-select {
+.bs-stepper-content input, select{
     padding: 12px 20px 12px 20px;
     border-radius: 10px;
-    border: 1px solid #00498D;
+    border: 1px solid #00498D ;
     font-family: "Open Sans", sans-serif;
     font-size: 15px;
     font-weight: 500;
     margin-bottom: 15px;
     margin-top: 15px;
 }
-
-.bs-stepper-content ngx-intl-tel-input {
+.bs-stepper-content ngx-intl-tel-input{
     padding: 5px 0 5px 5px;
     border-radius: 10px;
-    border: 1px solid #00498D;
+    border: 1px solid #00498D ;
     font-family: "Open Sans", sans-serif;
     font-size: 15px;
     font-weight: 500;
     margin-bottom: 15px;
     margin-top: 15px;
+
     display: block;
     width: 61%;
     line-height: 1.5;
@@ -99,68 +91,54 @@ select {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
 }
-
-.btns {
+.btns{
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-
-.btn-previous {
+.btn-previous{
     background-color: #033a6e;
     font-size: 20px;
     color: #fff;
 }
-
-.btn-after {
+.btn-after{
     display: flex;
     background-color: #046ece;
     font-size: 20px;
     color: #fff;
 }
-
-#description2 {
+#description2{
     text-align: justify;
 }
-
 @media (max-width: 767px) {
     .container {
         padding-left: 20px;
         padding-right: 20px;
     }
 }
-
 @media (max-width: 767px) {
     .hero-section {
         padding-top: 130px;
     }
-}
-
-@media only screen and (min-width: 768px) and (max-width: 991px),
-(max-width: 767px) {
+}@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
     .hero-section .hero-img {
         padding-top: 30px;
         padding-bottom: 50px;
     }
 }
-
-@media only screen and (min-width: 768px) and (max-width: 991px),
-(max-width: 767px) {
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
     .hero-section .hero-img {
         display: flex;
         justify-content: flex-end;
     }
 }
-
-@media only screen and (min-width: 768px) and (max-width: 991px),
-(max-width: 767px) {
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
     .hero-section .hero-img img {
         width: 60%;
     }
 }
-
 @media only screen and (min-width: 1400px) {
     .hero-section .hero-content p {
         padding-right: 120px;
@@ -173,8 +151,7 @@ select {
     }
 }
 
-@media only screen and (min-width: 768px) and (max-width: 991px),
-(max-width: 767px) {
+@media only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
     .hero-section .hero-content {
         margin-bottom: 0;
     }
@@ -204,11 +181,11 @@ select {
     }
 }
 
-@media (max-width: 480px) {
-    .bs-stepper-circle {
+@media (max-width: 480px)  {
+    .bs-stepper-circle{
         font-size: 18px;
     }
-    .bs-stepper-label {
+    .bs-stepper-label{
         font-size: 16px;
     }
     .bs-stepper-content label {
@@ -217,22 +194,21 @@ select {
     .bs-stepper-content input {
         font-size: 12px;
     }
-    .btn-previous {
+    .btn-previous{
         font-size: 13px;
     }
-    .btn-after {
+    .btn-after{
         font-size: 13px;
     }
     .btns {
         flex-wrap: wrap;
     }
 }
-
-@media only screen and (min-width: 480px) and (max-width: 767px) {
-    bs-stepper-circle {
+@media only screen and (min-width: 480px) and (max-width: 767px)  {
+    bs-stepper-circle{
         font-size: 20px;
     }
-    .bs-stepper-label {
+    .bs-stepper-label{
         font-size: 18px;
     }
     .bs-stepper-content label {
@@ -241,10 +217,10 @@ select {
     .bs-stepper-content input {
         font-size: 14px;
     }
-    .btn-previous {
+    .btn-previous{
         font-size: 15px;
     }
-    .btn-after {
+    .btn-after{
         font-size: 15px;
     }
 }

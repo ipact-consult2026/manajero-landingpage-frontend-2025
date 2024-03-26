@@ -6,7 +6,12 @@
                     <div class="footer-widget">
                         <div class="logo mb-30">
                             <a href="../../../index.html">
-                                <img src="../../../assets/img/logo/Manajero-logo-light.png" alt="" style="width: 40%" />
+                                <!--
+                                                          <img src="../../../assets/img/logo/Manajero-logo-light.png" alt="" style="width: 40%" />
+
+                          -->
+                                <img src="assets/img/logo/{{ contact.logoUrl }}" alt="" style="width: 40%" />
+
                             </a>
                         </div>
                         <p class="desc mb-30 text-white">
@@ -44,7 +49,7 @@
                             <li><a href="javascript:void(0)" (click)="openPrivacyPolicyPopup()" id="link2">{{'Manajero.Footer_Help_L2' | translate}}</a></li>
                             <li><a href="javascript:void(0)" (click)="openTermsPopup()" id="link3">{{'Manajero.Footer_Help_L3' | translate}}</a></li>
                             <li><a href="javascript:void(0)" (click)="openPricingPopup()" id="link4">{{'Manajero.Footer_Help_L4' | translate}}</a></li>
-                            <li><a href="javascript:void(0)" (click)="openSupportPopup()" id="link5">{{'Manajero.Footer_Help_L5' | translate}}</a></li>
+                            <li><a href="javascript:void(0)" (click)="openSupportPopup()" id="link5">Documentation</a></li>
 
                         </ul>
                     </div>
@@ -81,7 +86,10 @@
                 <i class="lni lni-close" (click)="closeTermsPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
             </div>
             <div class="modal-body">
-                <p>{{contact.termsAndCondtionsDescription}}</p>
+                <p><b>Content :</b>{{termsandcondtions.content}}</p>
+                <p><b>Author :</b>{{termsandcondtions.author}}</p>
+
+
 
             </div>
             <div class="modal-footer">
@@ -109,7 +117,7 @@
                 <i class="lni lni-close" (click)="closeFAQPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
             </div>
             <div class="modal-body">
-                <p>{{contact.faqDescription}}</p>
+                <p><b>Content : </b>{{faq.content}}</p>
             </div>
             <div class="modal-footer">
                 <div class="row">
@@ -138,7 +146,8 @@
                 <i class="lni lni-close" (click)="closePrivacyPolicyPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
             </div>
             <div class="modal-body">
-                {{contact.privacyPolicyDescription}}
+                <p><b>Content : </b>{{privacypolicy.content}}</p>
+                <p><b>Author : </b>{{privacypolicy.author}}</p>
             </div>
             <div class="modal-footer">
                 <div class="row">
@@ -163,7 +172,6 @@
                 <i class="lni lni-close" (click)="closePricingPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
             </div>
             <div class="modal-body">
-                {{contact.pricingDescription}}
             </div>
             <div class="modal-footer">
                 <div class="row">
@@ -184,11 +192,13 @@
     <div class="modal-dialog mt-5 modal-terms" role="document">
         <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
             <div class="modal-header">
-                <h1 class="modal-title">Support </h1>
+                <h1 class="modal-title">Documentation </h1>
                 <i class="lni lni-close" (click)="closeSupportPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
             </div>
             <div class="modal-body">
-                {{contact.supportDescription}}
+                <p><b>Content : </b>{{documentation.content}}</p>
+                <p><b>Author : </b>{{documentation.author}}</p>
+
             </div>
             <div class="modal-footer">
                 <div class="row">

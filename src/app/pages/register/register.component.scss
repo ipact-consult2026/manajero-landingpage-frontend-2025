@@ -271,3 +271,54 @@
     justify-content: center;
   }
 }
+
+.code-inputs {
+  display: flex;
+  justify-content: space-between;
+  max-width: 300px; /* Ajustez selon l'espace disponible */
+  margin: 0 auto; /* Centrer les carreaux */
+}
+
+.code-inputs input {
+  margin-top: 20px;
+  width: 40px; /* Largeur de chaque carreau */
+  height: 40px; /* Hauteur de chaque carreau */
+  text-align: center;
+  font-size: 20px; /* Ajustez la taille du texte selon vos préférences */
+  border: 2px solid #000000; /* Couleur de bordure des carreaux */
+  border-radius: 5px;
+
+}
+
+.code-inputs input:focus {
+  border-color: #007bff; /* Couleur de bordure au focus */
+  outline: none;
+}
+
+.code-inputs input:disabled {
+  background: #f0f0f0; /* Fond des carreaux désactivés */
+  border-color: #ddd; /* Bordure des carreaux désactivés */
+}
+
+.new-code-section {
+  display: flex; // Utilisez Flexbox pour un alignement facile
+  align-items: center; // Centre verticalement le texte et le lien
+  justify-content: flex-end; // Alignez le contenu à droite
+  margin-top: 40px; // Ajustez selon vos besoins
+
+  .expired-text {
+    color: black; // Texte en noir pour "Code expiré ?"
+    font-weight: bold; // Texte en gras
+    margin-right: 5px; // Espacement entre le texte "Code expiré ?" et le lien "Obtenir un nouveau"
+  }
+
+  .new-code-link {
+    color: #0f63b0; // Couleur du lien, ajustez selon vos préférences
+    font-weight: bold; // Texte du lien en gras
+    margin-right: 270px;
+
+    &:hover {
+      text-decoration: underline; // Souligne le lien au survol pour une meilleure accessibilité
+    }
+  }
+}

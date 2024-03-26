@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import Stepper from 'bs-stepper';
@@ -22,9 +22,12 @@ export class RegisterComponent implements OnInit {
   displayStyleTermsModal = 'none';
   opacity = '0.8';
   token = '';
+  codeVerification= '';
   _email = '';
   roles;
   matriculate = '';
+  isCodeVerified = false;
+  errorMessage = '';
   isValid = true;
   authUser: AuthUser = new AuthUser();
   formRegister: UntypedFormGroup;
@@ -42,6 +45,13 @@ export class RegisterComponent implements OnInit {
   public captchaLang =  'en';
   public captchaType : 'image' | 'audio';
   recaptchaSecret: string = environment.captchaKey;
+  @ViewChild('input0') input0: ElementRef;
+  @ViewChild('input1') input1: ElementRef;
+  @ViewChild('input2') input2: ElementRef;
+  @ViewChild('input3') input3: ElementRef;
+  @ViewChild('input4') input4: ElementRef;
+  @ViewChild('input5') input5: ElementRef;
+  @ViewChild('input6') input6: ElementRef;
 
   constructor(
       private formBuilder: UntypedFormBuilder,
@@ -114,7 +124,7 @@ export class RegisterComponent implements OnInit {
 
     this.formRegister = this.formBuilder.group(
         {
-          email: new UntypedFormControl({value: this?._email, disabled: true}, [Validators.required]),
+          email: new UntypedFormControl(this?._email, [Validators.required, Validators.email]),
           password: new UntypedFormControl('', [
               Validators.required,
               Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?\d)(?=.*?[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)]),
@@ -240,5 +250,106 @@ export class RegisterComponent implements OnInit {
   }
   toggleShowCfPassword(){
     this.showcfPassword = !this.showcfPassword;
+  }
+
+
+
+  onKeyup(event: any, index: number) {
+    const currentElement: HTMLInputElement = event.target;
+    const previousElement: HTMLInputElement = currentElement.previousElementSibling as HTMLInputElement;
+
+    // Si ce n'est pas le premier input et que le champ précédent est vide, replacer le focus sur le champ précédent
+    if (index > 0 && (!previousElement || !previousElement.value)) {
+      previousElement.focus();
+      return; // Sortir de la fonction pour ne pas traiter d'autres logiques
+    }
+
+    const validKeys = /^[a-zA-Z0-9]$/; // Regex pour les caractères valides (lettres et chiffres)
+
+    // Vérifier si la touche pressée est un caractère valide
+    if (validKeys.test(event.key)) {
+      // Construire le code de validation complet
+      this.codeVerification = '';
+      for (let i = 0; i <= 5; i++) {
+        this.codeVerification += (document.getElementById(`input${i}`) as HTMLInputElement).value;
+      }
+
+      if (this.codeVerification.length === 6) {
+        this.verifyCode(); // Appeler la fonction de vérification lorsque le code a 6 chiffres
+      } else {
+        // Se focaliser sur le prochain champ s'il est valide et disponible
+        const nextElement: HTMLInputElement = currentElement.nextElementSibling as HTMLInputElement;
+        if (nextElement) {
+          nextElement.readOnly = false; // Rendre le prochain champ modifiable
+          nextElement.focus(); // Mettre le focus sur le prochain input
+        }
+      }
+
+      // Rendre le champ actuel readonly après la saisie
+      currentElement.readOnly = true;
+    }
+  }
+
+
+
+
+  verifyCode() {
+    this.us.verifyCode(this.codeVerification).subscribe({
+      next: (response) => {
+        console.log('Code verified successfully', response);
+        this.isCodeVerified = true;
+        this.stepper.next();
+      },
+      error: (error) => {
+        console.error('Verification failed', error);
+        this.isCodeVerified = false;
+        if (error.error && error.error.errorCode) {
+          this.errorMessage = this.getErrorMessage(error.error.errorCode); // Utiliser errorCode pour déterminer le message
+          if (error.error.errorCode === 'EXPIRED_CODE') {
+            this.toastr.warning(this.errorMessage, 'EXPIRED CODE');
+          } else {
+            // Utiliser toastr.error pour les autres types d'erreurs
+            this.toastr.error(this.errorMessage, 'INVALID CODE');
+          }
+        } else {
+          this.toastr.error('Erreur inattendue. Veuillez réessayer plus tard.'); // Message d'erreur par défaut
+        }
+        this.resetInputs();
+      }
+    });
+  }
+
+
+  getErrorMessage(errorCode: string): string {
+    switch (errorCode) {
+      case 'INVALID_CODE':
+        return 'the verification code is invalid. Please check and try again.';
+      case 'EXPIRED_CODE':
+        return 'the verification code has expired. Please request a new one.';
+      default:
+        return 'Unexpected error. Please try again later.';
+    }
+  }
+
+  resetInputs() {
+    for (let i = 0; i <= 5; i++) {
+      const input = (document.getElementById(`input${i}`) as HTMLInputElement);
+      input.value = ''; // Effacer la valeur
+      input.readOnly = i !== 0; // Seul le premier champ est modifiable
+    }
+    this.input0.nativeElement.focus(); // Mettre le focus sur le premier champ de saisie
+  }
+  regenerateCode() {
+    if (this._email) {
+      this.us.regenerateVerificationCode(this._email).subscribe({
+        next: (response) => {
+          console.log('Nouveau code généré avec succès', response);
+          this.toastr.success('New verification code generated successfully. Please check your email.', 'Success');
+        },
+        error: (error) => {
+          console.error('Erreur lors de la génération du nouveau code', error);
+        }
+      });
+    }
   }
 }
