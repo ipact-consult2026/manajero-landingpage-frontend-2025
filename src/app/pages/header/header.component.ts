@@ -17,8 +17,6 @@ countries = [];
     public translationService : TranslationService,
     public route: ActivatedRoute,
     public contactService: ContactService) {
-
-    
   }
 
   ngOnInit(): void {
@@ -37,22 +35,15 @@ countries = [];
     const country = this.countries.filter(c => c.isoCode === countryCode).pop();
     return country.flag;
   }
-
-
- 
-
-
   getContact(): void {
-    const id = "612d7667e6df9f001f64735e";
+    const id = '612d7667e6df9f001f64735e';
     this.contactService.getContactById(id)
       .subscribe(contact => {
         if (contact) {
           this.contact = contact;
-          console.log("Contact:", contact); // Ajouter ce console.log pour vérifier les données du contact
-
-        
+          console.log('Contact:', contact); // Ajouter ce console.log pour vérifier les données du contact
         } else {
-          console.log("coords not found")
+          console.log('coords not found')
 
         }
       });
@@ -61,7 +52,7 @@ countries = [];
  // Méthode pour convertir les données binaires en une URL valide
 getImageUrlFromBinaryData(binaryData: string): string {
   if (!binaryData) {
-    console.log("Binary data is empty");
+    console.log('Binary data is empty');
     return '';
   }
 
@@ -69,5 +60,11 @@ getImageUrlFromBinaryData(binaryData: string): string {
   const imageUrl = 'data:image/jpeg;base64,' + binaryData;
   return imageUrl;
 }
+  scrollToJoinForm() {
+    const element = document.getElementById('join-form');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
 }
