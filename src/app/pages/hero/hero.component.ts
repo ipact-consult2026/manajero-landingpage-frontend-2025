@@ -21,14 +21,13 @@ export class HeroComponent implements OnInit {
   }
 
   getContact(): void {
-    const id = "612d7667e6df9f001f64735e";
+    const id = '612d7667e6df9f001f64735e';
     this.contactService.getContactById(id)
       .subscribe(contact => {
         if (contact) {
           this.contact = contact;
-        
         } else {
-          console.log("coords not found")
+          console.log('coords not found')
 
         }
       });

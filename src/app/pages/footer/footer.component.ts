@@ -47,41 +47,7 @@ export class FooterComponent implements OnInit {
   ) { }
 
 
- /* ngOnInit(): void {
-    this.year = new Date().getFullYear();
 
-  //Add map 
-  
-    const fixedCoords = [36.84370269265105, 10.278647409498156];
-    const mymap = L.map('map').setView(fixedCoords, 13);
-
-
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-     // attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-     lang: 'en' // Specify the language here
-
-  }).addTo(mymap);
-
-    const marker = L.marker(fixedCoords).addTo(mymap);
-   // marker.bindPopup('<b>Ipact</b>').openPopup();
-
-////
-   this.getContact();
-
-   
-  }
-
-  getContact(): void {
-    const id = "612d7667e6df9f001f64735e";
-    this.contactService.getContactById(id)
-      .subscribe(contact => {
-        if (contact) {
-          this.contact = contact;
-        } else {
-        }
-      });
-  }*/
 
   ngOnInit(): void {
     this.year = new Date().getFullYear();
@@ -93,7 +59,7 @@ export class FooterComponent implements OnInit {
   }
 
   getContact(): void {
-    const id = "612d7667e6df9f001f64735e";
+    const id = '612d7667e6df9f001f64735e';
     this.contactService.getContactById(id)
       .subscribe(contact => {
         if (contact) {
@@ -116,55 +82,47 @@ export class FooterComponent implements OnInit {
       .subscribe(faq => {
         if (faq) {
           this.faq = faq;
-          console.log('this is faq'+faq)
-         
-        } else {
-          console.log("data not found")
+          console.log('this is faq'+faq)} else {
+          console.log('data not found')
 
         }
       });
   }
   getTermsAndCondtions(): void {
-    const id = "61f3c8d9d0eaff1f842b358b";
+    const id = '61f3c8d9d0eaff1f842b358b';
     this.termsAndConditionsService.getTermsAndConditionsById(id)
       .subscribe(termsandcondtions => {
         if (termsandcondtions) {
-          this.termsandcondtions = termsandcondtions;
-        
-        } else {
-          console.log("terms And Conditions data not found")
+          this.termsandcondtions = termsandcondtions;} else {
+          console.log('terms And Conditions data not found')
 
         }
       });
   }
 
   getPrivacyPolicy(): void {
-    const id = "33f3c8d9d0eaff1f842b358b";
+    const id = '33f3c8d9d0eaff1f842b358b';
     this.privacyPolicyService.getPrivacyPolicyById(id)
       .subscribe(privacypolicy => {
         if (privacypolicy) {
-          this.privacypolicy = privacypolicy;
-        
-        } else {
-          console.log("privacy policy data not found")
+          this.privacypolicy = privacypolicy;} else {
+          console.log('privacy policy data not found')
 
         }
       });
   }
   getDocumentation(): void {
-    const id = "87f3c8d9d0eaff1f842b358b";
+    const id = '87f3c8d9d0eaff1f842b358b';
     this.documentationService.getDocumentationById(id)
       .subscribe(documentation => {
         if (documentation) {
           this.documentation = documentation;
-  
         } else {
-          console.log("documentation data not found")
+          console.log('documentation data not found')
 
         }
       });
   }
-  
   initializeMap(coords: [number, number]): void {
     const mymap = L.map('map').setView(coords, 13);
 
@@ -187,15 +145,12 @@ export class FooterComponent implements OnInit {
   openFAQPopup() {
 
     this.displayStyleFAQModal = 'block';
-    console.log(" this.displayStyleFAQModal"+ this.displayStyleFAQModal)
+    console.log('this.displayStyleFAQModal'+ this.displayStyleFAQModal)
   }
 
   openPrivacyPolicyPopup() {
     this.displayStylePrivacyPolicyModal = 'block';
   }
-
-  
-
   openPricingPopup() {
     this.displayStylePricingModal = 'block';
   }
