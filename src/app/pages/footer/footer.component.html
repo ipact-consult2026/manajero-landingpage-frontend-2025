@@ -6,37 +6,34 @@
                     <div class="footer-widget">
                         <div class="logo mb-30">
                             <a href="../../../index.html">
+                                <!--
+                                                          <img src="../../../assets/img/logo/Manajero-logo-light.png" alt="" style="width: 40%" />
 
-                               
-
-                                <img src="../../../assets/img/logo/Manajero-logo-light.png" alt="" style="width: 40%"/>
+                          -->
+                                <img src="assets/img/logo/{{ contact.logoUrl }}" alt="" style="width: 40%" />
 
                             </a>
                         </div>
                         <p class="desc mb-30 text-white">
-                            &copy; {{year}} Manajero, IPACT Consult.
+                            &copy; {{year}} {{contact.erpName}} , {{contact.erpProperty}}
                         </p>
                         <p id="rights" class="desc mb-30 text-white">
                             {{'Manajero.Footer_Rights' | translate}}
                         </p>
                         <ul class="socials">
                             <li>
-                                <a href="https://www.facebook.com/IPACTConsultinc" target="_blank">
+                                <a href="{{contact.facebookLink}}" target="_blank">
                                     <i class="lni lni-facebook-filled"></i>
                                 </a>
                             </li>
+
                             <li>
-                                <a href="javascript:void(0)">
-                                    <i class="lni lni-youtube"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.ipactconsult.com" target="_blank">
+                                <a href="{{contact.propertyLink}}" target="_blank">
                                     <i class="lni lni-website" style="font-size: 28px"></i>
                                 </a>
                             </li>
                             <li>
-                                <a href="https://www.linkedin.com/company/ipact-consult-inc/" target="_blank">
+                                <a href="{{contact.linkedInLink}}" target="_blank">
                                     <i class="lni lni-linkedin-original"></i>
                                 </a>
                             </li>
@@ -48,11 +45,12 @@
                     <div class="footer-widget">
                         <h3 id="help">{{'Manajero.Footer_Help_title' | translate}}</h3>
                         <ul class="links">
-                            <li><a href="#">{{'Manajero.Footer_Help_L1' | translate}}</a></li>
-                            <li><a href="#" id="link1">{{'Manajero.Footer_Help_L2' | translate}}</a></li>
-                            <li><a href="javascript:void(0)" (click)="openTermsPopup()" id="link2">{{'Manajero.Footer_Help_L3' | translate}}</a></li>
-                            <li><a href="#" id="link3">{{'Manajero.Footer_Help_L4' | translate}}</a></li>
-                            <li><a href="#" id="link4">{{'Manajero.Footer_Help_L5' | translate}}</a></li>
+                            <li><a href="javascript:void(0)" (click)="openFAQPopup()" id="link1">{{'Manajero.Footer_Help_L1' | translate}}</a></li>
+                            <li><a href="javascript:void(0)" (click)="openPrivacyPolicyPopup()" id="link2">{{'Manajero.Footer_Help_L2' | translate}}</a></li>
+                            <li><a href="javascript:void(0)" (click)="openTermsPopup()" id="link3">{{'Manajero.Footer_Help_L3' | translate}}</a></li>
+                            <li><a href="javascript:void(0)" (click)="openPricingPopup()" id="link4">{{'Manajero.Footer_Help_L4' | translate}}</a></li>
+                            <li><a href="javascript:void(0)" (click)="openSupportPopup()" id="link5">Documentation</a></li>
+
                         </ul>
                     </div>
                 </div>
@@ -60,20 +58,22 @@
                 <div class="col-xl-5 col-lg-5 col-md-6">
                     <div class="footer-widget">
                         <h3>{{'Manajero.Footer_Contact_title'|translate}}</h3>
+
                         <ul class="links">
-                            <li><a href="javascript:void(0)">{{'Manajero.Footer_Contact_email' | translate}} </a></li>
-                            <li><a href="javascript:void(0)">{{'Manajero.Footer_Contact_phone' | translate}}</a></li>
-                            <li><a href="javascript:void(0)">{{'Manajero.Footer_Contact_address' | translate}}</a></li>
+                            <li><a href="javascript:void(0)">Email : {{contact.email}} </a></li>
+                            <li><a href="javascript:void(0)">Phone number : {{contact.phoneNumber}}</a></li>
+                            <li><a href="javascript:void(0)">Adress : {{contact.adresse}} </a></li>
                         </ul>
+
+                        <div id="map"></div>
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </footer>
-<div class="modal" style="background-color: #171941;opacity:0.98"
-     tabindex="-1"
-     [ngStyle]="{'display':displayStyleTermsModal}">
+<div class="modal" style="background-color: #171941;opacity:0.98" tabindex="-1" [ngStyle]="{'display':displayStyleTermsModal}">
     <app-header></app-header>
     <br>
     <br>
@@ -86,101 +86,123 @@
                 <i class="lni lni-close" (click)="closeTermsPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
             </div>
             <div class="modal-body">
-                <p>{{'Manajero.Terms_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_P2'|translate}}</p>
-                <h1>{{'Manajero.Terms_T1'|translate}}</h1>
-                <h2>{{'Manajero.Terms_T1_Interpretation'|translate}}</h2>
-                <p>{{'Manajero.Terms_T1_Interpretation_P'|translate}}</p>
-                <h2>{{'Manajero.Terms_T1_Definition'|translate}}</h2>
-                <p>{{'Manajero.Terms_T1_Definition_P'|translate}}</p>
-                <ul>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_1_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_1_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_2_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_2_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_3_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_3_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_4_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_4_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_5_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_5_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_6_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_6_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_7_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_7_P'|translate}}</p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_8_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_8_P'|translate}}
-                            <a href="www.manajero.com" rel="external nofollow noopener" target="_blank">www.manajero.com</a>
-                        </p>
-                    </li>
-                    <li>
-                        <p><strong>{{'Manajero.Terms_T1_Definition_9_Name'|translate}}</strong>{{'Manajero.Terms_T1_Definition_9_P'|translate}}</p>
-                    </li>
-                </ul>
-                <h1>{{'Manajero.Terms_T2'|translate}}</h1>
-                <p>{{'Manajero.Terms_T2_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_T2_P2'|translate}}</p>
-                <p>{{'Manajero.Terms_T2_P3'|translate}}</p>
-                <p>{{'Manajero.Terms_T2_P4'|translate}}</p>
-                <p>{{'Manajero.Terms_T2_P5'|translate}}</p>
-                <h1>{{'Manajero.Terms_T3'|translate}}</h1>
-                <p>{{'Manajero.Terms_T3_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_T3_P2'|translate}}</p>
-                <p>{{'Manajero.Terms_T3_P3'|translate}}</p>
-                <h1>{{'Manajero.Terms_T4'|translate}}</h1>
-                <p>{{'Manajero.Terms_T4_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_T4_Pé'|translate}}</p>
-                <h1>{{'Manajero.Terms_T5'|translate}}</h1>
-                <p>{{'Manajero.Terms_T5_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_T5_P2'|translate}}</p>
-                <p>{{'Manajero.Terms_T5_P3'|translate}}</p>
-                <h1>{{'Manajero.Terms_T6'|translate}}</h1>
-                <p>{{'Manajero.Terms_T6_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_T6_P2'|translate}}</p>
-                <p>{{'Manajero.Terms_T6_P3'|translate}}</p>
-                <h1>{{'Manajero.Terms_T8'|translate}}</h1>
-                <p>{{'Manajero.Terms_T8_P'|translate}}</p>
-                <h1>{{'Manajero.Terms_T9'|translate}}</h1>
-                <p>{{'Manajero.Terms_T9_P'|translate}}</p>
-                <h1>{{'Manajero.Terms_T10'|translate}}</h1>
-                <p>{{'Manajero.Terms_T10_P'|translate}}</p>
-                <h1>{{'Manajero.Terms_T11'|translate}}</h1>
-                <p>{{'Manajero.Terms_T11_P'|translate}}</p>
-                <h1>{{'Manajero.Terms_T12'|translate}}</h1>
-                <h2>{{'Manajero.Terms_T12_Severability'|translate}}</h2>
-                <p>{{'Manajero.Terms_T12_Severability_P'|translate}}</p>
-                <h2>{{'Manajero.Terms_T12_Waiver'|translate}}</h2>
-                <p>{{'Manajero.Terms_T12_Waiver_P'|translate}}</p>
-                <h1>{{'Manajero.Terms_T13'|translate}}</h1>
-                <p>{{'Manajero.Terms_T13_P'|translate}}</p>
-                <h1>{{'Manajero.Terms_T14'|translate}}</h1>
-                <p>{{'Manajero.Terms_T14_P1'|translate}}</p>
-                <p>{{'Manajero.Terms_T14_P2'|translate}}</p>
-                <h1>{{'Manajero.Terms_T15'|translate}}</h1>
-                <p>{{'Manajero.Terms_T15_P'|translate}}</p>
-                <ul>
-                    <li>
-                        <p>{{'Manajero.Terms_T15_1'|translate}}</p>
-                    </li>
-                    <li>
-                        <p>{{'Manajero.Terms_T15_2'|translate}}
-                            <a href="www.manajero.com/contact" rel="external nofollow noopener" target="_blank">www.manajero.com/contact</a>
-                        </p>
-                    </li>
-                </ul>
+                <p><b>Content :</b>{{termsandcondtions.content}}</p>
+                <p><b>Author :</b>{{termsandcondtions.author}}</p>
+
+
+
             </div>
             <div class="modal-footer">
                 <div class="row">
                     <button (click)="closeTermsPopup()" class="btn btn-secondary mx-2 float-right">
                         {{'Manajero.Terms_Button'|translate}}
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" style="background-color: #171941; opacity: 0.98;" tabindex="-1" [ngStyle]="{'display': displayStyleFAQModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="modal-dialog mt-5 modal-terms" role="document">
+        <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
+            <div class="modal-header">
+                <h1 class="modal-title">FAQ </h1>
+                <i class="lni lni-close" (click)="closeFAQPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
+            </div>
+            <div class="modal-body">
+                <p><b>Content : </b>{{faq.content}}</p>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <button (click)="closeFAQPopup()" class="btn btn-secondary mx-2 float-right">
+                        {{'Manajero.Terms_Button'|translate}}
+
+
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" style="background-color: #171941; opacity: 0.98;" tabindex="-1" [ngStyle]="{'display': displayStylePrivacyPolicyModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="modal-dialog mt-5 modal-terms" role="document">
+        <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
+            <div class="modal-header">
+                <h1 class="modal-title">Privacy Policy </h1>
+                <i class="lni lni-close" (click)="closePrivacyPolicyPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
+            </div>
+            <div class="modal-body">
+                <p><b>Content : </b>{{privacypolicy.content}}</p>
+                <p><b>Author : </b>{{privacypolicy.author}}</p>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <button (click)="closePrivacyPolicyPopup()" class="btn btn-secondary mx-2 float-right"> {{'Manajero.Terms_Button'|translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" style="background-color: #171941; opacity: 0.98;" tabindex="-1" [ngStyle]="{'display': displayStylePricingModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="modal-dialog mt-5 modal-terms" role="document">
+        <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
+            <div class="modal-header">
+                <h1 class="modal-title">Pricing </h1>
+                <i class="lni lni-close" (click)="closePricingPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
+            </div>
+            <div class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <button (click)="closePricingPopup()" class="btn btn-secondary mx-2 float-right">  {{'Manajero.Terms_Button'|translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" style="background-color: #171941; opacity: 0.98;" tabindex="-1" [ngStyle]="{'display': displayStyleSupportModal}">
+    <app-header></app-header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="modal-dialog mt-5 modal-terms" role="document">
+        <div class="modal-content mt-5" style="border: 2px solid #171941; border-radius: 20px;">
+            <div class="modal-header">
+                <h1 class="modal-title">Documentation </h1>
+                <i class="lni lni-close" (click)="closeSupportPopup()" [ngStyle]="{cursor : 'pointer'}"></i>
+            </div>
+            <div class="modal-body">
+                <p><b>Content : </b>{{documentation.content}}</p>
+                <p><b>Author : </b>{{documentation.author}}</p>
+
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <button (click)="closeSupportPopup()" class="btn btn-secondary mx-2 float-right"> {{'Manajero.Terms_Button'|translate}}</button>
                 </div>
             </div>
         </div>

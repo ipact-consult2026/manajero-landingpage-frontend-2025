@@ -4,18 +4,20 @@
             <div class="row justify-content-center">
                 <div class="col-xxl-5 col-xl-6 col-lg-8 col-md-9" [ngStyle]="{'width':'80%'}">
                     <div class="section-title text-center mb-60">
-                        <h2  id="aboutTitle" class="mb-25 wow fadeInUp" data-wow-delay=".2s">
+                        <h2 id="aboutTitle" class="mb-25 wow fadeInUp" data-wow-delay=".2s">
                             {{ 'Manajero.About_title' | translate }}
                         </h2>
                         <p id="about1" class="wow fadeInUp" data-wow-delay=".4s">
-                            {{ 'Manajero.About_P1' | translate }}</p>
-                        <p id="about2" class="wow fadeInUp" data-wow-delay=".4s">
+                            {{ contact.whyYouChooseUsDescription}}</p>
+                        <!--
+<p id="about2" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_P2' | translate }}
                         </p>
                         <p id="about3" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_P3' | translate }}
                         </p>
 
+                      -->
                     </div>
                 </div>
             </div>
@@ -28,12 +30,8 @@
         <div class="row align-items-center">
             <div class="col-xl-6 col-lg-6">
                 <div class="about-img wow fadeInUp">
-                    <img src="../../../assets/img/mission/mission.png" alt="" class="w-75"  [ngStyle]="{'border-radius':'40%'}" />
-                    <img
-                            src="../../../assets/img/mission/about-left-shape.png"
-                            alt=""
-                            class="shape shape-1"
-                    />
+                    <img src="../../../assets/img/mission/mission.png" alt="" class="w-75" [ngStyle]="{'border-radius':'40%'}" />
+                    <img src="../../../assets/img/mission/about-left-shape.png" alt="" class="shape shape-1" />
                 </div>
             </div>
             <div class="col-xl-6 col-lg-6">
@@ -44,7 +42,7 @@
                         </h3>
                         <p id="missionDesc" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_Mission_P1' | translate }}
-                            </p>
+                        </p>
                         <p id="missionDesc1" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_Mission_P2' | translate }}
                         </p>
@@ -52,12 +50,12 @@
                             {{ 'Manajero.About_Business_title' | translate }}
                         </h4>
                         <p id="mission1Desc" class="wow fadeInUp" data-wow-delay=".4s">
-                            {{ 'Manajero.About_Business_P' | translate }}                        </p>
+                            {{ 'Manajero.About_Business_P' | translate }} </p>
                         <h4 id="mission2" class="mb-10 mt-10 wow fadeInUp" data-wow-delay=".2s">
                             {{ 'Manajero.About_UF_title' | translate }}
                         </h4>
                         <p id="mission2Desc" class="wow fadeInUp" data-wow-delay=".4s">
-                            {{ 'Manajero.About_UF_P' | translate }}                        </p>
+                            {{ 'Manajero.About_UF_P' | translate }} </p>
                     </div>
                 </div>
             </div>
@@ -77,11 +75,11 @@
                         <p id="visionDesc1" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_Vision_P1' | translate }}
                         </p>
-                        <p id="visionDesc2"  class="wow fadeInUp" data-wow-delay=".4s">
+                        <p id="visionDesc2" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_Vision_P2' | translate }}
 
                         </p>
-                        <p id="visionDesc3"  class="wow fadeInUp" data-wow-delay=".4s">
+                        <p id="visionDesc3" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_Vision_P3' | translate }}
 
                         </p>
@@ -97,11 +95,7 @@
             <div class="col-xl-6 col-lg-6 order-first order-lg-last">
                 <div class="about-img-2 wow fadeInUp">
                     <img src="../../../assets/img/vision/dashboard-img.png" alt="" class="w-100" style="border-radius: 15%" />
-                    <img
-                            src="../../../assets/img/vision/about-right-shape.png"
-                            alt=""
-                            class="shape shape-1"
-                    />
+                    <img src="../../../assets/img/vision/about-right-shape.png" alt="" class="shape shape-1" />
                 </div>
             </div>
         </div>
@@ -138,7 +132,7 @@
                     <div class="content">
                         <h4 id="value2">{{ 'Manajero.About_Values_Perf_Title' | translate }}</h4>
                         <p id="value2Desc">
-                            {{'Manajero.About_Values_Perf_P' | translate}}    </p>
+                            {{'Manajero.About_Values_Perf_P' | translate}} </p>
                     </div>
                 </div>
             </div>

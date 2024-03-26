@@ -4,20 +4,17 @@
             <div class="col-lg-6">
                 <div class="hero-content">
                     <h1 class="wow fadeInUp" data-wow-delay=".4s">
-                        {{ 'Manajero.Home_title' | translate }}
+                        {{ contact.erpName }}
                     </h1>
-                    <h2 id="description1" class="wow fadeInUp" data-wow-delay=".4s">
+                    <!--
+<h2 id="description1" class="wow fadeInUp" data-wow-delay=".4s">
                         {{ 'Manajero.Description_home1' | translate }}
                     </h2>
+               -->
                     <p id="description2" class="wow fadeInUp" data-wow-delay=".6s">
-                        {{ 'Manajero.Description_home2' | translate }}
+                        {{ contact.aboutUsDescription }}
                     </p>
-                    <a
-                            [routerLink]="['/joinus']"
-                            class="main-btn wow fadeInUp"
-                            data-wow-delay=".6s"
-                            id="purchaseBtn"
-                    >{{ 'Manajero.Header_join' | translate }}</a
+                    <a [routerLink]="['/joinus']" class="main-btn wow fadeInUp" data-wow-delay=".6s" id="purchaseBtn">{{ 'Manajero.Header_join' | translate }}</a
                     >
                 </div>
             </div>
