@@ -17,21 +17,20 @@ export class AboutComponent implements OnInit {
 
     
   }
-
   ngOnInit(): void {
     this.getContact();
   }
 
   getContact(): void {
-    const id = "612d7667e6df9f001f64735e";
-    this.contactService.getContactById(id)
-      .subscribe(contact => {
-        if (contact) {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.contactService.getContactByUserId(id)
+        .subscribe(contact => {
           this.contact = contact;
-         
-        } else {
-          console.log("coords not found")
-
-        }
-      });
-  }}
+          console.log("id is : "+id)
+        });
+    } else {
+      console.log("No contact ID provided.");
+    }
+  }
+}
