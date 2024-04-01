@@ -60,5 +60,13 @@
     font-size: 35px;
   }
 }
+/* Add this CSS to your stylesheet */
+.sdg-image {
+  width: 100%; /* Make the images take full width of their container */
+  max-width: 150px; /* Limit the maximum width of the images */
+  display: block; /* Ensure the images are block-level elements */
+  margin: 0 auto; /* Center the images horizontally */
+}
+
 
 
