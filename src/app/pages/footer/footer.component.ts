@@ -10,6 +10,8 @@ import { FAQ } from '../models/FAQ';
 import { PrivacyPolicy } from '../models/PrivacyPolicy';
 import { TermsAndConditions } from '../models/TermsAndConditionst';
 import { Documentation } from '../models/Documentation';
+import { SocialLinksService } from '../services/socialLinks/social-links.service';
+import { SocialLinks } from '../models/SocialLinks';
 declare const L: any;
 
 
@@ -33,6 +35,8 @@ export class FooterComponent implements OnInit {
   privacypolicy: PrivacyPolicy;
   termsandcondtions: TermsAndConditions;
   documentation: Documentation;
+  socialLinks: SocialLinks;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -41,6 +45,8 @@ export class FooterComponent implements OnInit {
    private termsAndConditionsService: TermsAndConditionsService,
     private privacyPolicyService: PrivacyPolicyService,
     private documentationService: DocumentationService,
+    private socialLinksService: SocialLinksService,
+
 
 
 
@@ -61,7 +67,8 @@ export class FooterComponent implements OnInit {
   getContact(): void {
 
 
-   const id = this.route.snapshot.paramMap.get('id');
+//const id = this.route.snapshot.paramMap.get('id');
+ const id = "6421c4f392bd4319ba8120e4";
       if (id) {
         this.contactService.getContactByUserId(id)
           .subscribe(contact => {
@@ -75,6 +82,22 @@ export class FooterComponent implements OnInit {
       } else {
         console.log("No contact ID provided.");
       }
+  }
+
+
+  getSocialLinks(): void {
+    //const id = this.route.snapshot.paramMap.get('id');
+    const id = "6421c4f392bd4319ba8120e4";
+
+    if (id) {
+      this.socialLinksService.getSocialLinksByUserId(id)
+        .subscribe(socialLinks => {
+          this.socialLinks = socialLinks;
+          console.log("id is : "+id)
+        });
+    } else {
+      console.log("No terms and conditions ID provided.");
+    }
   }
 
 

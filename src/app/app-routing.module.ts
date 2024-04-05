@@ -9,7 +9,7 @@ import {HomeComponent} from './pages/home/home.component';
 
 const routes: Routes = [
 
-  { path: ':id', component: HomeComponent },
+  { path: '', component: HomeComponent },
   { path: 'home/:id', component: HomeComponent },
   { path: 'about', component: HomeComponent },
   { path: 'services', component: HomeComponent },
