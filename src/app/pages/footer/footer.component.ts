@@ -13,6 +13,8 @@ import { Documentation } from '../models/Documentation';
 import { SocialLinksService } from '../services/socialLinks/social-links.service';
 import { SocialLinks } from '../models/SocialLinks';
 declare const L: any;
+import { SocialLinksStatus } from '../models/SocialLinksStatus';
+
 
 
 @Component({
@@ -30,12 +32,12 @@ export class FooterComponent implements OnInit {
   displayStylePricingModal = 'none';
   displayStyleSupportModal = 'none';
 
-  contact: Contact;
+  contactList:  Contact[] = [];
   faq: FAQ;
   privacypolicy: PrivacyPolicy;
   termsandcondtions: TermsAndConditions;
   documentation: Documentation;
-  socialLinks: SocialLinks;
+  socialLinksList: SocialLinks[];
 
 
   constructor(
@@ -58,51 +60,50 @@ export class FooterComponent implements OnInit {
   ngOnInit(): void {
     this.year = new Date().getFullYear();
     this.getContact();
-    this. getFAQ()
-    this.getDocumentation()
-    this.getPrivacyPolicy()
-    this.getTermsAndCondtions()
+    this.getFAQ();
+    this.getDocumentation();
+    this.getPrivacyPolicy();
+    this.getTermsAndCondtions();
+    this.getSocialLinks();
   }
+  
 
   getContact(): void {
-
-
-//const id = this.route.snapshot.paramMap.get('id');
- const id = "6421c4f392bd4319ba8120e4";
-      if (id) {
-        this.contactService.getContactByUserId(id)
-          .subscribe(contact => {
-            this.contact = contact;
-            console.log("id is : "+id)
-            if (this.contact.adresseLatitude && this.contact.adresseLongitude) {
-              const coords: [number, number] = [parseFloat(this.contact.adresseLatitude), parseFloat(this.contact.adresseLongitude)];
-              this.initializeMap(coords);
+    this.contactList = []; 
+    this.contactService.getAllContacts().subscribe(contacts => {
+        contacts.forEach(contact => {
+            this.contactList.push(contact); 
+            if (contact.adresseLatitude && contact.adresseLongitude) {
+                const coords: [number, number] = [parseFloat(contact.adresseLatitude), parseFloat(contact.adresseLongitude)];
+                this.initializeMap(coords);
             }
-          });
-      } else {
-        console.log("No contact ID provided.");
-      }
-  }
-
-
-  getSocialLinks(): void {
-    //const id = this.route.snapshot.paramMap.get('id');
-    const id = "6421c4f392bd4319ba8120e4";
-
-    if (id) {
-      this.socialLinksService.getSocialLinksByUserId(id)
-        .subscribe(socialLinks => {
-          this.socialLinks = socialLinks;
-          console.log("id is : "+id)
         });
-    } else {
-      console.log("No terms and conditions ID provided.");
+    });
+}
+
+  
+  getSocialLinks(): void {
+
+
+    this.socialLinksList = []; 
+    this.socialLinksService.getAllSocialLinks().subscribe(socialLinks => {
+      socialLinks.forEach(sl => {
+            this.socialLinksList.push(sl); 
+          });
+        });
     }
-  }
+    
+  
+  
+  
+
+
 
 
   getFAQ(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+   // const id = this.route.snapshot.paramMap.get('id');
+   const id = "6421c4f392bd4319ba8120e4";
+
     if (id) {
       this.faqService.getFAQByUserId(id)
         .subscribe(faq => {
@@ -114,7 +115,9 @@ export class FooterComponent implements OnInit {
     }
   }
   getTermsAndCondtions(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+  //  const id = this.route.snapshot.paramMap.get('id');
+  const id = "6421c4f392bd4319ba8120e4";
+
     if (id) {
       this.termsAndConditionsService.getTermsAndConditionsByUserId(id)
         .subscribe(termsandcondtions => {
@@ -127,7 +130,9 @@ export class FooterComponent implements OnInit {
   }
 
   getPrivacyPolicy(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = "6421c4f392bd4319ba8120e4";
+
+   // const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.privacyPolicyService.getPrivacyPolicyByUserId(id)
         .subscribe(privacypolicy => {
@@ -139,7 +144,9 @@ export class FooterComponent implements OnInit {
     }
   }
   getDocumentation(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    //const id = this.route.snapshot.paramMap.get('id');
+    const id = "6421c4f392bd4319ba8120e4";
+
     if (id) {
       this.documentationService.getDocumentationByUserId(id)
         .subscribe(documentation => {

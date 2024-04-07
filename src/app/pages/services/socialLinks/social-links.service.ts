@@ -43,8 +43,16 @@ export class SocialLinksService {
   }
 
 
-  getSocialLinksByUserId(userId: string): Observable<SocialLinks> {
-    return this.http.get<SocialLinks>(`${this.baseUrl}/getSocialLinksByUserId/${userId}`);
-  }
+ /* getSocialLinksByUserId(userId: string): Observable<SocialLinks[]> {
+    return this.http.get<SocialLinks[]>(`${this.baseUrl}/getSocialLinksByUserId/${userId}`);
+  }*/
+
+
+  getSocialLinksByUserId(userId: string): Observable<SocialLinks[]> {
+    return this.http.get<SocialLinks[]>(`${this.baseUrl}/getSocialLinksByUserId/${userId}`);
+}
+
+  
+  
 
 }

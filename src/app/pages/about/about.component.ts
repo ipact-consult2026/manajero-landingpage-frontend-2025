@@ -10,7 +10,7 @@ import { ContactService } from '../services/ContactService/contact.service';
 })
 export class AboutComponent implements OnInit {
 
-  contact: Contact;
+  contactList:  Contact[] = [];
   constructor(
     public route: ActivatedRoute,
     public contactService: ContactService) {
@@ -21,16 +21,15 @@ export class AboutComponent implements OnInit {
     this.getContact();
   }
 
-  getContact(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.contactService.getContactByUserId(id)
-        .subscribe(contact => {
-          this.contact = contact;
-          console.log("id is : "+id)
-        });
-    } else {
-      console.log("No contact ID provided.");
-    }
-  }
+ 
+
+getContact(): void {
+  this.contactList = []; 
+  this.contactService.getAllContacts().subscribe(contacts => {
+      contacts.forEach(contact => {
+          this.contactList.push(contact); 
+         
+      });
+  });
+}
 }

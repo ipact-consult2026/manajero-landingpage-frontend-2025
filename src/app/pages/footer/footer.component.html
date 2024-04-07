@@ -17,28 +17,29 @@
                             </a>
                         </div>
                         <p class="desc mb-30 text-white">
-                            &copy; {{year}} {{contact.erpName}} , {{contact.erpProperty}}
+                            &copy; {{year}} Manajero, Ipact consult inc.
                         </p>
                         <p id="rights" class="desc mb-30 text-white">
                             {{'Manajero.Footer_Rights' | translate}}
                         </p>
-                        <ul class="socials">
-                            <li *ngIf="socialLinks?.facebookLink && socialLinks?.status === 'ACTIVE'">
-                                <a href="{{socialLinks.facebookLink}}" target="_blank">
-                                    <i class="lni lni-facebook-filled"></i>
-                                </a>
-                            </li>
-                            <li *ngIf="socialLinks?.propertyLink && socialLinks?.status === 'ACTIVE'">
-                                <a href="{{socialLinks.propertyLink}}" target="_blank">
-                                    <i class="lni lni-website" style="font-size: 28px"></i>
-                                </a>
-                            </li>
-                            <li *ngIf="socialLinks?.linkedInLink && socialLinks?.status === 'ACTIVE'">
-                                <a href="{{socialLinks.linkedInLink}}" target="_blank">
-                                    <i class="lni lni-linkedin-original"></i>
-                                </a>
+                        <ul class="socials d-flex">
+                            <li *ngFor="let link of socialLinksList" class="d-flex align-items-center">
+                                <ng-container *ngIf="link.status === 'ACTIVE'">
+                                    <a *ngIf="link.facebookLink" [href]="link.facebookLink" target="_blank">
+                                        <i class="lni lni-facebook-filled"></i>
+                                    </a>
+                                    <a *ngIf="link.propertyLink" [href]="link.propertyLink" target="_blank">
+                                        <i class="lni lni-website" style="font-size: 28px"></i>
+                                    </a>
+                                    <a *ngIf="link.linkedInLink" [href]="link.linkedInLink" target="_blank">
+                                        <i class="lni lni-linkedin-original"></i>
+                                    </a>
+                                </ng-container>
                             </li>
                         </ul>
+
+
+
 
                     </div>
                 </div>
@@ -59,27 +60,27 @@
 
                 <div class="col-xl-5 col-lg-5 col-md-6">
                     <div class="footer-widget">
-                        <h3>{{'Manajero.Footer_Contact_title'|translate}}</h3>
+                        <h3>{{ 'Manajero.Footer_Contact_title' | translate }}</h3>
                         <ul class="links">
-                            <ng-container *ngIf="contactsList && contactsList.length > 0">
-                                <ng-container *ngFor="let contact of contactsList">
-                                    <ng-container *ngIf="contact.status === 'ACTIVE'">
-                                        <li *ngIf="contact.email">
-                                            <a href="javascript:void(0)">Email : {{contact.email}} </a>
-                                        </li>
-                                        <li *ngIf="contact.phoneNumber">
-                                            <a href="javascript:void(0)">Phone number : {{contact.phoneNumber}}</a>
-                                        </li>
-                                        <li *ngIf="contact.adresse">
-                                            <a href="javascript:void(0)">Address : {{contact.adresse}} </a>
-                                        </li>
-                                    </ng-container>
+
+                            <ng-container *ngFor="let c of contactList">
+                                <ng-container *ngIf="c.status === 'ACTIVE'">
+                                    <li *ngIf="c.email">
+                                        <a href="javascript:void(0)">Email : {{ c.email }} </a>
+                                    </li>
+                                    <li *ngIf="c.phoneNumber">
+                                        <a href="javascript:void(0)">Phone number : {{ c.phoneNumber }}</a>
+                                    </li>
+                                    <li *ngIf="c.adresse">
+                                        <a href="javascript:void(0)">Address : {{ c.adresse }} </a>
+                                    </li>
                                 </ng-container>
                             </ng-container>
                         </ul>
                         <div id="map"></div>
                     </div>
                 </div>
+
 
             </div>
         </div>

@@ -30,8 +30,10 @@ export class ContactService {
   
 
   getAllContacts(): Observable<Contact[]> {
-    return this.http.get<Contact[]>(this.url);
+    return this.http.get<Contact[]>(this.url+"/contacts");
   }
+
+
 
 
   getContactById(id: string): Observable<Contact> {

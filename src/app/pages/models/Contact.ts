@@ -43,6 +43,7 @@ export class Contact {
     logoUrl: string;
     logoDescription: string;*/
 
-    status:StatusContact;
+   // status:StatusContact;
+   status:string;
     isActive: boolean;
 }

@@ -4,7 +4,7 @@
             <div class="col-lg-6">
                 <div class="hero-content">
                     <h1 class="wow fadeInUp" data-wow-delay=".4s">
-                        {{ contact.erpName }}
+                        Manajero
                     </h1>
                     <!--
 <h2 id="description1" class="wow fadeInUp" data-wow-delay=".4s">
@@ -12,8 +12,13 @@
                     </h2>
                -->
                     <p id="description2" class="wow fadeInUp" data-wow-delay=".6s">
-                        {{ contact.aboutUsDescription }}
+                        <ng-container *ngFor="let c of contactList">
+                            <ng-container *ngIf="c.status === 'ACTIVE'">
+                                {{ c.aboutUsDescription }}
+                            </ng-container>
+                        </ng-container>
                     </p>
+
                     <a [routerLink]="['/joinus']" class="main-btn wow fadeInUp" data-wow-delay=".6s" id="purchaseBtn">{{ 'Manajero.Header_join' | translate }}</a
                     >
                 </div>
