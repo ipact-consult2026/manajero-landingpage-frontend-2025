@@ -10,7 +10,11 @@ import { FAQ } from '../models/FAQ';
 import { PrivacyPolicy } from '../models/PrivacyPolicy';
 import { TermsAndConditions } from '../models/TermsAndConditionst';
 import { Documentation } from '../models/Documentation';
+import { SocialLinksService } from '../services/socialLinks/social-links.service';
+import { SocialLinks } from '../models/SocialLinks';
 declare const L: any;
+import { SocialLinksStatus } from '../models/SocialLinksStatus';
+
 
 
 @Component({
@@ -28,11 +32,13 @@ export class FooterComponent implements OnInit {
   displayStylePricingModal = 'none';
   displayStyleSupportModal = 'none';
 
-  contact: Contact;
+  contactList:  Contact[] = [];
   faq: FAQ;
   privacypolicy: PrivacyPolicy;
   termsandcondtions: TermsAndConditions;
   documentation: Documentation;
+  socialLinksList: SocialLinks[];
+
 
   constructor(
     private route: ActivatedRoute,
@@ -41,6 +47,8 @@ export class FooterComponent implements OnInit {
    private termsAndConditionsService: TermsAndConditionsService,
     private privacyPolicyService: PrivacyPolicyService,
     private documentationService: DocumentationService,
+    private socialLinksService: SocialLinksService,
+
 
 
 
@@ -52,76 +60,102 @@ export class FooterComponent implements OnInit {
   ngOnInit(): void {
     this.year = new Date().getFullYear();
     this.getContact();
-    this. getFAQ()
-    this.getDocumentation()
-    this.getPrivacyPolicy()
-    this.getTermsAndCondtions()
+    this.getFAQ();
+    this.getDocumentation();
+    this.getPrivacyPolicy();
+    this.getTermsAndCondtions();
+    this.getSocialLinks();
   }
+  
 
   getContact(): void {
-    const id = '612d7667e6df9f001f64735e';
-    this.contactService.getContactById(id)
-      .subscribe(contact => {
-        if (contact) {
-          this.contact = contact;
-          if (this.contact.adresseLatitude && this.contact.adresseLongitude) {
-            const coords: [number, number] = [parseFloat(this.contact.adresseLatitude), parseFloat(this.contact.adresseLongitude)];
-            this.initializeMap(coords);
-          }
-        } else {
-          console.log('coords not found');
+    this.contactList = []; 
+    this.contactService.getAllContacts().subscribe(contacts => {
+        contacts.forEach(contact => {
+            this.contactList.push(contact); 
+            if (contact.adresseLatitude && contact.adresseLongitude) {
+                const coords: [number, number] = [parseFloat(contact.adresseLatitude), parseFloat(contact.adresseLongitude)];
+                this.initializeMap(coords);
+            }
+        });
+    });
+}
 
-        }
-      });
-  }
+  
+  getSocialLinks(): void {
+
+
+    this.socialLinksList = []; 
+    this.socialLinksService.getAllSocialLinks().subscribe(socialLinks => {
+      socialLinks.forEach(sl => {
+            this.socialLinksList.push(sl); 
+          });
+        });
+    }
+    
+  
+  
+  
+
+
 
 
   getFAQ(): void {
-    const id = '88f3c8d9d0eaff1f842b358b';
-    this.faqService.getFAQById(id)
-      .subscribe(faq => {
-        if (faq) {
-          this.faq = faq;
-          console.log('this is faq'+faq)} else {
-          console.log('data not found')
+   // const id = this.route.snapshot.paramMap.get('id');
+   const id = "6421c4f392bd4319ba8120e4";
 
-        }
-      });
+    if (id) {
+      this.faqService.getFAQByUserId(id)
+        .subscribe(faq => {
+          this.faq = faq;
+          console.log("id is : "+id)
+        });
+    } else {
+      console.log("No faq ID provided.");
+    }
   }
   getTermsAndCondtions(): void {
-    const id = '61f3c8d9d0eaff1f842b358b';
-    this.termsAndConditionsService.getTermsAndConditionsById(id)
-      .subscribe(termsandcondtions => {
-        if (termsandcondtions) {
-          this.termsandcondtions = termsandcondtions;} else {
-          console.log('terms And Conditions data not found')
+  //  const id = this.route.snapshot.paramMap.get('id');
+  const id = "6421c4f392bd4319ba8120e4";
 
-        }
-      });
+    if (id) {
+      this.termsAndConditionsService.getTermsAndConditionsByUserId(id)
+        .subscribe(termsandcondtions => {
+          this.termsandcondtions = termsandcondtions;
+          console.log("id is : "+id)
+        });
+    } else {
+      console.log("No terms and conditions ID provided.");
+    }
   }
 
   getPrivacyPolicy(): void {
-    const id = '33f3c8d9d0eaff1f842b358b';
-    this.privacyPolicyService.getPrivacyPolicyById(id)
-      .subscribe(privacypolicy => {
-        if (privacypolicy) {
-          this.privacypolicy = privacypolicy;} else {
-          console.log('privacy policy data not found')
+    const id = "6421c4f392bd4319ba8120e4";
 
-        }
-      });
+   // const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.privacyPolicyService.getPrivacyPolicyByUserId(id)
+        .subscribe(privacypolicy => {
+          this.privacypolicy = privacypolicy;
+          console.log("id is : "+id)
+        });
+    } else {
+      console.log("No privac ypolicy ID provided.");
+    }
   }
   getDocumentation(): void {
-    const id = '87f3c8d9d0eaff1f842b358b';
-    this.documentationService.getDocumentationById(id)
-      .subscribe(documentation => {
-        if (documentation) {
-          this.documentation = documentation;
-        } else {
-          console.log('documentation data not found')
+    //const id = this.route.snapshot.paramMap.get('id');
+    const id = "6421c4f392bd4319ba8120e4";
 
-        }
-      });
+    if (id) {
+      this.documentationService.getDocumentationByUserId(id)
+        .subscribe(documentation => {
+          this.documentation = documentation;
+          console.log("id is : "+id)
+        });
+    } else {
+      console.log("No documentation  ID provided.");
+    }
   }
   initializeMap(coords: [number, number]): void {
     const mymap = L.map('map').setView(coords, 13);

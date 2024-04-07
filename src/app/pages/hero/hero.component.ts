@@ -10,7 +10,7 @@ import { ContactService } from '../services/ContactService/contact.service';
 })
 export class HeroComponent implements OnInit {
 
-  contact: Contact;
+  contactList:  Contact[] = [];
   constructor(
     private route: ActivatedRoute,
     private contactService: ContactService,
@@ -21,15 +21,13 @@ export class HeroComponent implements OnInit {
   }
 
   getContact(): void {
-    const id = '612d7667e6df9f001f64735e';
-    this.contactService.getContactById(id)
-      .subscribe(contact => {
-        if (contact) {
-          this.contact = contact;
-        } else {
-          console.log('coords not found')
+    this.contactList = []; 
+    this.contactService.getAllContacts().subscribe(contacts => {
+        contacts.forEach(contact => {
+            this.contactList.push(contact); 
+           
+        });
+    });
+}
 
-        }
-      });
-  }
 }

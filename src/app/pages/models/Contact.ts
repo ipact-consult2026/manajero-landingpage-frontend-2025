@@ -1,3 +1,5 @@
+import { StatusContact } from "./StatusContact";
+
 export class Contact {
     firstName: string;
     lastName: string;
@@ -37,7 +39,11 @@ export class Contact {
     // privacyPolicyDescription:string;
   
   
-    logoTitle: string;
+    /*logoTitle: string;
     logoUrl: string;
-    logoDescription: string;
+    logoDescription: string;*/
+
+   // status:StatusContact;
+   status:string;
+    isActive: boolean;
 }
