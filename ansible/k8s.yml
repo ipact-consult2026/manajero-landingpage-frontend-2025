@@ -9,7 +9,7 @@
         api_version: apps/v1
         kind: Deployment
         name: front-client-deployment
-        namespace: my-namespace
+        namespace: manajero
         definition:
           metadata:
             labels:
@@ -26,7 +26,7 @@
               spec:
                 containers:
                   - name: front-client-manajero
-                    image: mariemmnijli/frontclient:v1.0.2-prod
+                    image: medbouaziz/frontclient:v1.0.2-prod
                     ports:
                       - containerPort: 80
         context: "kubernetes-admin@kubernetes"
@@ -37,7 +37,7 @@
         api_version: v1
         kind: Service
         name: front-client-service
-        namespace: my-namespace
+        namespace: manajero
         definition:
           metadata:
             labels:
