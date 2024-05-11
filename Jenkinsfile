@@ -7,7 +7,7 @@ def targetBranch
 pipeline {
   agent any 
 	environment {
-     DOCKERHUB_USERNAME = "mariemmnijli"
+     DOCKERHUB_USERNAME = "medbouaziz"
      DEV_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-dev"
      STAGING_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-staging"
      PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.2-prod"
@@ -32,7 +32,7 @@ pipeline {
 		
           git branch: branchName,
           url: 'https://github.com/ipactconsult/manajero-client-webapp.git',
-          credentialsId: '25de6556-1ef2-49dd-87ff-cbad5afa4622'
+          credentialsId: 'GithubMedBouaziz'
       }
 	  echo "Current branch name: ${branchName}"
 	  echo "Current branch name: ${targetBranch}"
