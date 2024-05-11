@@ -29,7 +29,9 @@
                     image: mariemmnijli/frontclient:v1.0.2-prod
                     ports:
                       - containerPort: 80
-
+        context: "kubernetes-admin@kubernetes"
+        api_key: "kubeconfig-user-tz4cgnc87h:c5bblz84ddpxbmbnr9wf6fn5n4rw8k8xdn4t4wjgwcj7xq9fzxprsg"
+        verify_ssl: false
     - name: Create service
       k8s:
         api_version: v1
