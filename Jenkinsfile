@@ -76,7 +76,7 @@ pipeline {
             }
 	  }
       steps {
-                 sh 'ng build --output-path=dist'
+                 sh 'npm run ng build --output-path=dist'
       }
     }
      
