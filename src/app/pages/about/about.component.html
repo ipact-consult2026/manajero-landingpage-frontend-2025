@@ -7,24 +7,29 @@
                         <h2 id="aboutTitle" class="mb-25 wow fadeInUp" data-wow-delay=".2s">
                             {{ 'Manajero.About_title' | translate }}
                         </h2>
-                        <p id="about1" class="wow fadeInUp" data-wow-delay=".4s">
-                            {{contact.whyYouChooseUsDescription}}
-                        </p>
+                        <ng-container *ngFor="let c of contactList">
+                            <ng-container *ngIf="c.status === 'ACTIVE'">
+                                <p id="about1" class="wow fadeInUp" data-wow-delay=".4s">
+                                    {{ c.whyYouChooseUsDescription }}
+                                </p>
+                            </ng-container>
+                        </ng-container>
                         <!--
-                        <p id="about2" class="wow fadeInUp" data-wow-delay=".4s">
+<p id="about2" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_P2' | translate }}
                         </p>
                         <p id="about3" class="wow fadeInUp" data-wow-delay=".4s">
                             {{ 'Manajero.About_P3' | translate }}
                         </p>
-                      -->
 
+                      -->
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
 
 <section id="mission" class="about-section pt-50">
     <div class="container">

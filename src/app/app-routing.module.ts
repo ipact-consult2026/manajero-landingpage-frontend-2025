@@ -8,15 +8,15 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
 import {HomeComponent} from './pages/home/home.component';
 
 const routes: Routes = [
+
   { path: '', component: HomeComponent },
-  { path: 'home', component: HomeComponent },
+  { path: 'home/:id', component: HomeComponent },
   { path: 'about', component: HomeComponent },
   { path: 'services', component: HomeComponent },
   { path: 'sdg', component: HomeComponent },
   { path: 'contact', component: HomeComponent },
   { path: 'joinus', component: JoinUsComponent },
   { path : 'register', component: RegisterComponent},
-
   // { path : 'register/:email/:token/:matriculate/:role', component: RegisterComponent},
   { path: '**', pathMatch:'full', component:PageNotFoundComponent}
 ];

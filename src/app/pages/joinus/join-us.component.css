@@ -1,7 +1,5 @@
 
-@import "~flag-icon-css/css/flag-icons";
 
-.btn-send{
 
 .btn-send {
 
@@ -116,13 +114,7 @@ select {
 }
 
 .btn-previous{
-    display: flex;
     background-color: #046ece;
-
-
-.btn-previous {
-    background-color: #033a6e;
-
     font-size: 20px;
     color: #fff;
 }
@@ -260,6 +252,4 @@ select {
     .btn-after {
         font-size: 15px;
     }
-}
-}
 }

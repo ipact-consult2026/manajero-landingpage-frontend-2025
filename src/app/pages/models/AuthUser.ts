@@ -1,4 +1,5 @@
-import {Role} from "./Role";
+import {Role} from './Role';
+
 
 export class AuthUser{
 

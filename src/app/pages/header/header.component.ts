@@ -1,20 +1,23 @@
 import { Component, OnInit } from '@angular/core';
 import {Country} from 'country-state-city';
 import {TranslationService} from '../services/TranslationService/translation.service';
-import { RegisterService } from '../services/RegisterService/register.service';
-import { BehaviorSubject } from 'rxjs';
+import { Contact } from '../models/Contact';
+import { ActivatedRoute } from '@angular/router';
+import { ContactService } from '../services/ContactService/contact.service';
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
+ contact: Contact;
+
 countries = [];
-//showJoinUsFormSubject: BehaviorSubject<boolean>;
-  constructor(public translationService : TranslationService) {
-   // this.showJoinUsFormSubject = this.RegisterService.showJoinUsFormSubject;
+  constructor(
+    public translationService : TranslationService,
+    public route: ActivatedRoute,
+    public contactService: ContactService) {
   }
-  
 
   ngOnInit(): void {
     this.countries.push(Country.getCountryByCode('GB'))
@@ -22,35 +25,46 @@ countries = [];
     this.countries.push(Country.getCountryByCode('ES'))
     this.countries.push(Country.getCountryByCode('PT'))
     this.countries.push(Country.getCountryByCode('SA'))
+    this.getContact();
+
   }
   switchLang(lang: string) {
     this.translationService.switchLang(lang);
   }
- // toggleJoinUsForm() {
- //   this.showJoinUsFormSubject.next(!this.showJoinUsFormSubject.value);
-  //}
-  getFlagByCountry1(countryCode: string) {
+  getFlagByCountry(countryCode: string) {
     const country = this.countries.filter(c => c.isoCode === countryCode).pop();
     return country.flag;
   }
+  getContact(): void {
+    const id = '612d7667e6df9f001f64735e';
+    this.contactService.getContactById(id)
+      .subscribe(contact => {
+        if (contact) {
+          this.contact = contact;
+          console.log('Contact:', contact); // Ajouter ce console.log pour vérifier les données du contact
+        } else {
+          console.log('coords not found')
 
+        }
+      });
+  }
 
+ // Méthode pour convertir les données binaires en une URL valide
+getImageUrlFromBinaryData(binaryData: string): string {
+  if (!binaryData) {
+    console.log('Binary data is empty');
+    return '';
+  }
 
-
-  getFlagByCountry(countryCode: string): string {
-    const flagMapping: { [key: string]: string } = {
-      'en': 'en',
-      'fr': 'fr',
-      'es': 'es',
-      'pt': 'pt',
-      'ar': 'ar',
-      'de': 'de'
-        
-    };
-  
-
-    return flagMapping[countryCode] || '';
+  // Convertir les données binaires en une URL avec le préfixe approprié
+  const imageUrl = 'data:image/jpeg;base64,' + binaryData;
+  return imageUrl;
 }
-
+  scrollToJoinForm() {
+    const element = document.getElementById('join-form');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
 }

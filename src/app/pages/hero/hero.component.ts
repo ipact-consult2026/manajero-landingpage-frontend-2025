@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Contact } from '../models/Contact';
 import { ActivatedRoute } from '@angular/router';
 import { ContactService } from '../services/ContactService/contact.service';
-import { propertyContact } from '../models/propertyContact';
 
 @Component({
   selector: 'app-hero',
@@ -10,29 +10,24 @@ import { propertyContact } from '../models/propertyContact';
 })
 export class HeroComponent implements OnInit {
 
-  contact: propertyContact;
+  contactList:  Contact[] = [];
   constructor(
     private route: ActivatedRoute,
     private contactService: ContactService,
   ) { }
 
-
   ngOnInit(): void {
-   this.getContact();
-
-   
+    this.getContact();
   }
 
   getContact(): void {
-    const id = "612d7667e6df9f001f64735e";
-    this.contactService.getContactById(id)
-      .subscribe(contact => {
-        if (contact) {
-          this.contact = contact;
-        } else {
-        }
-      });
-  }
+    this.contactList = []; 
+    this.contactService.getAllContacts().subscribe(contacts => {
+        contacts.forEach(contact => {
+            this.contactList.push(contact); 
+           
+        });
+    });
+}
 
- 
 }

@@ -4,15 +4,12 @@ import {RentalRequest} from '../../models/rentalRequest';
 import {Observable} from 'rxjs';
 import {environment} from '../../../../environments/environment';
 import {TranslateService} from '@ngx-translate/core';
-import { propertyContact } from '../../models/propertyContact';
+import { Contact } from '../../models/Contact';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ContactService {
-
-  url = environment.administrationUrl+"contacts";
-
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
@@ -21,30 +18,55 @@ export class ContactService {
   constructor(private http: HttpClient) {
   }
 
+  url = environment.apiRequest + 'administration/api/contact';
+  apiRequest: 'http://localhost:8092/'
+
   sendEmail(body:any) {
     return this.http.post(environment.apiRequest+'administration/rentalRequest/contact', body, this.httpOptions);
   }
 
-  getAllContacts(): Observable<propertyContact[]> {
-    return this.http.get<propertyContact[]>(this.url);
+
+
+  
+
+  getAllContacts(): Observable<Contact[]> {
+    return this.http.get<Contact[]>(this.url+"/contacts");
   }
 
-  getContactById(id: string): Observable<propertyContact> {
+
+
+
+  getContactById(id: string): Observable<Contact> {
     const url = `${this.url}/${id}`;
-    return this.http.get<propertyContact>(url);
+    return this.http.get<Contact>(url);
   }
 
-  createContact(contact: propertyContact): Observable<propertyContact> {
-    return this.http.post<propertyContact>(this.url, contact);
+  createContact(contact: Contact): Observable<Contact> {
+    return this.http.post<Contact>(this.url, contact);
   }
 
-  updateContact(id: string, contact: propertyContact): Observable<propertyContact> {
+  updateContact(id: string, contact: Contact): Observable<Contact> {
     const url = `${this.url}/${id}`;
-    return this.http.put<propertyContact>(url, contact);
+    return this.http.put<Contact>(url, contact);
   }
 
   deleteContact(id: string): Observable<void> {
     const url = `${this.url}/${id}`;
     return this.http.delete<void>(url);
+  }
+
+
+
+  getContactByUserId(userId: string): Observable<Contact> {
+    return this.http.get<Contact>(`${this.url}/getContactByUserId/${userId}`);
+  }
+
+ /* updateContactLogo(id: string, formData: FormData): Observable<Contact> {
+    const updateUrl = `${this.url}/${id}/logo`;
+    return this.http.put<Contact>(updateUrl, formData);
+  }*/
+
+  updateLogo(contactId: string, formData: FormData): Observable<Contact> {
+    return this.http.put<Contact>(`${this.url}/${contactId}/logo`, formData);
   }
 }
