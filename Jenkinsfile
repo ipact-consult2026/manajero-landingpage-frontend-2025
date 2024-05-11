@@ -48,7 +48,8 @@ pipeline {
         stage('Install') {
             steps {
 		     nodejs('NodeJsManjero'){
-                sh 'npm install'
+                sh 'npm install --legacy-peer-deps'
+                    sh 'npm install webpack'
 		     }
             }
         }
