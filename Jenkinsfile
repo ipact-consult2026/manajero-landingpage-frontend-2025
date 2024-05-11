@@ -47,7 +47,9 @@ pipeline {
 
         stage('Install') {
             steps {
+		     nodejs('nodeJSInstallationName'){
                 sh 'npm install'
+		     }
             }
         }
 	//   	      stage('Static Test with Sonar') {
