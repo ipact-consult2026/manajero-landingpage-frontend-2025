@@ -38,12 +38,12 @@ pipeline {
 	  echo "Current branch name: ${targetBranch}"
       }
     }
-        // stage('Clean') {
-        //     steps {
+        stage('Clean') {
+            steps {
 		
-        //         sh 'npm cache clean --force'
-        //     }
-        // }
+                sh 'npm cache clean --force'
+            }
+        }
 
         stage('Install') {
             steps {
