@@ -181,7 +181,7 @@ export class RegisterComponent implements OnInit {
       (res) => {
         this.toastr.success('Your account has been created successfully!', 'Success');
         // link to admin web app
-        window.location.href = 'http://194.146.13.51:4200/#/home';
+        window.location.href = 'http://localhost:4200/#/home';
       },
       (err) => {
         if (err.status === 302) {
@@ -198,7 +198,7 @@ export class RegisterComponent implements OnInit {
     this.us.refreshToken(this._email).subscribe(
         (res: any) => {
           console.log(res.token)
-          window.location.href = 'http://194.146.13.51:4201/#/register?email='+this._email+'&token='+res.token+'&mat='+this.matriculate;
+          window.location.href = 'http://localhost:4201/#/register?email='+this._email+'&token='+res.token+'&mat='+this.matriculate;
           window.location.reload()
         },
         (err) => {
