@@ -12,7 +12,7 @@ exports.config = {
     'browserName': 'chrome'
   },
   directConnect: true,
-  baseUrl: 'http://192.168.35.177:4200/',
+  baseUrl: 'http://194.146.13.51:4200/',
   framework: 'jasmine',
   jasmineNodeOpts: {
     showColors: true,

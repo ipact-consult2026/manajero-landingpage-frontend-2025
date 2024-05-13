@@ -39,7 +39,7 @@ export class RegisterService {
   }
   regenerateVerificationCode(email: string): Observable<any> {
     const params = new HttpParams().set('email', email);
-    return this.http.post('http://192.168.35.177:8092/administration/rentalRequest/regenerateCode', null, { params , responseType: 'text' });
+    return this.http.post('http://194.146.13.51:8092/administration/rentalRequest/regenerateCode', null, { params , responseType: 'text' });
   }
 
 
