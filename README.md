@@ -67,7 +67,7 @@ This Angular application contains a home page that describes the software's miss
 
   * Navigate to the project directory in the terminal.
   * Run ng serve to start a local development server.
-  * Open your web browser and navigate to http://localhost:4201.
+  * Open your web browser and navigate to http://194.146.13.51:4201.
 
 ### <a name="run_docker"></a>Running using docker
 * [Docker](https://www.docker.com) is an open platform for building, shipping and running distributed applications. Follow steps on the site to install docker based on your operating system.
@@ -80,7 +80,7 @@ This Angular application contains a home page that describes the software's miss
 
 * Access
 
-You should be able to access the application from http://localhost:4201/.
+You should be able to access the application from http://194.146.13.51:4201/.
 
 
 ## <a name="license"></a>License
