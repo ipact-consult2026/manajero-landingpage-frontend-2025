@@ -1,12 +1,12 @@
 {
   "/administration/*": {
-    "target": "http://194.146.13.51:32632",
+    "target": "http://194.146.13.51:8888",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
   },
   "/*": {
-    "target": "http://194.146.13.51:31280",
+    "target": "http://194.146.13.51:8888",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
