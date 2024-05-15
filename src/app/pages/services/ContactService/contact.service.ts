@@ -19,7 +19,7 @@ export class ContactService {
   }
 
   url = environment.apiRequest + 'administration/api/contact';
-  apiRequest: 'http://194.146.13.51:8092/'
+  apiRequest: 'http://194.146.13.51:32632/'
 
   sendEmail(body:any) {
     return this.http.post(environment.apiRequest+'administration/rentalRequest/contact', body, this.httpOptions);
