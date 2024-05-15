@@ -2,7 +2,7 @@
 FROM node:18.13.0-alpine AS build
 WORKDIR /app
 COPY package*.json /app/
-RUN npm install 
+RUN npm install --legacy-peer-deps
 RUN npm install -g @angular/cli
 COPY ./ /app/
 RUN npm run build -- --output-path=dist
