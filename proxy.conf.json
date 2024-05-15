@@ -1,12 +1,12 @@
 {
   "/administration/*": {
-    "target": "http://localhost:8092",
+    "target": "http://194.146.13.51:8092",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
   },
   "/*": {
-    "target": "http://localhost:8070",
+    "target": "http://194.146.13.51:8070",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
