@@ -18,6 +18,7 @@ export class SocialLinksService {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
+    withCredentials: true,
   };
 
   constructor(private http: HttpClient) { }
