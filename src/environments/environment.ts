@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiRequest: 'http://194.146.13.225:32632/',
+  apiRequest: 'http://194.146.13.225:30116/',
   apiRegister:'http://194.146.13.225:31280/',
   apiGateway: 'http://194.146.13.225:30573/',
   captchaKey : '6LdAGegmAAAAAOZKhiqaHlhLPZC-Mjg3_R2oeNxp',
