@@ -52,11 +52,7 @@ pipeline {
 		     }
             }
         }
-	   	      stage('Static Test with Sonar') {
-             environment {
-                scannerHome = tool 'SonarScanner'
-            }
-		      def scannerHome = tool 'SonarQube_Scanner'
+	   stage('Static Test with Sonar') {
             when {
                 expression {
                     (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
