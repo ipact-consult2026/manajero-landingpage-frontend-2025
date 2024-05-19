@@ -68,6 +68,18 @@ pipeline {
  //                }
  //            }
 	// }
+	   stage ('STATIC TEST WITH SONAR') {
+       	 when {
+          expression {
+            (params.CHANGE_ID != null)  && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging'))
+          }
+        }
+        steps {
+          withSonarQubeEnv('sq1') {
+                 sh 'mvn sonar:sonar'
+          }
+        }
+     }
   
     stage ('Build') {
 	when {
