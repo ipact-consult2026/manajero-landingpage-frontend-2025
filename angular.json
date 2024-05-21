@@ -83,7 +83,8 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
             "browserTarget": "blk-design-system-angular:build",
-            "port": 4201
+            "port": 32483,
+            "proxyConfig": "proxy.conf.json"
           },
           "configurations": {
             "production": {
