@@ -8,9 +8,9 @@ pipeline {
   agent any 
 	environment {
      DOCKERHUB_USERNAME = "medbouaziz"
-     DEV_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.12-dev"
-     STAGING_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.12-staging"
-     PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.12-prod"
+     DEV_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.14-dev"
+     STAGING_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.14-staging"
+     PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.14-prod"
     }
 	parameters {
 	string(name: 'BRANCH_NAME', defaultValue: "${scm.branches[0].name}", description: 'Git branch name')
