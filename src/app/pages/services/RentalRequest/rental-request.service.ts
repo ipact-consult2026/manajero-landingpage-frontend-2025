@@ -20,6 +20,6 @@ export class RentalRequestService {
   constructor(private http: HttpClient) { }
 
   sendRequest(user:RentalRequest): Observable<RentalRequest> {
-    return this.http.post<RentalRequest>(environment.apiRequest+'administration/rentalRequest/sendRequest', user, this.httpOptions);
+    return this.http.post<RentalRequest>(environment.apiRequest+'administration/rentalRequest/sendRequest', user, this.httpOptions, { headers, withCredentials: true });
   }
 }
