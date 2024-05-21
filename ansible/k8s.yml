@@ -26,7 +26,7 @@
               spec:
                 containers:
                   - name: front-client-manajero
-                    image: medbouaziz/frontclient:v1.0.14-prod
+                    image: medbouaziz/frontclient:v1.0.15-prod
                     ports:
                       - containerPort: 80
         context: "kubernetes-admin@kubernetes"
