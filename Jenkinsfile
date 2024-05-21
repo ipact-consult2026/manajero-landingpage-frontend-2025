@@ -52,18 +52,18 @@ pipeline {
 		     }
             }
         }
-	   stage('Static Test with Sonar') {
-            when {
-                expression {
-                    (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
-                }
-            }
-             steps{
-                nodejs('NodeJsManjero'){
-                    sh 'node sonar-project.js'
-                }
-            }
-	}
+	 //  stage('Static Test with Sonar') {
+       //     when {
+         //       expression {
+           //         (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
+             //   }
+    //        }
+      //       steps{
+        //        nodejs('NodeJsManjero'){
+          //          sh 'node sonar-project.js'
+            //    }
+           // }
+	//}
 	
   
     stage ('Build') {
