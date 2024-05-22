@@ -16,7 +16,7 @@ export class TermsAndConditionsService {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
-    withCredentials: true,
+    withCredentials: false,
   };
 
   constructor(private http: HttpClient) { }
