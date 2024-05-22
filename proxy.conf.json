@@ -6,7 +6,7 @@
     "logLevel": "debug"
   },
   "/*": {
-    "target": "http://194.146.13.225:30116",
+    "target": "http://194.146.13.225:31280",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
