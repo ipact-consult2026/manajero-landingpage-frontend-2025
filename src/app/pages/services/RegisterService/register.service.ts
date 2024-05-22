@@ -15,7 +15,7 @@ export class RegisterService {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
-    withCredentials: true,
+    withCredentials: false,
   };
 
 
