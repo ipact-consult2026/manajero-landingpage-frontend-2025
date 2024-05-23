@@ -181,7 +181,7 @@ export class RegisterComponent implements OnInit {
       (res) => {
         this.toastr.success('Your account has been created successfully!', 'Success');
         // link to admin web app
-        window.location.href = 'http://194.146.13.225:4200/#/home';
+        window.location.href = 'http://194.146.13.225:32187/#/home';
       },
       (err) => {
         if (err.status === 302) {
