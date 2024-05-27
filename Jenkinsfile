@@ -7,10 +7,10 @@ def targetBranch
 pipeline {
   agent any 
 	environment {
-     DOCKERHUB_USERNAME = "medbouaziz"
-     DEV_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.39-dev"
-     STAGING_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.39-staging"
-     PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.39-prod"
+     DOCKERHUB_USERNAME = "mariemmnijli"
+     DEV_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-dev"
+     STAGING_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.0-staging"
+     PROD_TAG = "${DOCKERHUB_USERNAME}/frontclient:v1.0.2-prod"
     }
 	parameters {
 	string(name: 'BRANCH_NAME', defaultValue: "${scm.branches[0].name}", description: 'Git branch name')
@@ -32,7 +32,7 @@ pipeline {
 		
           git branch: branchName,
           url: 'https://github.com/ipactconsult/manajero-client-webapp.git',
-          credentialsId: 'GithubMedBouaziz'
+          credentialsId: '25de6556-1ef2-49dd-87ff-cbad5afa4622'
       }
 	  echo "Current branch name: ${branchName}"
 	  echo "Current branch name: ${targetBranch}"
@@ -47,24 +47,25 @@ pipeline {
 
         stage('Install') {
             steps {
-		     nodejs('NodeJsManjero'){
-                sh 'npm install --legacy-peer-deps'
-		     }
+                sh 'npm install'
             }
         }
-	 //  stage('Static Test with Sonar') {
-       //     when {
-         //       expression {
-           //         (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
-             //   }
-    //        }
-      //       steps{
-        //        nodejs('NodeJsManjero'){
-          //          sh 'node sonar-project.js'
-            //    }
-           // }
-	//}
-	
+	//   	      stage('Static Test with Sonar') {
+ //            environment {
+ //                scannerHome = tool 'SonarScanner'
+ //            }
+	// 	      def scannerHome = tool 'SonarQube_Scanner'
+ //            when {
+ //                expression {
+ //                    (params.CHANGE_ID != null) && ((targetBranch == 'develop') || (targetBranch == 'main') || (targetBranch == 'staging') || (targetBranch == 'sprint2-devops'))
+ //                }
+ //            }
+ //             steps{
+ //                nodejs('NodeJsManjero'){
+ //                    sh 'node sonar-project.js'
+ //                }
+ //            }
+	// }
   
     stage ('Build') {
 	when {
@@ -73,7 +74,7 @@ pipeline {
             }
 	  }
       steps {
-                 sh 'npm run ng build --output-path=dist'
+                 sh 'ng build --output-path=dist'
       }
     }
      

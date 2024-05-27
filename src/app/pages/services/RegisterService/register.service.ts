@@ -15,7 +15,6 @@ export class RegisterService {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
-    withCredentials: false,
   };
 
 
@@ -40,7 +39,7 @@ export class RegisterService {
   }
   regenerateVerificationCode(email: string): Observable<any> {
     const params = new HttpParams().set('email', email);
-    return this.http.post('http://194.146.13.225:30116/administration/rentalRequest/regenerateCode', null, { params , responseType: 'text' });
+    return this.http.post('http://localhost:8092/administration/rentalRequest/regenerateCode', null, { params , responseType: 'text' });
   }
 
 

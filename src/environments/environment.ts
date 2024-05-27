@@ -4,11 +4,11 @@
 
 export const environment = {
   production: false,
-  apiRequest: 'http://194.146.13.225:30116/',
-  apiRegister:'http://194.146.13.225:30116/',
-  apiGateway: 'http://194.146.13.225:30573/',
-  captchaKey : '6LfmQuApAAAAAATqCAGdXDM_SemlGDv80qRBsNUX',
-  auth: 'http://194.146.13.225:30116/api/auth/',
+  apiRequest: 'http://localhost:8092/',
+  apiRegister:'http://localhost:8070/',
+// apiGateway: 'http://185.192.96.18:30573/',
+  captchaKey : '6LdAGegmAAAAAOZKhiqaHlhLPZC-Mjg3_R2oeNxp',
+  auth: 'http://localhost:8070/api/auth/',
 
   };
 
