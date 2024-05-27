@@ -31,12 +31,10 @@ export class TranslationService {
     };
     return names[lang] || '';
   }
-  switchLang(lang: string): void {
-    this.translationService.switchLang(lang);
+ 
+  switchLang(lang: string) {
+    this.translate.use(lang);
   }
-  //switchLang(lang: string) {
-  //  this.translate.use(lang);
-  //}
   getLangs(){
     return this.translate.getLangs();
   }
