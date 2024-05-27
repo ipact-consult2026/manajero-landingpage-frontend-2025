@@ -14,10 +14,11 @@ export class RentalRequestService {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
+    withCredentials: false,
   };
 
   constructor(private http: HttpClient) { }
-
+ 
   sendRequest(user:RentalRequest): Observable<RentalRequest> {
     return this.http.post<RentalRequest>(environment.apiRequest+'administration/rentalRequest/sendRequest', user, this.httpOptions);
   }

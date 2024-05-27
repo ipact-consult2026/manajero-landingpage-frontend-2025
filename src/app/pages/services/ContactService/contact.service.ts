@@ -14,12 +14,13 @@ export class ContactService {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
     }),
+    withCredentials: false,
   };
   constructor(private http: HttpClient) {
   }
 
   url = environment.apiRequest + 'administration/api/contact';
-  apiRequest: 'http://localhost:8092/'
+  apiRequest: 'http://194.146.13.225:30116/'
 
   sendEmail(body:any) {
     return this.http.post(environment.apiRequest+'administration/rentalRequest/contact', body, this.httpOptions);
