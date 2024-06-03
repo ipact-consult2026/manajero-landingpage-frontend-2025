@@ -233,3 +233,14 @@
         width: 60%;
     }
 }
+.btn-sky-blue {
+  background-color: #9cbeefc9; /* Couleur bleu ciel */
+  border-color: #0041af; /* Bordure de la même couleur */
+  color: #000c1c; /* Couleur du texte */
+    cursor: pointer;
+}
+
+.btn-sky-blue:hover {
+  background-color: #7EC8E3; /* Un peu plus foncé lors du survol */
+  border-color: #76C1DE;
+}

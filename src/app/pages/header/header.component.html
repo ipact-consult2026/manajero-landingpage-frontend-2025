@@ -29,13 +29,13 @@
                             </ul>
                             <div class="language-selector-container">
                                 <div class="dropdown">
-                                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn btn-sky-blue dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
                                         <img [src]="getFlagByCountry(translationService.getCurrentLang())" alt="{{ translationService.getCurrentLang() }} flag" class="flag-icon" />
                                         {{ getLanguageName(translationService.getCurrentLang()) }}
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <li *ngFor="let language of translationService.getLangs()">
-                                            <a class="dropdown-item" (click)="switchLang(language)">
+                                            <a style="cursor: pointer;" class="dropdown-item" (click)="switchLang(language)">
                                                 <img [src]="getFlagByCountry(language)" alt="{{ language }} flag" class="flag-icon" /> {{ getLanguageName(language) }}
                                             </a>
                                         </li>
