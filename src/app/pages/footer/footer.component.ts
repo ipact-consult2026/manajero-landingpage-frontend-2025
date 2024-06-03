@@ -31,13 +31,14 @@ export class FooterComponent implements OnInit {
   displayStyleTermsModal = 'none';
   displayStylePricingModal = 'none';
   displayStyleSupportModal = 'none';
-
-  contactList:  Contact[] = [];
   faq: FAQ;
   privacypolicy: PrivacyPolicy;
   termsandcondtions: TermsAndConditions;
   documentation: Documentation;
-  socialLinksList: SocialLinks[];
+  socialLinksList: SocialLinks[]=[];
+
+  contactList:  Contact[] = [];
+
 
 
   constructor(

@@ -9,7 +9,7 @@ export interface SocialLinks {
     youtubeLink: string;
     propertyLink: string;
     linkedInLink: string;
-    status: SocialLinksStatus;
+    status: String;
     isActive: boolean;
   }
   

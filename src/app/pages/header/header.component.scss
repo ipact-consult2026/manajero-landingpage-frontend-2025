@@ -1,6 +1,5 @@
 .language-selector-container {
     margin-left: 0;
-    /* Remove the left margin */
     display: flex;
     align-items: center;
 }
@@ -16,20 +15,35 @@
     align-items: center;
 }
 
+.language-selector-container .btn-secondary {
+    background-color: #9cbeef94;
+    border: none;
+    color: #fff;
+    /* Couleur du texte */
+}
+
+.language-selector-container .btn-secondary:hover,
+.language-selector-container .btn-secondary:focus,
+.language-selector-container .btn-secondary:active {
+    background-color: #82b0e8;
+    /* Couleur pour l'état survolé ou actif */
+}
+
+
+/* Autres styles existants */
+
 .navbar-area {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 99;
-    -webkit-transition: all 0.3s ease-out 0s;
     transition: all 0.3s ease-out 0s;
 }
 
 .navbar {
     border-radius: 5px;
     position: relative;
-    -webkit-transition: all 0.3s ease-out 0s;
     transition: all 0.3s ease-out 0s;
     padding: 20px 0;
 }
@@ -53,7 +67,6 @@
     position: relative;
     text-align: center;
     margin: 0 15px;
-    /* Adjust this value to control the spacing */
 }
 
 .navbar-nav .nav-item a {
@@ -61,7 +74,6 @@
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
     color: #fff;
-    -webkit-transition: all 0.3s ease-out 0s;
     transition: all 0.3s ease-out 0s;
     padding: 20px 0;
     position: relative;
@@ -78,7 +90,6 @@
     bottom: 15px;
     left: 0;
     z-index: -1;
-    -webkit-transition: all 0.3s ease-out 0s;
     transition: all 0.3s ease-out 0s;
 }
 
@@ -86,9 +97,6 @@
 .navbar-nav .nav-item a.active::before {
     width: 100%;
 }
-
-
-/* sticky mode */
 
 .sticky {
     position: fixed;
@@ -115,16 +123,12 @@
     background: #162447;
 }
 
-
-/* dropdown button */
-
 .navbar-toggler {
     padding: 0;
 }
 
 .navbar-toggler:focus {
     outline: none;
-    -webkit-box-shadow: none;
     box-shadow: none;
 }
 
@@ -135,7 +139,6 @@
     display: block;
     margin: 5px 0;
     position: relative;
-    -webkit-transition: all 0.3s ease-out 0s;
     transition: all 0.3s ease-out 0s;
 }
 
@@ -152,9 +155,6 @@
     transform: rotate(135deg);
     top: -7px;
 }
-
-
-/* responsive */
 
 @media (max-width: 767px) {
     .container {
@@ -192,7 +192,6 @@
         width: 100%;
         background-color: #fff;
         z-index: 9;
-        -webkit-box-shadow: 0 15px 20px 0 rgba(0, 0, 0, 0.1);
         box-shadow: 0 15px 20px 0 rgba(0, 0, 0, 0.1);
     }
 }
