@@ -58,8 +58,8 @@ export class JoinUsComponent implements OnInit, OnDestroy {
         Validators.pattern(this.emailPattern)
       ]),
       secondEmail: new UntypedFormControl('', [
-        Validators.email,
-        Validators.pattern(this.emailPattern)
+        // Validators.email,
+        // Validators.pattern(this.emailPattern)
       ]),
       phone: new UntypedFormControl('', [
         Validators.required,
@@ -79,7 +79,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
         Validators.required,
       ]),
       city: new UntypedFormControl('', [
-        Validators.required,
+        // Validators.required,
       ]),
       postalCode: new UntypedFormControl('', [
         Validators.required,
