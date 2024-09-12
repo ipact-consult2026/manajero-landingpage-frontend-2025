@@ -1,0 +1,140 @@
+
+
+/* ====== feature css ====== */
+
+.feature-section{
+  margin-top: 10%;
+}
+.feature-section h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+}
+.feature-section .single-feature {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.feature-section .single-feature .icon {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(88, 100, 255, 0.1);
+  color: #0f5599;
+  margin: auto auto 30px;
+  font-size: 65px;
+  line-height: 1;
+}
+
+.feature-section .single-feature .content h3 {
+  margin-bottom: 20px;
+}
+
+.feature-section .single-feature .content p {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+@media (max-width: 767px) {
+  .feature-section.pt-120 {
+    padding-top: 80px;
+  }
+}
+
+
+@media only screen and (min-width: 1400px) {
+  .feature-section .single-feature {
+    padding: 30px 40px;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .feature-section h2 {
+    font-size: 30px;
+  }
+}
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+
+  .feature-section h2 {
+    font-size: 35px;
+  }
+}
+/* Add this CSS to your stylesheet */
+.sdg-image {
+  width: 100%; /* Make the images take full width of their container */
+  max-width: 150px; /* Limit the maximum width of the images */
+  display: block; /* Ensure the images are block-level elements */
+  margin: 0 auto; /* Center the images horizontally */
+}
+
+
+
+.pricing-table {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+
+  .plan {
+    width: 300px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    background-color: #f9f9f9;
+
+    h3 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 5px 0;
+      font-size: 1.2em;
+      color: #555;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        font-size: 1em;
+        margin: 10px 0;
+
+        span {
+          font-size: 1.5em;
+          margin-right: 10px;
+          color: green;
+
+          &:last-of-type {
+            color: red;
+          }
+        }
+      }
+    }
+  }
+
+  .basic {
+    border-color: #3498db;
+    background-color: #eaf2fb;
+  }
+
+  .pro {
+    border-color: #f39c12;
+    background-color: #fdf6e3;
+  }
+
+  .premium {
+    border-color: #8e44ad;
+    background-color: #f7e5ff;
+  }
+
+  .exclusive {
+    border-color: #e74c3c;
+    background-color: #fde7e6;
+  }
+}
