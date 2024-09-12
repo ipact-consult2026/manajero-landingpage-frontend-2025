@@ -14,6 +14,7 @@ const routes: Routes = [
   { path: 'about', component: HomeComponent },
   { path: 'services', component: HomeComponent },
   { path: 'sdg', component: HomeComponent },
+  { path: 'plans', component: HomeComponent },
   { path: 'contact', component: HomeComponent },
   { path: 'joinus', component: JoinUsComponent },
   { path : 'register', component: RegisterComponent},

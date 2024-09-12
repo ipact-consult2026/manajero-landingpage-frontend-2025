@@ -36,6 +36,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {NgxIntlTelInputModule} from 'ngx-intl-tel-input';
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+import {PlansComponent} from './plans/plans/plans.component';
 // import { DividerModule } from 'primeng/divider';
 // import {PasswordModule} from 'primeng/password';
 @NgModule({
@@ -72,20 +73,21 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
             }
         })
     ],
-  declarations: [
-    JoinUsComponent,
-    RegisterComponent,
+    declarations: [
+        JoinUsComponent,
+        RegisterComponent,
 
-    PageNotFoundComponent,
-    HomeComponent,
-    HeaderComponent,
-    HeroComponent,
-    AboutComponent,
-    OurServicesComponent,
-    SdgComponent,
-    ContactComponent,
-    FooterComponent
-  ],
+        PageNotFoundComponent,
+        HomeComponent,
+        HeaderComponent,
+        HeroComponent,
+        AboutComponent,
+        OurServicesComponent,
+        SdgComponent,
+        ContactComponent,
+        FooterComponent,
+        PlansComponent
+    ],
   exports: [
     JoinUsComponent,
     HomeComponent,
