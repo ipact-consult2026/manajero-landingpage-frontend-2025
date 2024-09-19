@@ -6,6 +6,7 @@ import { JoinUsComponent } from './pages/joinus/join-us.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import {HomeComponent} from './pages/home/home.component';
+import {PaymentComponent} from './pages/payment/payment.component';
 
 const routes: Routes = [
 
@@ -18,6 +19,7 @@ const routes: Routes = [
   { path: 'contact', component: HomeComponent },
   { path: 'joinus', component: JoinUsComponent },
   { path : 'register', component: RegisterComponent},
+  { path : 'payment', component: PaymentComponent},
   // { path : 'register/:email/:token/:matriculate/:role', component: RegisterComponent},
   { path: '**', pathMatch:'full', component:PageNotFoundComponent}
 ];

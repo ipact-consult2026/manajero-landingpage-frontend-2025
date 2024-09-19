@@ -1,0 +1,97 @@
+<div class="container my-5">
+    <div *ngIf="!showPayment; else paymentForm">
+    <h3 class="text-center mb-4 selected-plan">Your Selected Plan</h3>
+    <div class="row">
+        <div class="col-md-8">
+            <div style="border-color: #00498d;" class="card mb-4 shadow-sm" *ngFor="let product of pcart; let i = index">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center" >
+                        <h5 class="card-title text-primary">Selected Plan Details</h5>
+                        <!-- Move Remove Button to the right side -->
+                        <button (click)="removeFromCartP(i)" class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <div *ngIf="pcart.length > 0; else emptyCartMessage" >
+                        <div class="table-responsive">
+                            <table class="table" >
+                                <thead class="thead-light">
+                                <tr>
+                                    <th>Plan name</th>
+                                    <th>Price</th>
+                                    <th>Special Offer</th>
+                                    <th>Available Features</th>
+                                    <th>Not Available Features</th>
+                                </tr >
+                                </thead>
+                                <tbody>
+                                <tr *ngFor="let product of pcart; let i = index" >
+
+                                    <td>
+                                        <h6>{{ product.nomPlan }}</h6>
+                                    </td>
+                                    <td>
+                                        <span>{{ product.prix }}</span>
+                                    </td>
+                                    <td>
+                                        <span *ngIf="product.offreSpeciale; else noOffer" >{{ product.offreSpeciale }}</span>
+                                        <ng-template #noOffer>No Offer</ng-template>
+                                    </td>
+                                    <td>
+                                        <ul class="list-unstyled">
+                                            <li *ngFor="let inclusion of product.inclusions">
+                                                <i class="fas fa-check text-success"></i> {{ inclusion }}
+                                            </li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul class="list-unstyled">
+                                            <li *ngFor="let exclusion of product.exclusions">
+                                                <i class="fas fa-times text-danger"></i> {{ exclusion }}
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <ng-template #emptyCartMessage>
+                        <p class="text-center text-muted">Your cart is currently empty.</p>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary Section -->
+        <div class="col-md-4">
+            <div style="border-color: #00498d;" class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Order Summary</h5>
+                    <div *ngFor="let product of pcart; let i = index" class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Total Price</span>
+                        <strong class="text-black">{{ product.prix }}</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+
+                        <button
+                                (click)="navigateToPayment()"
+                                [disabled]="pcart.length === 0"
+                                class="btn btn-outline-primary py-2">
+                            Proceed to Payment
+                        </button>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- Payment Form -->
+        <ng-template #paymentForm>
+            <app-payment></app-payment> <!-- The payment component gets loaded here -->
+        </ng-template>
+
+</div>
+
+<app-footer></app-footer>

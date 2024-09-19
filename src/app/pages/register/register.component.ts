@@ -7,6 +7,8 @@ import {RegisterService} from '../services/RegisterService/register.service';
 import {ToastrService} from 'ngx-toastr';
 import {ReCaptcha2Component} from 'ngx-captcha';
 import {environment} from '../../../environments/environment';
+import {CartService} from '../services/cart/cart.service';
+import {PaymentService} from '../services/payment/payment.service';
 
 @Component({
     selector: 'app-register',
@@ -52,13 +54,18 @@ export class RegisterComponent implements OnInit {
   @ViewChild('input4') input4: ElementRef;
   @ViewChild('input5') input5: ElementRef;
   @ViewChild('input6') input6: ElementRef;
+  cartP: any[] = [];
+  isPaymentCompleted = false;
+  // cartP = localStorage.getItem('cartP');
 
   constructor(
       private formBuilder: UntypedFormBuilder,
       private router: Router,
       private route: ActivatedRoute,
       private us: RegisterService,
-      private toastr: ToastrService
+      private toastr: ToastrService,
+      private cartService: CartService,
+      private ps: PaymentService
   ) {}
 
   get email() {
@@ -117,9 +124,20 @@ export class RegisterComponent implements OnInit {
   );
     this.callToken(this.token);
 
+    // this.cartP = localStorage.getItem('cartP');
+    this.cartService.cartP$.subscribe((cart) => {
+      this.cartP = cart;
+    });
+
     this.stepper = new Stepper(document.querySelector('#stepper1'), {
       linear: false,
       animation: true,
+    });
+// Listen for payment success
+    this.ps.paymentSuccess$.subscribe(() => {
+       this.isPaymentCompleted = true;
+      // Move to the next step (from test-l-4 to test-l-1)
+      this.stepper.to(3);
     });
 
     this.formRegister = this.formBuilder.group(

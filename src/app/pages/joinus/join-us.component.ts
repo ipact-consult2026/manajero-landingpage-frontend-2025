@@ -66,9 +66,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
       ]),
       secondPhone: new UntypedFormControl('', [
       ]),
-      matriculateFiscal: new UntypedFormControl('', [
-        Validators.required,
-      ]),
+      matriculateFiscal: new UntypedFormControl(''),
       company: new UntypedFormControl('', [
         Validators.required,
       ]),
@@ -82,7 +80,7 @@ export class JoinUsComponent implements OnInit, OnDestroy {
         // Validators.required,
       ]),
       postalCode: new UntypedFormControl('', [
-        Validators.required,
+        // Validators.optional,
         Validators.pattern(/^[0-9]+$/),
       ]),
       webSiteLink: new UntypedFormControl('', []),

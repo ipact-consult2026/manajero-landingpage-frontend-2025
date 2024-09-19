@@ -1,0 +1,63 @@
+.card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+  font-size: 1.1rem;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5rem;
+}
+
+.list-group-item-success {
+  border: none;
+}
+
+.list-group-item-danger {
+  border: none;
+}
+.selected-plan{
+  font-weight: bolder;
+  color: #00498d;
+  text-align: center !important;
+}
+.basic {
+  border: 2px solid #3498db;
+  background-color: #eaf2fb;
+}
+
+.pro {
+  border: 2px solid #f39c12;
+  background-color: #fdf6e3 !important;
+}
+
+.premium {
+  border: 2px solid #8e44ad;
+  background-color: #f7e5ff;
+}
+
+.exclusive {
+  border: 2px solid #e74c3c;
+  background-color: #fde7e6;
+}

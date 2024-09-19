@@ -34,9 +34,14 @@ import { FooterComponent } from './footer/footer.component';
 import { NgxCaptchaModule } from 'ngx-captcha';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {NgxIntlTelInputModule} from 'ngx-intl-tel-input';
-import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
-import {TranslateHttpLoader} from "@ngx-translate/http-loader";
-import {PlansComponent} from './plans/plans/plans.component';
+import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
+import {TranslateHttpLoader} from '@ngx-translate/http-loader';
+import { PlansComponent } from './plans/plans.component';
+import { CartComponent } from './cart/cart/cart.component';
+import { PaymentComponent } from './payment/payment.component';
+import { PaymentHeroComponent } from './payment-hero/payment-hero.component';
+// @ts-ignore
+// import {PlansComponent} from './plans/plans/plans.component';
 // import { DividerModule } from 'primeng/divider';
 // import {PasswordModule} from 'primeng/password';
 @NgModule({
@@ -86,7 +91,10 @@ import {PlansComponent} from './plans/plans/plans.component';
         SdgComponent,
         ContactComponent,
         FooterComponent,
-        PlansComponent
+        PlansComponent,
+        CartComponent,
+        PaymentComponent,
+        PaymentHeroComponent
     ],
   exports: [
     JoinUsComponent,
