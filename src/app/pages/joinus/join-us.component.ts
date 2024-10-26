@@ -189,27 +189,43 @@ export class JoinUsComponent implements OnInit, OnDestroy {
     })
   }
 
-  register(): void {
-     const  request:RentalRequest=this.registerform.value;
-     request.phone = this.registerform.value.phone.internationalNumber
-     request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ?
-         this.registerform.value.secondPhone?.internationalNumber : ''
-     request.country = this.registerform.value.country?.name
-    console.log(request)
-    this.rentalService.sendRequest(request).subscribe(res => {
-      if((res.status=== 'APPROVED')||(res.status=== 'BLOCKED') ){
-        this.toastr.info('this request is ' + res.status , 'Information');
-      }else if(res.status === 'PENDING'){
+ register(): void {
+  const request: RentalRequest = this.registerform.value;
+  // Safely handle international phone number formatting
+  request.phone = this.registerform.value.phone?.internationalNumber ?? '';
+  request.secondPhone = this.registerform.value.secondPhone?.internationalNumber ?? '';
+  request.country = this.registerform.value.country?.name ?? '';
+
+  console.log(request);
+
+  // Send the request to the server
+  this.rentalService.sendRequest(request).subscribe(
+    res => {
+      if (res.status === 'APPROVED' || res.status === 'BLOCKED') {
+        this.toastr.info('This request is ' + res.status, 'Information');
+      } else if (res.status === 'PENDING') {
         this.toastr.success('Your account activation request sent successfully!', 'Success');
         console.log(res);
+        // Optionally reset the form after successful submission
+        this.registerform.reset();
       }
-      },err => {
+    },
+    err => {
       if (err.status === 302) {
-        this.toastr.warning('An account with this Tax Number or Email already exists', 'Account Activation Request Failed');
+        this.toastr.warning(
+          'An account with this Tax Number or Email already exists',
+          'Account Activation Request Failed'
+        );
       } else {
-        this.toastr.error('An error occurred while sending your request. Try again later ', 'Account Activation Request Failed');
+        this.toastr.error(
+          'An error occurred while sending your request. Please try again later.',
+          'Account Activation Request Failed'
+        );
       }
-      });
+    }
+  );
+
+
   }
 
   handleCaptchaSuccess(result){

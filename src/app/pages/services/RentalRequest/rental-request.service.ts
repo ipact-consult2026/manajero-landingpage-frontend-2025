@@ -20,8 +20,13 @@ export class RentalRequestService {
   }
 
   sendRequest(user: RentalRequest): Observable<RentalRequest> {
-    return this.http.post<RentalRequest>(environment.apiRequest + 'administration/rentalRequest/sendRequest', {user}, this.httpOptions);
-  }
+    return this.http.post<RentalRequest>(
+        `${environment.apiRequest}administration/rentalRequest/sendRequest`,
+        user,  // <-- envoie directement l'objet `user`
+        this.httpOptions
+    );
+}
+
 
   getRentalRequestByEmail(email: string): Observable<RentalRequest> {
     console.log('Fetching rental request by email:', email); // Log l'email envoyé
